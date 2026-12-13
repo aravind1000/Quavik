@@ -1,7 +1,0 @@
-# Supply an immutable JDK 21 base, e.g. eclipse-temurin@sha256:<reviewed digest>.
-ARG JAVA_IMAGE
-FROM ${JAVA_IMAGE}
-USER 10001:10001
-WORKDIR /work
-# No dependency downloads or learner-specified build commands. javac/java only.
-ENTRYPOINT []

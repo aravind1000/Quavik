@@ -1,7 +1,0 @@
-FROM node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
-WORKDIR /worker
-COPY runner/package.json runner/package-lock.json ./
-RUN npm ci --ignore-scripts
-COPY runner/src ./src
-USER 10001:10001
-CMD ["node","src/worker.mjs"]
