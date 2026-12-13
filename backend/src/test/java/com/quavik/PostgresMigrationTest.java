@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+import org.testcontainers.utility.DockerImageName;
 
 /** Runs when Docker is available; an explicit skip is not PostgreSQL verification. */
 @Testcontainers(disabledWithoutDocker = true)
@@ -14,7 +15,9 @@ class PostgresMigrationTest {
   @Container
   static PostgreSQLContainer postgres =
       new PostgreSQLContainer(
-          "postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94");
+          DockerImageName.parse(
+                  "postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94")
+              .asCompatibleSubstituteFor("postgres"));
 
   @Test
   void postgresMigrationsAreRepeatableAndVersionConstraintsExist() throws Exception {
