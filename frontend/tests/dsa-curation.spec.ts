@@ -5,6 +5,7 @@ import {
   type Page,
 } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
+import type { PlanCatalogue } from "../src/plan-types";
 
 const password = "DsaCuration!2026";
 type Accounts = {
@@ -482,71 +483,59 @@ test.describe("isolated DSA administration and learning", () => {
     await capture(page, "admin-metadata-import-mobile");
   });
 
-  test("company price changes reach learners while checkout unavailability and direct API gates stay honest", async ({
+  test("company access uses the current Max offer and remains gated when checkout is unavailable", async ({
     page,
     accounts,
   }) => {
-    await authenticate(page, accounts.admin);
-    await page.goto("/admin?section=dsa&dsaTab=product");
-    const incident = (await (await accounts.admin.get("/api/config")).json())
-      .price;
-    await page.getByLabel("One-time price", { exact: true }).fill("14.99");
-    await page
-      .getByLabel("Company pass currency", { exact: true })
-      .selectOption("INR");
-    await page
-      .getByRole("button", { name: "Save company pass", exact: true })
-      .click();
-    await expect(
-      page
-        .getByRole("status")
-        .filter({ hasText: "Company pass pricing saved" }),
-    ).toBeVisible();
+    const plans: PlanCatalogue = await (
+      await accounts.learner.get("/api/plans")
+    ).json();
+    const offer = plans.plans
+      .find((plan) => plan.companyAccess)
+      ?.offers.find((planOffer) => planOffer.termMonths === 1);
+    if (!offer) throw new Error("The monthly company access offer is missing");
     const overview = await (
       await accounts.learner.get("/api/dsa/overview")
     ).json();
     expect(overview.product).toMatchObject({
-      priceMinor: 1499,
-      currency: "INR",
+      offerId: offer.id,
+      billingType: "SUBSCRIPTION",
+      priceMinor: offer.priceMinor,
+      currency: offer.currency,
       paymentAvailable: false,
     });
-    expect((await (await accounts.admin.get("/api/config")).json()).price).toBe(
-      incident,
-    );
-    await capture(page, "admin-company-pricing");
-    await page.context().clearCookies();
     await authenticate(page, accounts.learner);
-    await page.goto("/pricing?checkout=returned#company-pass");
-    const card = page.locator("#company-pass");
+    await page.goto("/pricing#max");
+    await page.getByRole("button", { name: "1 month", exact: true }).click();
+    const card = page.locator("#max");
     await expect(card).toContainText(
-      new Intl.NumberFormat("en-US", {
+      new Intl.NumberFormat("en-IN", {
         style: "currency",
-        currency: "INR",
-      }).format(14.99),
+        currency: offer.currency,
+        minimumFractionDigits: offer.priceMinor % 100 ? 2 : 0,
+        maximumFractionDigits: 2,
+      }).format(offer.priceMinor / 100),
     );
     expect(
       (
-        await mutate(accounts.learner, "/billing/checkout", "POST", {
-          productId: "company-pass",
+        await mutate(accounts.learner, "/billing/subscriptions", "POST", {
+          offerId: offer.id,
+          expectedVersion: offer.editVersion,
           clientRequestId: crypto.randomUUID(),
         })
       ).status(),
     ).toBe(503);
-    const entitlements = await (
-      await accounts.learner.get("/api/billing/entitlements")
-    ).json();
-    expect(
-      entitlements.some(
-        (item: { productId: string; active: boolean }) =>
-          item.productId === "company-pass" && item.active,
-      ),
-    ).toBe(false);
+    const subscriptions = await accounts.learner.get(
+      "/api/billing/subscriptions",
+    );
+    expect(subscriptions.ok()).toBe(true);
+    expect(await subscriptions.json()).toMatchObject({ total: 0 });
     const folder = overview.folders.find(
       (item: { access: string }) => item.access === "COMPANY_PASS",
     );
     expect(
       (await accounts.learner.get(`/api/dsa/folders/${folder.slug}`)).status(),
     ).toBe(403);
-    await capture(page, "company-pass-pricing");
+    await capture(page, "company-max-pricing");
   });
 });
