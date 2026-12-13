@@ -37,6 +37,8 @@ jobs:
       - name: Frontend checks
         working-directory: frontend
         run: npm ci && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build
+      - name: Subscription provider fixture tests
+        run: node --test frontend/scripts/razorpay-subscription-fixture.node-tests.mjs
       - name: Install browser
         working-directory: frontend
         run: npx playwright install --with-deps chromium
@@ -67,7 +69,7 @@ jobs:
           profile_api_pid=$!
           (cd frontend && API_PROXY_TARGET=http://127.0.0.1:8081 exec node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort > ../profile-web-ci.log 2>&1) &
           profile_web_pid=$!
-          trap 'kill "$profile_api_pid" "$profile_web_pid" "$alfa_fixture_pid" "${razorpay_fixture_pid:-}" 2>/dev/null || true' EXIT
+          trap 'kill "$profile_api_pid" "$profile_web_pid" "$alfa_fixture_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:8081/api/health/ready && curl --fail --silent http://127.0.0.1:4173/api/config; then break; fi
             sleep 1
@@ -82,22 +84,6 @@ jobs:
           (cd frontend && QUAVIK_HEADER_QA=true QUAVIK_GAMIFICATION_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/gamification-ci-results.json npm run e2e -- tests/header-search.spec.ts tests/gamification.spec.ts --reporter=list,json --output=test-results/gamification-ci-artifacts)
           sleep 61
           (cd frontend && QUAVIK_GOODIES_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/goodies-ci-results.json npm run e2e -- tests/goodies.spec.ts --reporter=list,json --output=test-results/goodies-ci-artifacts)
-          sleep 61
-          (cd frontend && QUAVIK_PAYMENTS_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/razorpay-unconfigured-ci-results.json npm run e2e -- tests/razorpay-checkout.spec.ts --grep 'unconfigured Razorpay' --reporter=list,json --output=test-results/razorpay-unconfigured-ci-artifacts)
-          kill "$profile_api_pid"
-          wait "$profile_api_pid" || true
-          QUAVIK_PAYMENTS_QA=true node frontend/scripts/prepare-razorpay-qa.mjs
-          QUAVIK_PAYMENTS_QA=true node frontend/scripts/razorpay-test-source.mjs > razorpay-fixture-ci.log 2>&1 &
-          razorpay_fixture_pid=$!
-          (cd backend && QUAVIK_PAYMENTS_QA=true exec java @target/razorpay-browser-qa.args > ../razorpay-api-ci.log 2>&1) &
-          profile_api_pid=$!
-          for attempt in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:8081/api/health/ready && curl --fail --silent http://127.0.0.1:5140/qa/health; then break; fi
-            sleep 1
-          done
-          curl --fail http://127.0.0.1:8081/api/health/ready
-          curl --fail http://127.0.0.1:5140/qa/health
-          (cd frontend && QUAVIK_PAYMENTS_QA=true QUAVIK_PAYMENTS_PROTOCOL=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/razorpay-protocol-ci-results.json npm run e2e -- tests/razorpay-checkout.spec.ts --grep-invert 'unconfigured Razorpay' --reporter=list,json --output=test-results/razorpay-protocol-ci-artifacts)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

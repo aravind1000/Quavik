@@ -270,12 +270,14 @@ function publicProjection(
     "availableYears",
     "recentActivity",
     "caseStudies",
+    "caseStudiesRetired",
     "rules",
   ]);
   for (const key of Object.keys(value.profile))
     expect(publicFields.has(key), `Public identity field: ${key}`).toBe(true);
   for (const key of Object.keys(value))
     expect(publicSections.has(key), `Public section: ${key}`).toBe(true);
+  expect(value).toMatchObject({ caseStudies: [], caseStudiesRetired: true });
   for (const field of [
     "email",
     "accountId",
