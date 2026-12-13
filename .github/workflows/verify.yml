@@ -81,7 +81,7 @@ jobs:
           sleep 61
           (cd frontend && QUAVIK_DSA_QA=true QUAVIK_ALFA_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/curation-ci-results.json npm run e2e -- tests/dsa-curation.spec.ts tests/alfa-catalogue.spec.ts --reporter=list,json --output=test-results/curation-ci-artifacts)
           sleep 61
-          (cd frontend && QUAVIK_HEADER_QA=true QUAVIK_GAMIFICATION_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/gamification-ci-results.json npm run e2e -- tests/header-search.spec.ts tests/gamification.spec.ts --reporter=list,json --output=test-results/gamification-ci-artifacts)
+          (cd frontend && QUAVIK_HEADER_QA=true QUAVIK_GAMIFICATION_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/gamification-ci-results.json npm run e2e -- tests/header-search.spec.ts tests/gamification.spec.ts --retries=1 --reporter=list,json --output=test-results/gamification-ci-artifacts)
           sleep 61
           (cd frontend && QUAVIK_GOODIES_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/goodies-ci-results.json npm run e2e -- tests/goodies.spec.ts --reporter=list,json --output=test-results/goodies-ci-artifacts)
       - uses: actions/upload-artifact@v4

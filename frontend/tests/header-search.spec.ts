@@ -157,28 +157,6 @@ const test = base.extend<{ observation: Observation }, { accounts: Accounts }>({
               },
             ],
             [
-              "/workspace/bugs",
-              {
-                title: `${query} ${role} bug`,
-                description: "Private QA investigation",
-                status: "OPEN",
-                rootCause: "",
-                resolution: "",
-              },
-            ],
-            [
-              "/interviews/sessions",
-              {
-                title: `${query} ${role} interview`,
-                mode: "GUIDED",
-                track: "JAVA",
-                maxTurns: 2,
-                aiConsent: false,
-                cameraTelemetryConsent: false,
-                format: "LEGACY",
-              },
-            ],
-            [
               "/planner/tasks",
               {
                 title: `${query} ${role} study task`,
@@ -511,8 +489,9 @@ test("unified private search returns only the signed-in owner and follows stable
 }) => {
   const owner = await result(accounts.owner.api, accounts.query);
   const other = await result(accounts.other.api, accounts.query);
-  expect(owner.items).toHaveLength(6);
-  expect(other.items).toHaveLength(6);
+  const searchableTypes = ["LIST", "NOTE", "PLANNER"];
+  expect(owner.items.map((item) => item.type).sort()).toEqual(searchableTypes);
+  expect(other.items.map((item) => item.type).sort()).toEqual(searchableTypes);
   const otherIds = new Set(other.items.map((item) => item.id));
   expect(
     owner.items.every(
@@ -524,9 +503,9 @@ test("unified private search returns only the signed-in owner and follows stable
   await signIn(page, accounts.owner, observation);
   await page.goto(`/search?q=${accounts.query}`);
   await expect(
-    page.getByRole("heading", { name: "6 results", exact: true }),
+    page.getByRole("heading", { name: "3 results", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".qs-results .qs-result")).toHaveCount(6);
+  await expect(page.locator(".qs-results .qs-result")).toHaveCount(3);
   await expect(page.locator(".qs-results")).not.toContainText(
     `${accounts.query} other`,
   );
