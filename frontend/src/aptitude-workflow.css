@@ -1,0 +1,1419 @@
+/* Aptitude-specific structure; Paper and Night colours and type remain shared. */
+body .application-shell.workspace-shell.lr-shell .aptitude-workflow {
+  min-width: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-catalogue-layout, .aw-workspace-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: 20px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(
+    .aw-catalogue-main,
+    .aw-question-column,
+    .aw-attempt-rail,
+    .aw-catalogue-rail
+  ) {
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-catalogue-rail, .aw-attempt-rail) {
+  display: grid;
+  gap: 18px;
+}
+body .application-shell.workspace-shell.lr-shell .aptitude-workflow .aw-panel {
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-page-heading {
+  margin-bottom: 22px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-page-heading
+  h1 {
+  font-size: 24px;
+  margin: 7px 0 10px;
+  line-height: 1.2;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-page-heading
+  > p {
+  color: var(--muted);
+  max-width: 720px;
+  line-height: 1.75;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-muted, .aw-answer-guidance, .aw-mode-description, .aw-evidence-note) {
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-track-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+  font-size: 11px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-track-progress
+  progress {
+  width: 150px;
+  height: 6px;
+  accent-color: var(--success);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-track-progress
+  small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-catalogue-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-mode-buttons {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-mode-buttons
+  button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-mode-buttons
+  button[aria-pressed="true"] {
+  background: var(--surface2);
+  color: var(--text);
+  outline: 1px solid var(--line-strong);
+}
+body .application-shell.workspace-shell.lr-shell .aptitude-workflow .aw-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 180px;
+  max-width: 270px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-search
+  input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-search:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-search
+  input:focus {
+  outline: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-mode-description {
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0 0 15px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-topic-table-scroll {
+  position: relative;
+  max-width: 100%;
+  overflow: auto;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-topic-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 590px;
+  text-align: left;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .mode-resources
+  :is(th:nth-child(3), th:nth-child(4), td:nth-child(3), td:nth-child(4)),
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .mode-mocks
+  :is(th:nth-child(2), th:nth-child(3), td:nth-child(2), td:nth-child(3)) {
+  display: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aw-catalogue
+  .aw-page-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: 9px 24px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aw-catalogue
+  .aw-page-heading
+  > .aw-catalogue-intro {
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aw-catalogue
+  .aw-page-heading
+  .aw-catalogue-intro
+  h1 {
+  margin: 12px 0 8px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aw-catalogue
+  .aw-catalogue-intro
+  p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aw-catalogue
+  .aw-page-heading
+  .aw-track-progress {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 16px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aw-catalogue
+  .aw-track-progress
+  > :is(.aw-progress-label, small, a) {
+  grid-column: 1 / -1;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aw-catalogue
+  .aw-progress-total {
+  white-space: nowrap;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aw-catalogue
+  .aw-progress-total
+  strong {
+  font-family: var(--display-font);
+  font-size: 30px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aw-catalogue
+  .aw-track-progress
+  progress {
+  width: 100%;
+}
+@media (max-width: 1350px) {
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aw-catalogue
+    .aw-page-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aw-catalogue
+    .aw-page-heading
+    .aw-track-progress {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 10px;
+  }
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-topic-table
+  :is(th, td) {
+  padding: 15px 13px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-topic-table
+  thead {
+  background: var(--surface2);
+  font-size: 11px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-topic-table
+  tbody
+  th {
+  min-width: 190px;
+  font-weight: 500;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-topic-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-topic-table
+  tbody
+  th
+  small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-topic-number {
+  color: var(--muted);
+  font: 11px var(--font-mono);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-resource-button, .aw-set-buttons button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 5px;
+  box-shadow: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(
+    .mode-resources td:nth-child(2),
+    .mode-practice td:nth-child(3),
+    .mode-mocks td:nth-child(4)
+  ) {
+  background: var(--surface2);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-catalogue-rail h2, .aw-attempt-rail h2) {
+  font-size: 14px;
+  line-height: 1.4;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-catalogue-rail
+  p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 10px 0 15px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-catalogue-rail
+  .button {
+  width: 100%;
+  justify-content: center;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-planner-card
+  ul {
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-planner-card
+  li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-task-done, .aw-task-pending) {
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-task-done {
+  color: var(--success);
+  border-color: var(--success);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-resource-note
+  small {
+  color: var(--muted);
+  font-size: 10px;
+}
+body .application-shell.workspace-shell.lr-shell .aptitude-context-navigation {
+  min-width: 0;
+  padding: 5px 4px 20px;
+  color: var(--text);
+  font: inherit;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  min-height: 34px;
+  width: 100%;
+  padding: 7px 9px;
+  color: inherit;
+  font: inherit;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  button:hover {
+  background: var(--surface2);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-back {
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-heading {
+  padding: 0 9px 15px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-heading
+  > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-heading
+  h2 {
+  font: 600 14px/1.5 var(--font-sans);
+  margin-top: 5px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-resource {
+  margin-bottom: 15px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-resource
+  svg:last-child {
+  margin-left: auto;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-group {
+  margin-top: 17px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-group
+  h3 {
+  padding: 0 9px;
+  font: 600 10px var(--font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-group
+  ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-group
+  button[aria-current="page"] {
+  background: var(--surface2);
+  outline: 1px solid var(--line-strong);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-group
+  button
+  > span {
+  flex: 1;
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-context-navigation
+  .aw-context-group
+  > p {
+  color: var(--muted);
+  font-size: 10px;
+  padding: 0 9px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-intro-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-symbol {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: var(--surface2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-intro-copy
+  h2 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-intro-copy
+  p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  max-width: 750px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-start {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-start
+  > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-facts
+  strong {
+  display: block;
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 10px 0 5px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-facts
+  h2 {
+  font: 600 12px var(--font-sans);
+  margin: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-set-facts
+  p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+  line-height: 1.7;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-instructions
+  h2 {
+  font-size: 16px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-instructions
+  ol {
+  padding-left: 22px;
+  margin: 16px 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-instructions
+  li {
+  padding: 6px 0;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-pool-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-pool-note
+  svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-question-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-question-heading {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 21px 0 13px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-question-card
+  .prose {
+  font-size: 13px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-options {
+  padding: 0;
+  margin: 22px 0 0;
+  border: 0;
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-options
+  legend {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  cursor: pointer;
+  background: var(--surface);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-row
+  input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--text);
+  flex-shrink: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-letter {
+  font: 600 11px var(--font-mono);
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-row.is-chosen {
+  outline: 1px solid var(--text);
+  background: var(--surface2);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-answer-row.is-correct, .aw-feedback.is-correct) {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--text);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-answer-row.is-incorrect, .aw-feedback.is-incorrect) {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--text);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-row:is(.is-correct, .is-incorrect) {
+  outline: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-row.is-correct
+  .aw-answer-outcome {
+  color: var(--success);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-row.is-incorrect
+  .aw-answer-outcome {
+  color: var(--danger);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-answer-guidance {
+  font-size: 10px;
+  line-height: 1.8;
+  margin: 9px 0 17px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 18px 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-feedback
+  svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-solution {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  margin-top: 17px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-solution
+  summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px;
+  cursor: pointer;
+  font-weight: 600;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-solution
+  summary
+  svg:last-child {
+  margin-left: auto;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-solution
+  > .prose {
+  padding: 0 14px 13px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-workspace-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 25px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-workspace-actions
+  > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-workspace-actions
+  button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+}
+body .application-shell.workspace-shell.lr-shell .aptitude-workflow .aw-clock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 17px 0 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-clock
+  > div {
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface2);
+  padding: 9px 4px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-clock
+  strong {
+  display: block;
+  font: 500 23px/1.3 var(--font-mono);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-clock
+  small {
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-time-limit {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-timer-actions {
+  margin-top: 17px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-timer-actions
+  button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  width: 100%;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-palette-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 17px 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-palette-buttons
+  button {
+  min-height: 32px;
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  box-shadow: none;
+  background: var(--surface);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-palette-buttons
+  button[aria-current="step"] {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-palette-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  padding: 0;
+  list-style: none;
+  font-size: 10px;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-palette-legend
+  li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-palette-legend
+  span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-palette-buttons .state-answered, .aw-palette-legend .state-answered) {
+  background: var(--surface2);
+  border-color: var(--text);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(.aw-palette-buttons .state-correct, .aw-palette-legend .state-correct) {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(
+    .aw-palette-buttons .state-incorrect,
+    .aw-palette-legend .state-incorrect
+  ) {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-question-palette
+  > p {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-evidence-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 1.8;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-evidence-note
+  svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-test-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-test-results
+  h1 {
+  font-size: 22px;
+  margin: 5px 0 7px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-test-results
+  p {
+  color: var(--muted);
+  font-size: 11px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-result-score {
+  font: 500 30px var(--font-mono);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-result-score
+  span {
+  color: var(--muted);
+  font-size: 17px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-test-results
+  dl {
+  display: flex;
+  gap: 18px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-test-results
+  dt {
+  font-size: 10px;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-test-results
+  dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+body .application-shell.workspace-shell.lr-shell .aptitude-workflow .aw-empty {
+  padding: 28px;
+  text-align: center;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  .aw-empty
+  :is(h2, p) {
+  margin: 10px 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.aptitude-workflow, .aptitude-context-navigation)
+  :is(button, a, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .aptitude-workflow
+  :is(button, input):disabled {
+  cursor: not-allowed;
+}
+@media (max-width: 1050px) {
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    :is(.aw-catalogue-layout, .aw-workspace-layout) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    :is(.aw-catalogue-rail, .aw-attempt-rail) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    :is(.aw-resource-note, .aw-evidence-note) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 600px) {
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    :is(.aw-catalogue-rail, .aw-attempt-rail) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-panel {
+    padding: 14px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-set-facts {
+    gap: 9px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-set-facts
+    .aw-panel {
+    padding: 12px 9px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-set-facts
+    strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-set-facts
+    h2 {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-set-facts
+    p {
+    font-size: 10px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-set-intro-copy {
+    gap: 12px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-set-symbol {
+    width: 43px;
+    height: 43px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-answer-row {
+    padding: 11px 9px;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-answer-outcome {
+    margin-left: auto;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-workspace-actions {
+    gap: 12px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-workspace-actions
+    > div {
+    flex: 1 1 100%;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    .aw-workspace-actions
+    button {
+    flex: 1;
+    min-height: 34px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .aptitude-workflow
+    :is(.aw-set-buttons button, .aw-resource-button, .aw-mode-buttons button) {
+    min-height: 32px;
+    min-width: 32px;
+  }
+}

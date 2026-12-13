@@ -1,0 +1,32 @@
+{
+  "contentId": "dsa-stable-compaction",
+  "version": 1,
+  "samples": [
+    {
+      "input": "0 4 0 -2 7",
+      "output": "4 -2 7 0 0"
+    }
+  ],
+  "tests": [
+    {
+      "input": "0 4 0 -2 7",
+      "output": "4 -2 7 0 0"
+    },
+    {
+      "input": "",
+      "output": ""
+    },
+    {
+      "input": "0 0 0",
+      "output": "0 0 0"
+    },
+    {
+      "input": "1 -1 2",
+      "output": "1 -1 2"
+    },
+    {
+      "input": "0 9",
+      "output": "9 0"
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+/* Keep room composition above the shared application density and paper-card rules. */
+.application-shell .interview-page.is-session {
+  max-width: 1680px;
+}
+.application-shell .interview-page.is-session > .page-title {
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 0;
+}
+.application-shell .interview-page.is-session > .page-title h1 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+.application-shell .interview-page.is-session > .text-button {
+  margin: 2px 0 8px;
+  padding-left: 0;
+}
+.application-shell .interview-page .interview-session-shell {
+  min-width: 0;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-session-bar {
+  margin-top: 0;
+  padding: 15px 18px;
+  gap: 14px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-session-bar
+  h2 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 3px 0 7px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-session-bar
+  .eyebrow {
+  font-size: 10px;
+}
+.application-shell .interview-page .interview-session-shell .interview-badges {
+  font-size: 11px;
+  gap: 7px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-progress {
+  margin: 0 4px 16px;
+  height: 2px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-room-grid {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  :is(.interview-main-column, .interview-side-column) {
+  gap: 16px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-side-column {
+  position: sticky;
+  top: 78px;
+  max-height: calc(100dvh - 94px);
+  overflow-y: auto;
+  padding: 0 4px 5px 0;
+  scrollbar-width: thin;
+  scroll-padding-block: 16px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  :is(
+    .round-stage,
+    .interviewer-question,
+    .interview-workspace-content,
+    .interview-record
+  ) {
+  scroll-margin-top: 90px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interviewer-question {
+  padding: 20px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interviewer-question
+  > .prose {
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 84ch;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interviewer-question
+  > .eyebrow {
+  margin: 17px 0 10px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interviewer-question
+  .interview-section-title {
+  margin-bottom: 12px;
+}
+.application-shell .interview-page .interview-session-shell .round-task-brief {
+  padding: 0;
+  margin: 16px 0 0;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .round-task-brief
+  > summary {
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .round-task-brief
+  > :not(summary) {
+  margin-inline: 14px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .round-task-brief
+  > button {
+  margin-bottom: 14px;
+}
+.application-shell .interview-page .interview-session-shell .interview-rubric {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-editor-tabs {
+  margin: 0;
+  padding: 8px 10px;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-editor-tabs
+  button {
+  font-size: 11px;
+  padding: 9px 11px;
+  border-radius: 5px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-workspace-content {
+  min-width: 0;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-workspace-content:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-answer-input {
+  padding: 18px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-answer-panel {
+  padding: 0;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-answer-input
+  > textarea {
+  min-height: 185px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-answer-actions {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  gap: 12px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-answer-panel
+  .studio-workspace {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 16px 18px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-answer-panel
+  .studio-workspace-heading
+  h3 {
+  font-size: 13px;
+}
+.application-shell .interview-page .interview-session-shell .interview-tools {
+  padding: 0;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  :is(.interview-tools, .interview-record)
+  > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  list-style: none;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  :is(.interview-tools, .interview-record)
+  > summary::-webkit-details-marker {
+  display: none;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  :is(.interview-tools, .interview-record)
+  > summary
+  > svg:last-child {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 160ms ease-out;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  :is(.interview-tools, .interview-record)[open]
+  > summary
+  > svg:last-child {
+  transform: rotate(180deg);
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  :is(.interview-tools, .interview-record)[open]
+  > summary {
+  border-bottom: 1px solid var(--line);
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-tools-body {
+  display: grid;
+  gap: 0;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-tools-body
+  > .panel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 15px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-tools-body
+  > .panel
+  + .panel {
+  border-top: 1px solid var(--line);
+}
+.application-shell .interview-page .interview-session-shell .interview-record {
+  padding: 0;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-record
+  > summary
+  .muted {
+  font-size: 10px;
+  font-weight: 400;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-record-body {
+  padding: 16px;
+  display: grid;
+  gap: 20px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-record-body
+  > .round-review-history {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-saved-work
+  > summary {
+  font-size: 13px;
+  font-weight: 600;
+  padding-bottom: 12px;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-record
+  .interview-turn {
+  border-color: var(--line);
+  box-shadow: none;
+}
+.application-shell
+  .interview-page
+  .interview-session-shell
+  .interview-record
+  .interview-timeline {
+  min-width: 0;
+}
+@media (max-width: 1250px) {
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-room-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-side-column {
+    order: -1;
+    display: grid;
+    grid-template-columns: minmax(250px, 0.95fr) minmax(0, 1.05fr);
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    align-items: start;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interviewer-avatar {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 700px) {
+  .application-shell .interview-page.is-session > .page-title h1 {
+    font-size: 17px;
+  }
+  .application-shell .interview-page.is-session > .page-title .title-actions {
+    display: none;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-session-bar {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-session-bar
+    h2 {
+    font-size: 16px;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-session-bar
+    > .button-row {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-side-column {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interviewer-avatar {
+    grid-row: auto;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-room-grid,
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-main-column {
+    gap: 14px;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interviewer-question {
+    padding: 16px;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-record
+    > summary {
+    flex-wrap: wrap;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-record
+    > summary
+    .muted {
+    flex-basis: 100%;
+    order: 2;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-editor-tabs
+    button {
+    flex: 1 0 auto;
+    justify-content: center;
+  }
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    .interview-answer-actions
+    > .button-row {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .application-shell
+    .interview-page
+    .interview-session-shell
+    :is(.interview-tools, .interview-record)
+    > summary
+    > svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "contentId": "dsa-nonadjacent-pick",
+  "version": 1,
+  "cases": [
+    {
+      "input": "5 1 6 9 4",
+      "output": "15"
+    },
+    {
+      "input": "",
+      "output": "0"
+    },
+    {
+      "input": "-4 -2 -9",
+      "output": "0"
+    },
+    {
+      "input": "8",
+      "output": "8"
+    },
+    {
+      "input": "1000000000 0 1000000000 0 1000000000",
+      "output": "3000000000"
+    }
+  ]
+}

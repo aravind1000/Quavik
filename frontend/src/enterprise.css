@@ -1,0 +1,541 @@
+/* Compact, productive learning workspaces; public landing remains independent. */
+.workspace-shell {
+  --sidebar-width: 248px;
+  --workspace-gutter: 24px;
+  min-height: 100dvh;
+}
+.workspace-shell .sidebar.sidebar-premium {
+  width: var(--sidebar-width);
+  padding: 15px 12px 10px;
+  background: var(--surface);
+  transition:
+    width 160ms ease,
+    transform 160ms ease;
+}
+.workspace-shell .sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.workspace-shell .sidebar-brand-row .brand {
+  flex: 1;
+  min-width: 0;
+  padding: 0 3px;
+}
+.workspace-shell .sidebar .brand-copy > strong {
+  font-size: 17px;
+}
+.workspace-shell .sidebar .brand-copy > small {
+  display: none;
+}
+.workspace-shell .sidebar .quavik-mark {
+  width: 28px;
+  height: 30px;
+}
+.workspace-shell .sidebar-toggle:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+.workspace-shell .workspace-context {
+  margin: 10px 3px 14px;
+  padding: 9px 5px 12px;
+}
+.workspace-shell .workspace-context strong {
+  font-size: 11px;
+}
+.workspace-shell .workspace-context > div > span {
+  font-size: 9px;
+}
+.workspace-shell .sidebar .nav-section {
+  margin-bottom: 16px;
+}
+.workspace-shell .sidebar .nav-label {
+  font-size: 8px;
+  letter-spacing: 0.85px;
+  padding-left: 10px;
+}
+.workspace-shell .sidebar nav a.nav-link,
+.workspace-shell .sidebar nav > a {
+  min-height: 36px;
+  border-radius: 6px;
+  padding: 8px 10px;
+  gap: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.workspace-shell .sidebar nav > a {
+  display: flex;
+  color: var(--muted);
+}
+.workspace-shell .sidebar nav > a.active {
+  background: var(--tint);
+  color: var(--accent-ink);
+}
+.workspace-shell .sidebar .nav-link-trail {
+  display: none;
+}
+.workspace-shell .sidebar .sidebar-pack {
+  display: none;
+}
+.workspace-shell .sidebar-bottom {
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+}
+.workspace-shell .account-row {
+  padding: 10px 3px !important;
+}
+.workspace-shell .account-link strong {
+  font-size: 11px;
+}
+.workspace-shell .account-link small {
+  font-size: 9px;
+}
+.workspace-shell .account-options {
+  padding: 0 4px;
+}
+.workspace-shell .account-options a,
+.workspace-shell .account-options button {
+  font-size: 10px;
+}
+.workspace-shell .workspace-top.workspace-top-premium {
+  margin-left: var(--sidebar-width);
+  min-height: 56px;
+  padding: 0 var(--workspace-gutter);
+  gap: 18px;
+}
+.workspace-shell .workspace-breadcrumb {
+  gap: 9px;
+  font-size: 11px;
+}
+.workspace-shell .workspace-breadcrumb strong {
+  font-size: 12px;
+}
+.workspace-header-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 200px;
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 0;
+  gap: 20px;
+}
+.workspace-header-brand[hidden] {
+  display: none;
+}
+.workspace-shell .workspace-header-brand .brand {
+  gap: 8px;
+  padding: 0;
+}
+.workspace-shell .workspace-header-brand .brand-copy > strong {
+  font-size: 17px;
+  line-height: 1.2;
+  white-space: nowrap;
+  letter-spacing: -0.6px;
+}
+.workspace-header-brand .brand-copy > small {
+  display: none;
+}
+.workspace-shell .workspace-header-brand .quavik-mark {
+  width: 26px;
+  height: 28px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.workspace-header-brand .quavik-mark svg {
+  width: 23px;
+  height: 23px;
+}
+.workspace-shell .sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+.workspace-shell .workspace-searchbar {
+  width: 285px;
+}
+.workspace-shell .workspace-searchbar input {
+  font-size: 11px;
+  min-height: 32px;
+}
+.workspace-shell .app-main {
+  margin-left: var(--sidebar-width);
+  padding: 24px var(--workspace-gutter) 48px;
+  min-height: calc(100dvh - 56px);
+}
+.workspace-shell .page-title {
+  margin-bottom: 22px;
+  gap: 16px;
+}
+.workspace-shell .page-title h1 {
+  font-size: clamp(23px, 2vw, 29px);
+  letter-spacing: -0.85px;
+}
+.workspace-shell .page-title p {
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.workspace-shell .eyebrow {
+  letter-spacing: 0.9px;
+  font-size: 8px;
+}
+.workspace-shell .page-title .eyebrow {
+  margin-bottom: 7px;
+}
+.workspace-shell .breadcrumbs {
+  margin-bottom: 16px;
+}
+.workspace-shell .panel {
+  border-radius: 8px;
+}
+.workspace-shell .section-heading {
+  margin-bottom: 17px;
+}
+.workspace-shell .filters {
+  gap: 9px;
+}
+.workspace-shell .filters input,
+.workspace-shell .filters select {
+  min-height: 37px;
+}
+.workspace-shell .content-card {
+  border-radius: 8px;
+}
+.workspace-shell .content-card h3 {
+  font-size: 17px;
+}
+.workspace-shell .card-grid,
+.workspace-shell .lesson-grid {
+  gap: 15px;
+}
+.workspace-shell .learning-workspace {
+  gap: 16px;
+}
+.workspace-shell .problem-body {
+  padding: 22px;
+}
+.workspace-shell .problem-panel .tabs {
+  scrollbar-width: thin;
+}
+.workspace-shell .problem-panel .tabs button {
+  padding: 13px 12px;
+  font-size: 11px;
+}
+.workspace-shell .editor-column {
+  min-width: 0;
+}
+.workspace-shell .editor-actions {
+  padding: 12px 0;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.workspace-shell .editor-actions > div {
+  gap: 7px;
+}
+.workspace-shell .execution-note {
+  margin-top: 12px;
+  border-radius: 7px;
+  padding: 13px;
+}
+.workspace-shell .test-semantics {
+  padding: 16px;
+}
+.workspace-shell .design-answer {
+  min-width: 0;
+  padding: 19px;
+}
+.design-answer > .enterprise-editor {
+  margin: 16px 0;
+}
+.workspace-shell .lesson-practice-workspace {
+  min-width: 0;
+  margin-top: 20px;
+  padding: 20px;
+}
+.lesson-practice-workspace .enterprise-editor {
+  margin-top: 16px;
+}
+.enterprise-editor {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.enterprise-editor .editor-toolbar {
+  min-height: 43px;
+  padding: 7px 11px;
+  gap: 12px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--line);
+}
+.enterprise-editor .editor-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    11px Consolas,
+    monospace;
+  color: var(--text);
+}
+.enterprise-editor .editor-file > svg {
+  flex-shrink: 0;
+  color: var(--accent-ink);
+}
+.enterprise-editor .editor-file > small {
+  color: var(--muted);
+  font: 9px var(--font-sans);
+}
+.enterprise-editor .code-textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  padding: 16px;
+  resize: vertical;
+  font:
+    13px/1.7 "Cascadia Code",
+    Consolas,
+    monospace;
+  tab-size: 4;
+}
+.enterprise-editor .code-textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.enterprise-editor .editor-status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 14px;
+  min-height: 31px;
+  padding: 8px 11px;
+  font-size: 9px;
+  line-height: 1.5;
+  background: var(--surface2);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.enterprise-editor .editor-status > span:first-child {
+  white-space: nowrap;
+}
+.enterprise-editor .editor-loading {
+  min-height: 220px;
+  font-size: 12px;
+  padding: 24px;
+  border: 0;
+}
+.workspace-shell .ps-editor {
+  padding: 22px;
+}
+.workspace-shell .ps-full-editor {
+  min-width: 0;
+  margin-top: 3px;
+}
+.workspace-shell .admin-editor .field .enterprise-editor {
+  margin-top: 10px;
+}
+.lab-source-workspace {
+  margin: 20px 0 24px;
+  min-width: 0;
+}
+.lab-source-heading,
+.lab-source-heading > div,
+.lab-source-file,
+.lab-source-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lab-source-heading {
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+.lab-source-heading > div {
+  font-size: 12px;
+}
+.lab-source-heading > div > svg {
+  color: var(--accent-ink);
+}
+.lab-source-file {
+  padding: 10px 12px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 10px;
+  color: var(--accent-ink);
+}
+.lab-source-file > svg {
+  flex-shrink: 0;
+}
+.lab-source-file > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font:
+    11px/1.6 Consolas,
+    monospace;
+}
+.lab-source-file > small {
+  margin-left: auto;
+  font-size: 9px;
+  color: var(--muted);
+}
+.lab-source-actions {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.lab-source-workspace > p {
+  line-height: 1.75;
+}
+.workspace-shell .incident-layout {
+  grid-template-columns: 170px minmax(0, 1fr) 190px;
+  gap: 17px;
+}
+.workspace-shell .incident-main {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .workspace-shell.sidebar-hidden {
+    --sidebar-width: 0px;
+  }
+  .sidebar-hidden .sidebar.sidebar-premium {
+    width: 248px;
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@media (max-width: 1279px) {
+  .workspace-shell .incident-layout {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+  .workspace-shell .incident-hints {
+    grid-column: 2;
+  }
+  .workspace-shell .workspace-searchbar {
+    width: 240px;
+  }
+}
+@media (max-width: 1023px) {
+  .workspace-shell {
+    --sidebar-width: 0px;
+    --workspace-gutter: 22px;
+  }
+  .workspace-shell .sidebar.sidebar-premium {
+    width: 268px;
+    padding: 19px 15px 12px;
+  }
+  .workspace-shell .sidebar .brand-copy > strong {
+    font-size: 19px;
+  }
+  .workspace-shell .workspace-top.workspace-top-premium {
+    margin-left: 0;
+    padding-left: var(--workspace-gutter);
+  }
+  .workspace-shell .app-main {
+    margin-left: 0;
+  }
+  .workspace-shell .learning-workspace {
+    grid-template-columns: 1fr;
+  }
+  .workspace-shell .reading-workspace {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+}
+@media (max-width: 760px) {
+  .workspace-shell {
+    --workspace-gutter: 16px;
+  }
+  .workspace-shell .workspace-top.workspace-top-premium {
+    min-height: 55px;
+    gap: 12px;
+    padding-right: 16px;
+  }
+  .workspace-shell .workspace-breadcrumb > span,
+  .workspace-shell .workspace-breadcrumb > svg {
+    display: none;
+  }
+  .workspace-header-brand ~ strong {
+    display: none;
+  }
+  .workspace-shell .workspace-top-actions {
+    gap: 0;
+  }
+  .workspace-shell .workspace-searchbar {
+    display: none;
+  }
+  .workspace-shell .app-main {
+    padding-top: 23px;
+  }
+  .workspace-shell .page-title h1 {
+    font-size: 25px;
+  }
+  .workspace-shell .page-title {
+    gap: 13px;
+  }
+  .workspace-shell .reading-workspace,
+  .workspace-shell .incident-layout {
+    grid-template-columns: 1fr;
+  }
+  .workspace-shell .incident-hints {
+    grid-column: 1;
+  }
+  .workspace-shell .problem-body {
+    padding: 18px;
+  }
+  .workspace-shell .ps-editor {
+    padding: 17px;
+  }
+  .workspace-shell .design-answer {
+    padding: 17px;
+  }
+  .enterprise-editor .editor-toolbar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .enterprise-editor .editor-file {
+    flex: 1;
+  }
+  .enterprise-editor .editor-status {
+    font-size: 8px;
+    gap: 5px;
+  }
+  .lab-source-heading {
+    align-items: start;
+  }
+  .lab-source-actions > .button,
+  .lab-source-actions > button {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-shell .sidebar.sidebar-premium {
+    transition: none;
+  }
+}

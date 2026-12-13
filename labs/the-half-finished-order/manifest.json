@@ -1,0 +1,23 @@
+{
+  "id": "the-half-finished-order",
+  "contentVersion": 2,
+  "runnerVersion": "lab-evaluator-4",
+  "springBootVersion": "4.1.2",
+  "h2Version": "2.3.232",
+  "language": "JAVA_21",
+  "allowedFiles": [
+    "src/main/java/dev/quavik/lab/OrderService.java"
+  ],
+  "learnerBuildCommands": false,
+  "baselineFailure": "After a forced failure, expected zero orders/reservations but baseline retains one of each.",
+  "referenceGuarantee": "Failure rolls back both tables; success commits; a later failure preserves earlier committed work.",
+  "followUp": "Transaction isolation between operations: perform a successful checkout, then a failed one. The earlier committed order must remain while the failed order adds no rows. The follow-up regression is laterFailureDoesNotUndoEarlierSuccess.",
+  "approaches": [
+    {
+      "id": "transaction-template",
+      "title": "Explicit TransactionTemplate boundary",
+      "file": "approaches/transaction-template/OrderService.java",
+      "permittedSource": "src/main/java/dev/quavik/lab/OrderService.java"
+    }
+  ]
+}

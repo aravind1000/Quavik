@@ -1,0 +1,16 @@
+{
+  "id": "the-slow-catalogue",
+  "contentVersion": 2,
+  "runnerVersion": "lab-evaluator-3",
+  "springBootVersion": "4.1.2",
+  "h2Version": "2.3.232",
+  "language": "JAVA_21",
+  "allowedFiles": [
+    "src/main/java/dev/quavik/lab/CatalogueService.java"
+  ],
+  "learnerBuildCommands": false,
+  "baselineFailure": "Expected at most 2 queries, baseline issues 21 for 20 products.",
+  "referenceGuarantee": "Correct ordered data with at most two queries; uncategorized product preserved.",
+  "followUp": "Optional relation constraint: include a product with category_id NULL and retain it with category null. The follow-up regression is leftJoinKeepsUncategorisedProduct. Do not meet the query budget by dropping data.",
+  "approaches": []
+}

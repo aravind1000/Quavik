@@ -1,0 +1,718 @@
+/* Paper surfaces for the existing Quavik product. Layout and feature contracts
+   remain in their modules; this final layer defines the shared visual finish. */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+:root {
+  --type-page-title: 28px;
+  --type-section-title: 21px;
+  --type-card-title: 17px;
+  --type-body: 14px;
+}
+body :is(.application-shell, .admin-studio, .admin-access) {
+  font-family: var(--font-sans);
+}
+body
+  :is(
+    .application-shell.workspace-shell.lr-shell,
+    .application-shell.public-shell .public-main,
+    .admin-studio.admin-studio,
+    .admin-access
+  )
+  :is(h1, h2, h3, h4) {
+  font-family: var(--display-font);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+body :is(.application-shell, .admin-studio, .admin-access) :is(code, pre, kbd) {
+  font-family: var(--font-mono);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.page-title, .ps-heading)
+  h1 {
+  font-size: var(--type-page-title);
+  line-height: 1.2;
+}
+body .application-shell.workspace-shell.lr-shell .dashboard-welcome h1 {
+  font-size: 32px;
+  line-height: 1.15;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.page-title p, .dashboard-welcome-copy > p, .prose) {
+  font-size: 14px;
+  line-height: 1.75;
+}
+body .application-shell.workspace-shell.lr-shell .prose :is(h1, h2) {
+  font-size: 23px;
+}
+body .application-shell.workspace-shell.lr-shell .prose h3 {
+  font-size: 18px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.content-card, .incident-card, .note-card, .portfolio-card)
+  h3 {
+  font-size: 17px;
+}
+body
+  :is(.application-shell, .admin-studio, .admin-access)
+  :is(.eyebrow, .ps-kicker, .hero-kicker) {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.065em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Clear control outlines and tactile primary actions, without changing targets. */
+body
+  :is(
+    .application-shell.workspace-shell.lr-shell,
+    .application-shell.public-shell .public-main,
+    .admin-studio.admin-studio,
+    .admin-access
+  )
+  :is(button, .button):not(
+    :where(
+      .code-workbench *,
+      .monaco-editor *,
+      .lr-navigation *,
+      .lr-account-popover *,
+      .lr-profile *,
+      .lr-prep-hub *
+    )
+  ) {
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  min-height: 36px;
+  gap: 7px;
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease-out,
+    background-color 180ms ease-out;
+}
+body
+  :is(
+    .application-shell.workspace-shell.lr-shell,
+    .application-shell.public-shell .public-main,
+    .admin-studio.admin-studio,
+    .admin-access
+  )
+  :is(button.primary, .button.primary, .hero-primary) {
+  color: var(--action-contrast);
+  background: var(--action);
+  border: var(--border);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+body
+  :is(
+    .application-shell.workspace-shell.lr-shell,
+    .application-shell.public-shell .public-main,
+    .admin-studio.admin-studio,
+    .admin-access
+  )
+  :is(button.primary, .button.primary, .hero-primary):hover:not(:disabled) {
+  color: var(--action-contrast);
+  background: var(--action-hover);
+  border-color: var(--text);
+  box-shadow: 5px 5px 0 var(--shadow-ink);
+  transform: translate(-2px, -2px);
+}
+body
+  :is(
+    .application-shell.workspace-shell.lr-shell,
+    .application-shell.public-shell .public-main,
+    .admin-studio.admin-studio,
+    .admin-access
+  )
+  :is(button.primary, .button.primary, .hero-primary):active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+body
+  :is(.application-shell, .admin-studio, .admin-access)
+  :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+body
+  :is(
+    .application-shell.workspace-shell.lr-shell,
+    .application-shell.public-shell .public-main,
+    .admin-studio.admin-studio,
+    .admin-access
+  )
+  :is(input, select, textarea):not(
+    :where(
+      .code-workbench *,
+      .monaco-editor *,
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"]
+    )
+  ) {
+  border-color: var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+body .application-shell :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--success);
+}
+
+/* Opaque, squared paper cards. Lists inside a card keep their thin separators. */
+body
+  :is(
+    .application-shell.workspace-shell.lr-shell,
+    .application-shell.public-shell .public-main
+  )
+  :is(
+    .panel,
+    .content-card,
+    .stat-card,
+    .metric,
+    .dashboard-welcome,
+    .dashboard-lab-banner,
+    .note-card,
+    .portfolio-card,
+    .incident-card,
+    .plan-day,
+    .revision-card,
+    .state,
+    .auth-form,
+    .ps-editor,
+    .problem-panel,
+    .code-panel,
+    .path-card,
+    .rally-cta,
+    .feature-panel,
+    .rhythm-panel,
+    .incident-shelf-card,
+    .daily-challenge
+  ) {
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  background-image: none;
+  box-shadow: var(--shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .application-shell.workspace-shell.lr-shell .dashboard-welcome {
+  padding: 28px;
+}
+body .application-shell.workspace-shell.lr-shell .dashboard-next-card {
+  border-top: var(--border);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.metric-icon, .next-card-symbol, .icon-tile) {
+  background: var(--surface2);
+  color: var(--text);
+  border-radius: 6px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.metric > strong, .topic-progress strong) {
+  font-family: var(--display-font);
+  font-weight: 700;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.dashboard-art-glow, .dashboard-art-spark) {
+  display: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.dashboard-orbit, .dashboard-orbit-core) {
+  background: var(--surface2);
+  border-color: var(--line-strong);
+  color: var(--text);
+  box-shadow: none;
+}
+body .application-shell.workspace-shell.lr-shell .dashboard-orbit-core {
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transform: rotate(-4deg);
+}
+body .application-shell.workspace-shell.lr-shell .dashboard-art {
+  transform-style: flat;
+  perspective: none;
+}
+body .application-shell.workspace-shell.lr-shell .dashboard-orbit {
+  display: none;
+}
+body .application-shell.workspace-shell.lr-shell .dashboard-orbit-chip {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .dashboard-orbit-chip.chip-labs {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+/* Existing tree navigation and collapsed-header behavior are kept intact. */
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.sidebar.lr-sidebar, .workspace-top.lr-workspace-header) {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  :is(.lr-nav-link, .lr-branch-toggle) {
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-branch-items
+  .lr-nav-link {
+  font-size: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-section-toggle {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-nav-link.active {
+  color: var(--surface);
+  background: var(--text);
+  box-shadow: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-branch-items {
+  border-left-color: var(--line-strong);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-branch-items
+  > li::before {
+  background: var(--line-strong);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.lr-header-location, .lr-account-trigger strong) {
+  font-size: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.lr-pack-link, .lr-sidebar-pack, .lr-brand-capsule) {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+body
+  .application-shell
+  :is(
+    .lr-account-popover,
+    .explore-menu-panel,
+    .search-dialog,
+    .modal,
+    .toast
+  ) {
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .application-shell .scrim {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .application-shell .brand .brand-copy > strong {
+  font-family: var(--display-font);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+body .application-shell .brand .quavik-mark {
+  background: transparent;
+  color: var(--text);
+  border-radius: 6px;
+  box-shadow: none;
+}
+body :is(.application-shell, .admin-studio, .admin-access) .lucide {
+  stroke-width: 1.5;
+}
+
+/* A wider, quiet public layout with the same original copy and destinations. */
+body .application-shell.public-shell .public-header.premium-header {
+  width: calc(100% - 48px);
+  max-width: 1180px;
+  margin-top: 18px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+body .application-shell.public-shell .public-header .header-start {
+  background: var(--action);
+  color: var(--action-contrast);
+  border: var(--border);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+body .application-shell.workspace-shell.lr-shell .dashboard-welcome .eyebrow {
+  color: var(--muted);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  > :is(
+    .rally-hero,
+    .qv-practice-cycle,
+    .subject-ribbon,
+    .rally-section,
+    .rally-cta,
+    .rally-footer,
+    .site-faq
+  ) {
+  max-width: 1180px;
+}
+body .application-shell.public-shell .qv-landing .rally-hero {
+  gap: 48px;
+  margin-top: 30px;
+  padding: 44px 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='1' cy='1' r='.65' fill='%238E8575' opacity='.25'/%3E%3C/svg%3E");
+}
+body .application-shell.public-shell .qv-landing .rally-hero h1 {
+  max-width: 580px;
+  font-family: var(--display-font);
+  font-size: clamp(38px, 4.2vw, 60px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+body .application-shell.public-shell .qv-landing .rally-hero h1 > span {
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+}
+body .application-shell.public-shell .qv-landing .rally-hero-copy > p {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 490px;
+  margin-top: 22px;
+}
+body .application-shell.public-shell .qv-landing .hero-actions {
+  margin-top: 28px;
+  gap: 14px;
+}
+body .application-shell.public-shell .qv-landing .hero-actions .button {
+  min-height: 43px;
+  padding: 11px 15px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+body .application-shell.public-shell .qv-landing .hero-secondary {
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.hero-kicker, .hero-reassurance svg, .hero-discover > span, .path-arrow) {
+  color: var(--muted);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(
+    .rally-section-heading h2,
+    .rhythm-copy h2,
+    .rally-cta h2,
+    .site-faq h2,
+    .public-faq h2
+  ) {
+  font-family: var(--display-font);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.rally-section-heading h2 span, .rhythm-copy h2 span) {
+  color: var(--text);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.path-card h3, .incident-shelf-card h3) {
+  font-family: var(--display-font);
+  font-size: 25px;
+  font-weight: 700;
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.rally-section-heading > p, .path-card > p, .rhythm-copy > p) {
+  font-size: 14px;
+  line-height: 1.75;
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(
+    .path-card,
+    .incident-shelf-card,
+    .qv-practice-cycle,
+    .qv-hero-workbench
+  ) {
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(
+    .platform-feature-panel,
+    .platform-preview,
+    .rhythm-section,
+    .rhythm-card
+  ) {
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.platform-feature-panel, .rhythm-card) {
+  background: var(--surface);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.platform-tabs, .platform-preview, .rhythm-section) {
+  background: var(--surface2);
+  border-radius: var(--radius);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  .platform-tabs
+  button[aria-selected="true"] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(
+    .platform-feature-icon,
+    .subject-icon,
+    .mini-incident-card > svg,
+    .ribbon-subject .subject-icon,
+    .rhythm-card .subject-icon
+  ) {
+  color: var(--text);
+  background: var(--surface2);
+}
+body .application-shell.public-shell .qv-landing .cta-orbit {
+  color: var(--text);
+}
+body .application-shell.public-shell .qv-landing .cta-orbit > span {
+  border-color: var(--line-strong);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  .rally-footer
+  > div:first-child
+  > span {
+  font-family: var(--font-accent);
+  font-size: 16px;
+  font-style: italic;
+}
+body .application-shell.public-shell .qv-landing .path-card:hover {
+  box-shadow: 5px 5px 0 var(--shadow-ink);
+  transform: translate(-2px, -2px);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.path-number, .pattern-bracket, .path-illustration > svg) {
+  color: var(--text);
+  text-shadow: none;
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.mini-code-card, .mini-incident-card, .evidence-node) {
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+body .application-shell.public-shell .qv-landing .pattern-dot {
+  background: var(--success);
+  box-shadow: none;
+}
+
+/* Flatten the existing illustrative incident preview into printed cards. */
+body .application-shell.public-shell .qv-landing .spatial-preview {
+  background: var(--surface);
+  perspective: none;
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.scene-glow, .scene-orb, .scene-cube, .scene-platform, .scene-orbit) {
+  display: none;
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.scene-entrance, .spatial-stage) {
+  transform: none;
+  transform-style: flat;
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.scene-window, .scene-ticket, .scene-foundation) {
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+body .application-shell.public-shell .qv-landing .scene-window {
+  top: 90px;
+  transform: rotate(-1deg);
+}
+body .application-shell.public-shell .qv-landing .scene-ticket {
+  top: 16px;
+  left: 18px;
+  transform: rotate(2deg);
+}
+body .application-shell.public-shell .qv-landing .scene-foundation {
+  transform: rotate(1deg);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(
+    .scene-toolbar,
+    .scene-trace,
+    .scene-ticket small,
+    .scene-ticket div > span,
+    .scene-code > div > span
+  ) {
+  color: var(--muted);
+  border-color: var(--line);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.scene-toolbar > svg, .scene-ticket-icon, .scene-foundation-icon) {
+  color: var(--text);
+  background: var(--surface2);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.scene-code b, .scene-code em) {
+  color: var(--link);
+}
+body .application-shell.public-shell .qv-landing .scene-code-focus {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.scene-trace-tag, .scene-trace > svg) {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success);
+}
+body
+  .application-shell.public-shell
+  .qv-landing
+  :is(.scene-dots i, .scene-ticket-dot, .scene-code-focus > i) {
+  background: var(--muted);
+}
+body .application-shell.public-shell .qv-landing .scene-ticket strong {
+  font-family: var(--display-font);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  body .application-shell.public-shell .qv-landing .rally-hero {
+    gap: 24px;
+    padding-block: 28px;
+    margin-top: 20px;
+  }
+  body .application-shell.public-shell .qv-landing .rally-hero h1 {
+    font-size: clamp(36px, 8.8vw, 48px);
+  }
+  body
+    .application-shell.public-shell
+    .qv-landing
+    :is(.rally-section-heading h2, .rhythm-copy h2, .rally-cta h2) {
+    font-size: 27px;
+  }
+  body .application-shell.workspace-shell.lr-shell .dashboard-welcome {
+    padding: 22px;
+  }
+  body .application-shell.workspace-shell.lr-shell .dashboard-welcome h1 {
+    font-size: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .application-shell :is(button, .button, .path-card) {
+    transition: none;
+  }
+  body
+    :is(
+      .application-shell.workspace-shell.lr-shell,
+      .application-shell.public-shell .public-main,
+      .admin-studio.admin-studio
+    )
+    :is(button.primary, .button.primary, .hero-primary, .path-card):is(
+      :hover,
+      :active
+    ) {
+    transform: none;
+  }
+}

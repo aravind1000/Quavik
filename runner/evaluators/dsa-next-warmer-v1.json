@@ -1,0 +1,32 @@
+{
+  "contentId": "dsa-next-warmer",
+  "version": 1,
+  "samples": [
+    {
+      "input": "5 5 7 6 8",
+      "output": "2 1 2 1 0"
+    }
+  ],
+  "tests": [
+    {
+      "input": "5 5 7 6 8",
+      "output": "2 1 2 1 0"
+    },
+    {
+      "input": "",
+      "output": ""
+    },
+    {
+      "input": "3 2 1",
+      "output": "0 0 0"
+    },
+    {
+      "input": "1 2 3",
+      "output": "1 1 0"
+    },
+    {
+      "input": "4 4",
+      "output": "0 0"
+    }
+  ]
+}

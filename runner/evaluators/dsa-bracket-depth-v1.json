@@ -1,0 +1,36 @@
+{
+  "contentId": "dsa-bracket-depth",
+  "version": 1,
+  "samples": [
+    {
+      "input": "([]{})",
+      "output": "2"
+    }
+  ],
+  "tests": [
+    {
+      "input": "([]{})",
+      "output": "2"
+    },
+    {
+      "input": "([)]",
+      "output": "-1"
+    },
+    {
+      "input": "",
+      "output": "0"
+    },
+    {
+      "input": "(()",
+      "output": "-1"
+    },
+    {
+      "input": "{}[]()",
+      "output": "1"
+    },
+    {
+      "input": "}",
+      "output": "-1"
+    }
+  ]
+}

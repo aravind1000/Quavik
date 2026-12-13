@@ -1,0 +1,16 @@
+{
+  "id": "the-retry-spiral",
+  "contentVersion": 2,
+  "runnerVersion": "lab-evaluator-3",
+  "springBootVersion": "4.1.2",
+  "h2Version": "2.3.232",
+  "language": "JAVA_21",
+  "allowedFiles": [
+    "src/main/java/dev/quavik/lab/PaymentService.java"
+  ],
+  "learnerBuildCommands": false,
+  "baselineFailure": "Exhausted operation uses nine local stub calls; decline is repeated.",
+  "referenceGuarantee": "At most three calls for temporary failure; decline once; eventual success on third scripted call.",
+  "followUp": "Permanent-failure classification: a declined operation must be attempted once, while two temporary failures followed by success use exactly three calls with the same request ID. Regressions are declineIsNotRetried and transientFailureCanRecoverWithinBudget.",
+  "approaches": []
+}

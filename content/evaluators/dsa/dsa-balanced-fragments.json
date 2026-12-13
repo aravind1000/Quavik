@@ -1,0 +1,26 @@
+{
+  "contentId": "dsa-balanced-fragments",
+  "version": 1,
+  "cases": [
+    {
+      "input": "LRLLRRLR",
+      "output": "3"
+    },
+    {
+      "input": "",
+      "output": "0"
+    },
+    {
+      "input": "LLLLRRRR",
+      "output": "1"
+    },
+    {
+      "input": "RLRL",
+      "output": "2"
+    },
+    {
+      "input": "LLRRLR",
+      "output": "2"
+    }
+  ]
+}

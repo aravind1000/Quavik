@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>SQL Review Cards · Quavik</title>
+  <style>
+    :root{color-scheme:light dark;--paper:#fffdf8;--ink:#1b1a17;--muted:#625c51;--line:#b8ad99;--wash:#f3ecdf;--accent:#ad361b}*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:36px 24px 48px}header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:22px}.brand,.number{font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.brand{color:var(--accent)}h1{font-size:34px;line-height:1.15;margin:10px 0}h2{font-size:22px;line-height:1.2;margin:8px 0 14px}h3{font-size:17px;margin:0 0 8px}p{margin:8px 0}.muted{color:var(--muted)}.fixtures{padding:20px;background:var(--paper);border:1.5px solid var(--ink);margin-bottom:24px}.fixture-grid,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left}caption{font-weight:750;text-align:left;padding:7px 0}code,pre{font:12.5px/1.5 ui-monospace,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);padding:12px;border-left:3px solid var(--accent)}.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:20px;break-inside:avoid;page-break-inside:avoid}.number{color:var(--muted)}.hint{border-top:1px solid var(--line);padding-top:9px}.expected{margin:14px 0}footer{border-top:2px solid var(--ink);padding-top:15px;font-size:12px;margin-top:25px;color:var(--muted)}@media(max-width:700px){main{padding:24px 14px}.fixture-grid,.cards{grid-template-columns:1fr}h1{font-size:29px}}@media screen and (prefers-color-scheme:dark){:root{--paper:#1b1a17;--ink:#ede8db;--muted:#c2b8a4;--line:#807764;--wash:#12110f;--accent:#ff9c80}}@page{size:A4;margin:12mm}@media print{:root{--paper:#fff;--ink:#111;--muted:#444;--line:#aaa;--wash:#f4f4f4;--accent:#333}body{background:#fff;font-size:9.5pt;line-height:1.35}main{padding:0;max-width:none}h1{font-size:24pt}h2{font-size:14pt}pre,code{font-size:8pt;line-height:1.35}table{font-size:8pt}.fixtures,.card{padding:11px;border-radius:0}.cards{gap:10px}.fixture-grid{gap:12px}th,td{padding:3px 4px}footer{font-size:8pt}}
+  </style>
+</head>
+<body><main>
+  <header><div class="brand">Quavik · Original learning resource · Edition 1</div><h1>SQL Review Cards</h1><p>Eight connected exercises about joins, groups, missing rows and windows. Write a query before reading its review query, then compare exact rows and explain why each join preserves the intended grain.</p><p class="muted">All people, teams and work records below are synthetic. Queries use PostgreSQL-compatible SQL and ordinary ISO date strings. Use a disposable local practice database; this file connects to no database. Print from your browser for a paper review set.</p></header>
+
+  <section class="fixtures" aria-labelledby="fixtures-title">
+    <h2 id="fixtures-title">One small dataset; several ways to be wrong</h2>
+    <p><code>teams.team_id</code>, <code>members.member_id</code>, <code>work_logs.log_id</code> and <code>deliveries.delivery_id</code> are primary keys. Member team IDs may be <code>NULL</code>; other foreign keys reference their named parent. Minutes are nonnegative and not null. There is deliberately no unique constraint on member/day.</p>
+    <div class="fixture-grid">
+      <table><caption>teams</caption><thead><tr><th>team_id</th><th>team_name</th></tr></thead><tbody><tr><td>1</td><td>Cedar</td></tr><tr><td>2</td><td>Birch</td></tr><tr><td>3</td><td>Maple</td></tr></tbody></table>
+      <table><caption>members</caption><thead><tr><th>member_id</th><th>member_name</th><th>team_id</th></tr></thead><tbody><tr><td>11</td><td>Ada</td><td>1</td></tr><tr><td>12</td><td>Bo</td><td>1</td></tr><tr><td>13</td><td>Cy</td><td>2</td></tr><tr><td>14</td><td>Dee</td><td>NULL</td></tr><tr><td>15</td><td>Eli</td><td>2</td></tr></tbody></table>
+      <table><caption>work_logs</caption><thead><tr><th>log_id</th><th>member_id</th><th>work_day</th><th>minutes</th></tr></thead><tbody><tr><td>101</td><td>11</td><td>2026-01-03</td><td>30</td></tr><tr><td>102</td><td>11</td><td>2026-01-03</td><td>15</td></tr><tr><td>103</td><td>12</td><td>2026-01-03</td><td>20</td></tr><tr><td>104</td><td>13</td><td>2026-01-04</td><td>40</td></tr><tr><td>105</td><td>13</td><td>2026-01-05</td><td>10</td></tr><tr><td>106</td><td>14</td><td>2026-01-03</td><td>25</td></tr></tbody></table>
+      <table><caption>deliveries</caption><thead><tr><th>delivery_id</th><th>team_id</th><th>created_day</th><th>status</th></tr></thead><tbody><tr><td>201</td><td>1</td><td>2026-01-03</td><td>DONE</td></tr><tr><td>202</td><td>1</td><td>2026-01-03</td><td>OPEN</td></tr><tr><td>203</td><td>2</td><td>2026-01-04</td><td>DONE</td></tr><tr><td>204</td><td>2</td><td>2026-01-05</td><td>DONE</td></tr></tbody></table>
+    </div>
+    <h3>Optional local setup</h3><p class="muted">Run only in your own disposable practice database. The statements create the four tables above and insert their synthetic rows.</p>
+    <pre id="seed-sql">CREATE TABLE teams (team_id INTEGER PRIMARY KEY, team_name VARCHAR(40) NOT NULL);
+CREATE TABLE members (member_id INTEGER PRIMARY KEY, member_name VARCHAR(40) NOT NULL, team_id INTEGER REFERENCES teams(team_id));
+CREATE TABLE work_logs (log_id INTEGER PRIMARY KEY, member_id INTEGER NOT NULL REFERENCES members(member_id), work_day DATE NOT NULL, minutes INTEGER NOT NULL CHECK (minutes &gt;= 0));
+CREATE TABLE deliveries (delivery_id INTEGER PRIMARY KEY, team_id INTEGER NOT NULL REFERENCES teams(team_id), created_day DATE NOT NULL, status VARCHAR(10) NOT NULL);
+INSERT INTO teams VALUES (1,'Cedar'),(2,'Birch'),(3,'Maple');
+INSERT INTO members VALUES (11,'Ada',1),(12,'Bo',1),(13,'Cy',2),(14,'Dee',NULL),(15,'Eli',2);
+INSERT INTO work_logs VALUES (101,11,'2026-01-03',30),(102,11,'2026-01-03',15),(103,12,'2026-01-03',20),(104,13,'2026-01-04',40),(105,13,'2026-01-05',10),(106,14,'2026-01-03',25);
+INSERT INTO deliveries VALUES (201,1,'2026-01-03','DONE'),(202,1,'2026-01-03','OPEN'),(203,2,'2026-01-04','DONE'),(204,2,'2026-01-05','DONE');</pre>
+  </section>
+
+  <section class="cards" aria-label="Eight original SQL cards">
+    <article class="card" id="roster"><div class="number">01 · Left join · Row preservation</div><h2>A complete roster</h2>
+      <p>Return every member’s ID, name and team name. Display <code>Unassigned</code> for a missing team. Preserve one row per member and order by member ID.</p>
+      <table class="expected"><caption>Expected rows</caption><thead><tr><th>member_id</th><th>member_name</th><th>team_name</th></tr></thead><tbody><tr><td>11</td><td>Ada</td><td>Cedar</td></tr><tr><td>12</td><td>Bo</td><td>Cedar</td></tr><tr><td>13</td><td>Cy</td><td>Birch</td></tr><tr><td>14</td><td>Dee</td><td>Unassigned</td></tr><tr><td>15</td><td>Eli</td><td>Birch</td></tr></tbody></table>
+      <p class="hint"><strong>Hint:</strong> Decide which table supplies the rows you must keep. An inner join would remove Dee.</p>
+      <pre class="review-query">SELECT m.member_id, m.member_name,
+       COALESCE(t.team_name, 'Unassigned') AS team_name
+FROM members m
+LEFT JOIN teams t ON t.team_id = m.team_id
+ORDER BY m.member_id;</pre>
+      <p><strong>Review:</strong> The team key is unique, so the join cannot duplicate a member. Use the display fallback without rewriting the nullable relationship key.</p>
+    </article>
+    <article class="card" id="team-totals"><div class="number">02 · Aggregation · Empty parents</div><h2>Teams with no minutes</h2>
+      <p>Return each team’s total recorded minutes, including zero for teams with no logs or members. Exclude unassigned members’ minutes. Order by team ID.</p>
+      <table class="expected"><caption>Expected rows</caption><thead><tr><th>team_id</th><th>team_name</th><th>total_minutes</th></tr></thead><tbody><tr><td>1</td><td>Cedar</td><td>65</td></tr><tr><td>2</td><td>Birch</td><td>50</td></tr><tr><td>3</td><td>Maple</td><td>0</td></tr></tbody></table>
+      <p class="hint"><strong>Hint:</strong> Start from teams, then preserve missing rows at both joins.</p>
+      <pre class="review-query">SELECT t.team_id, t.team_name,
+       COALESCE(SUM(l.minutes), 0) AS total_minutes
+FROM teams t
+LEFT JOIN members m ON m.team_id = t.team_id
+LEFT JOIN work_logs l ON l.member_id = m.member_id
+GROUP BY t.team_id, t.team_name
+ORDER BY t.team_id;</pre>
+      <p><strong>Review:</strong> <code>SUM</code> over the null-extended row is null, not zero. If you also count logs, use <code>COUNT(l.log_id)</code>; <code>COUNT(*)</code> would count Maple’s placeholder row.</p>
+    </article>
+    <article class="card" id="busy-days"><div class="number">03 · Grouping · HAVING & distinct</div><h2>Busy days, unique people</h2>
+      <p>For days with at least 60 recorded minutes, return the date, total minutes and number of distinct active members. Include unassigned members. Order by date.</p>
+      <table class="expected"><caption>Expected rows</caption><thead><tr><th>work_day</th><th>total_minutes</th><th>active_members</th></tr></thead><tbody><tr><td>2026-01-03</td><td>90</td><td>3</td></tr></tbody></table>
+      <p class="hint"><strong>Hint:</strong> Ada’s two logs both contribute minutes but represent one active member that day.</p>
+      <pre class="review-query">SELECT work_day, SUM(minutes) AS total_minutes,
+       COUNT(DISTINCT member_id) AS active_members
+FROM work_logs
+GROUP BY work_day
+HAVING SUM(minutes) &gt;= 60
+ORDER BY work_day;</pre>
+      <p><strong>Review:</strong> Filter a completed group with <code>HAVING</code>. The threshold applies to the group total, not to individual logs.</p>
+    </article>
+    <article class="card" id="inactive-members"><div class="number">04 · Subqueries · NOT EXISTS</div><h2>Quiet in a date window</h2>
+      <p>Return IDs and names of members with no positive-minute log on or after January 4 and before January 6, 2026. A zero-minute log alone does not count as activity. Order by member ID.</p>
+      <table class="expected"><caption>Expected rows</caption><thead><tr><th>member_id</th><th>member_name</th></tr></thead><tbody><tr><td>11</td><td>Ada</td></tr><tr><td>12</td><td>Bo</td></tr><tr><td>14</td><td>Dee</td></tr><tr><td>15</td><td>Eli</td></tr></tbody></table>
+      <p class="hint"><strong>Hint:</strong> Ask whether a qualifying row exists for the current member; no join or deduplication is needed.</p>
+      <pre class="review-query">SELECT m.member_id, m.member_name
+FROM members m
+WHERE NOT EXISTS (
+  SELECT 1 FROM work_logs l
+  WHERE l.member_id = m.member_id
+    AND l.work_day &gt;= '2026-01-04'
+    AND l.work_day &lt; '2026-01-06'
+    AND l.minutes &gt; 0
+)
+ORDER BY m.member_id;</pre>
+      <p><strong>Review:</strong> This is a half-open date interval. Eli qualifies despite having no logs at all; Cy does not qualify.</p>
+    </article>
+    <article class="card" id="above-average"><div class="number">05 · Derived tables · Correct denominator</div><h2>Above your team’s average</h2>
+      <p>Compute each assigned member’s lifetime total, including zero for a member with no logs. Return members strictly above their own team’s average member total. Exclude unassigned members and order by member ID.</p>
+      <table class="expected"><caption>Expected rows</caption><thead><tr><th>member_id</th><th>member_name</th><th>total_minutes</th></tr></thead><tbody><tr><td>11</td><td>Ada</td><td>45</td></tr><tr><td>13</td><td>Cy</td><td>50</td></tr></tbody></table>
+      <p class="hint"><strong>Hint:</strong> Build one row per member before averaging. Cedar’s average is 32.5; Birch’s is 25 because Eli’s zero matters.</p>
+      <pre class="review-query">WITH totals AS (
+  SELECT m.member_id, m.member_name, m.team_id,
+         COALESCE(SUM(l.minutes), 0) AS total_minutes
+  FROM members m
+  LEFT JOIN work_logs l ON l.member_id = m.member_id
+  WHERE m.team_id IS NOT NULL
+  GROUP BY m.member_id, m.member_name, m.team_id
+)
+SELECT x.member_id, x.member_name, x.total_minutes
+FROM totals x
+WHERE x.total_minutes &gt; (
+  SELECT AVG(y.total_minutes) FROM totals y
+  WHERE y.team_id = x.team_id
+)
+ORDER BY x.member_id;</pre>
+      <p><strong>Review:</strong> Averaging raw logs weights frequent loggers more heavily. Keep the grain at one member per row; equality does not pass a strict comparison.</p>
+    </article>
+    <article class="card" id="top-members"><div class="number">06 · Windows · Tie semantics</div><h2>All top members, including ties</h2>
+      <p>Return every assigned member tied for the highest lifetime total within their team. Include zero totals for members without logs. A team with no members contributes no row. Order by team ID, then member ID.</p>
+      <table class="expected"><caption>Expected rows</caption><thead><tr><th>team_id</th><th>member_id</th><th>total_minutes</th></tr></thead><tbody><tr><td>1</td><td>11</td><td>45</td></tr><tr><td>2</td><td>13</td><td>50</td></tr></tbody></table>
+      <p class="hint"><strong>Hint:</strong> Rank by total only. Adding member ID to the ranking window would break ties.</p>
+      <pre class="review-query">WITH totals AS (
+  SELECT m.team_id, m.member_id,
+         COALESCE(SUM(l.minutes), 0) AS total_minutes
+  FROM members m
+  LEFT JOIN work_logs l ON l.member_id = m.member_id
+  WHERE m.team_id IS NOT NULL
+  GROUP BY m.team_id, m.member_id
+), ranked AS (
+  SELECT totals.*, DENSE_RANK() OVER (
+    PARTITION BY team_id ORDER BY total_minutes DESC
+  ) AS place
+  FROM totals
+)
+SELECT team_id, member_id, total_minutes
+FROM ranked WHERE place = 1
+ORDER BY team_id, member_id;</pre>
+      <p><strong>Review:</strong> If another Birch member records 50 minutes, both must appear. <code>ROW_NUMBER</code> would choose just one. Maple’s zero total in card 2 does not create a fictional member here.</p>
+    </article>
+    <article class="card" id="running-total"><div class="number">07 · Windows · Grain & frames</div><h2>Daily running totals</h2>
+      <p>For each team and day with logs, return daily minutes and its cumulative minutes through that day. Exclude unassigned members. Do not generate missing dates. Order by team ID and date.</p>
+      <table class="expected"><caption>Expected rows</caption><thead><tr><th>team_id</th><th>work_day</th><th>daily_minutes</th><th>running_minutes</th></tr></thead><tbody><tr><td>1</td><td>2026-01-03</td><td>65</td><td>65</td></tr><tr><td>2</td><td>2026-01-04</td><td>40</td><td>40</td></tr><tr><td>2</td><td>2026-01-05</td><td>10</td><td>50</td></tr></tbody></table>
+      <p class="hint"><strong>Hint:</strong> Aggregate to one team/day row before applying a running window.</p>
+      <pre class="review-query">WITH daily AS (
+  SELECT m.team_id, l.work_day,
+         SUM(l.minutes) AS daily_minutes
+  FROM work_logs l
+  JOIN members m ON m.member_id = l.member_id
+  WHERE m.team_id IS NOT NULL
+  GROUP BY m.team_id, l.work_day
+)
+SELECT team_id, work_day, daily_minutes,
+       SUM(daily_minutes) OVER (
+         PARTITION BY team_id ORDER BY work_day
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS running_minutes
+FROM daily ORDER BY team_id, work_day;</pre>
+      <p><strong>Review:</strong> The explicit frame describes the intended accumulation. One row per team/day removes ambiguity about multiple logs on the same day.</p>
+    </article>
+    <article class="card" id="fanout"><div class="number">08 · Multiple aggregates · Fan-out</div><h2>Two metrics, no multiplication</h2>
+      <p>Return every team’s lifetime logged minutes and count of DONE deliveries. Include zero values. Order by team ID. Logs and deliveries are independent child collections.</p>
+      <table class="expected"><caption>Expected rows</caption><thead><tr><th>team_id</th><th>total_minutes</th><th>done_deliveries</th></tr></thead><tbody><tr><td>1</td><td>65</td><td>1</td></tr><tr><td>2</td><td>50</td><td>2</td></tr><tr><td>3</td><td>0</td><td>0</td></tr></tbody></table>
+      <p class="hint"><strong>Hint:</strong> Joining every log to every delivery first multiplies rows. Preaggregate each metric independently.</p>
+      <pre class="review-query">WITH logged AS (
+  SELECT m.team_id, SUM(l.minutes) AS total_minutes
+  FROM members m
+  JOIN work_logs l ON l.member_id = m.member_id
+  WHERE m.team_id IS NOT NULL GROUP BY m.team_id
+), delivered AS (
+  SELECT team_id, COUNT(*) AS done_deliveries
+  FROM deliveries WHERE status = 'DONE' GROUP BY team_id
+)
+SELECT t.team_id, COALESCE(l.total_minutes, 0) AS total_minutes,
+       COALESCE(d.done_deliveries, 0) AS done_deliveries
+FROM teams t
+LEFT JOIN logged l ON l.team_id = t.team_id
+LEFT JOIN delivered d ON d.team_id = t.team_id
+ORDER BY t.team_id;</pre>
+      <p><strong>Review:</strong> <code>COUNT(DISTINCT ...)</code> may repair one count while leaving a sum wrong. <code>SUM(DISTINCT minutes)</code> incorrectly merges separate logs with equal minute values.</p>
+    </article>
+  </section>
+  <footer><strong>Result contract:</strong> exact projected values and column order are shown on each card. Every stated ordering is required; otherwise SQL row order is unspecified. Keep valid duplicate source rows unless the task explicitly asks for distinct values. Add an equal-total member, a zero-minute log and a repeated minute value as adversarial extensions, then recompute the expected result before testing.<br>Original Quavik content · SQL Review Cards · version 1 · No scripts, external assets, tracking or network access.</footer>
+</main></body></html>

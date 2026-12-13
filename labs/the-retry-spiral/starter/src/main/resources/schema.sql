@@ -1,0 +1,1 @@
+CREATE TABLE scenario_marker(id INTEGER PRIMARY KEY);

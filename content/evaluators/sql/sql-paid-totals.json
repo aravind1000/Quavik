@@ -1,0 +1,87 @@
+{
+  "contentId": "sql-paid-totals",
+  "version": 1,
+  "columns": [
+    "customer_id",
+    "paid_total"
+  ],
+  "rows": [
+    [
+      1,
+      50
+    ],
+    [
+      2,
+      40
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ]
+  ],
+  "cases": [
+    {
+      "label": "visible-synthetic-fixture",
+      "seed": "INSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "rows": [
+        [
+          1,
+          50
+        ],
+        [
+          2,
+          40
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "empty-tables",
+      "seed": "",
+      "rows": []
+    },
+    {
+      "label": "boundary-1",
+      "seed": "INSERT INTO customers VALUES(1,'Empty'),(2,'Cancelled');INSERT INTO orders VALUES(1,2,900,'CANCELLED','2026-02-01');",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "boundary-2",
+      "seed": "INSERT INTO customers VALUES(1,'Repeated amounts');INSERT INTO orders VALUES(1,1,5,'PAID','2026-02-01'),(2,1,5,'PAID','2026-02-01');",
+      "rows": [
+        [
+          1,
+          10
+        ]
+      ]
+    }
+  ]
+}

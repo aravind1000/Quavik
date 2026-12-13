@@ -1,0 +1,26 @@
+{
+  "contentId": "dsa-run-encoding",
+  "version": 1,
+  "cases": [
+    {
+      "input": "aaabbac",
+      "output": "a:3,b:2,a:1,c:1"
+    },
+    {
+      "input": "",
+      "output": ""
+    },
+    {
+      "input": "a",
+      "output": "a:1"
+    },
+    {
+      "input": "zzzz",
+      "output": "z:4"
+    },
+    {
+      "input": "abab",
+      "output": "a:1,b:1,a:1,b:1"
+    }
+  ]
+}

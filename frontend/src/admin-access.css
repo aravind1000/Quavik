@@ -1,0 +1,134 @@
+.admin-access {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: var(--bg);
+  color: var(--text);
+}
+.admin-access-intro {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: clamp(28px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 70px;
+}
+.admin-access-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--text);
+}
+.admin-access-brand > svg {
+  color: var(--text);
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+.admin-access-brand > span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.admin-access-intro h1 {
+  font-size: clamp(32px, 4vw, 57px);
+  line-height: 1.14;
+  letter-spacing: -2px;
+  margin: 20px 0;
+}
+.admin-access-intro p {
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.admin-access-intro > a:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.admin-access-form {
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--shadow);
+  align-self: center;
+  justify-self: center;
+  width: min(440px, 100%);
+  padding: 36px;
+}
+.admin-access-icon {
+  display: grid;
+  place-items: center;
+  width: 51px;
+  height: 51px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 8px);
+  color: var(--text);
+  margin-bottom: 25px;
+}
+.admin-access-form h2 {
+  font-size: 26px;
+  letter-spacing: -0.8px;
+  margin-bottom: 10px;
+}
+.admin-access-form > p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+.admin-access-form form {
+  display: grid;
+  gap: 18px;
+  margin: 28px 0 20px;
+}
+.admin-access-form form > button {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--action-contrast);
+  justify-content: center;
+  min-height: 43px;
+  gap: 12px;
+}
+.admin-access-form form > button:hover:not(:disabled) {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+  color: var(--action-contrast);
+}
+.admin-access-form > a {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .admin-access {
+    grid-template-columns: 1fr;
+  }
+  .admin-access-intro {
+    padding: 25px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    gap: 28px;
+  }
+  .admin-access-intro h1 {
+    font-size: 34px;
+    letter-spacing: -1.1px;
+  }
+  .admin-access-intro p {
+    font-size: 12px;
+  }
+  .admin-access-form {
+    padding: 30px 24px;
+  }
+  .admin-access-brand {
+    font-size: 20px;
+  }
+}

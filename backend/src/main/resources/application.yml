@@ -1,0 +1,86 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        secure: ${COOKIE_SECURE:true}
+        same-site: lax
+  tomcat:
+    max-http-form-post-size: 512KB
+    max-swallow-size: 512KB
+spring:
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+      file-size-threshold: 0
+  application:
+    name: quavik
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/quavik}
+    username: ${DATABASE_USER:quavik}
+    password: ${DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: 8
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  session:
+    jdbc:
+      initialize-schema: never
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+      accept-float-as-int: false
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SMTP_TLS:true}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+quavik:
+  subscriptions:
+    enabled: ${QUAVIK_SUBSCRIPTIONS_ENABLED:false}
+  name: ${PRODUCT_NAME:Quavik}
+  tagline: ${PRODUCT_TAGLINE:Practise code. Think like an engineer.}
+  price: ${PACK_PRICE:19}
+  currency: ${PACK_CURRENCY:USD}
+  content-path: ${CONTENT_PATH:../content/catalogue.json}
+  labs-path: ${LABS_PATH:../labs}
+  public-url: ${PUBLIC_URL:http://localhost:5173}
+  mail-from: ${MAIL_FROM:learning@localhost}
+  development: false
+  bootstrap-email: ${ADMIN_BOOTSTRAP_EMAIL:}
+  bootstrap-password: ${ADMIN_BOOTSTRAP_PASSWORD:}
+  razorpay:
+    mode: ${RAZORPAY_MODE:TEST}
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    live-enabled: ${RAZORPAY_LIVE_ENABLED:false}
+logging:
+  level:
+    com.google.genai: "OFF"

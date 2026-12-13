@@ -1,0 +1,103 @@
+name: quavik
+services:
+  db:
+    image: postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94
+    environment:
+      POSTGRES_DB: quavik
+      POSTGRES_USER: quavik
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env}
+    volumes: ["database:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quavik -d quavik"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.api
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DATABASE_URL: jdbc:postgresql://db:5432/quavik
+      DATABASE_USER: quavik
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8088}
+      COOKIE_SECURE: "false"
+      QUAVIK_SUBSCRIPTIONS_ENABLED: ${QUAVIK_SUBSCRIPTIONS_ENABLED:-false}
+    depends_on:
+      db: { condition: service_healthy }
+    read_only: true
+    volumes: ["interview-files:/app/data/interview-studio"]
+    tmpfs: ["/tmp:size=128m,uid=10001,gid=10001"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    networks: [backend, web]
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.web
+      args:
+        PRACTICE_DEPLOYMENT_MODE: development
+        VITE_PRACTICE_ORIGIN: ${PRACTICE_PUBLIC_ORIGIN:-http://practice.localhost:5174}
+        VITE_BROWSER_JAVA_LICENSE_ACKNOWLEDGED: ${VITE_BROWSER_JAVA_LICENSE_ACKNOWLEDGED:-false}
+    environment:
+      PRACTICE_DEPLOYMENT_MODE: development
+      PRACTICE_PUBLIC_ORIGIN: ${PRACTICE_PUBLIC_ORIGIN:-http://practice.localhost:5174}
+    ports: ["127.0.0.1:8088:80"]
+    depends_on: [api]
+    networks: [web]
+    restart: unless-stopped
+  # Static browser assets only. No application network, database, secrets or host code execution.
+  practice:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.practice
+    environment:
+      NODE_ENV: development
+      PRACTICE_BIND_ADDRESS: 0.0.0.0
+      PRACTICE_PORT: "5174"
+      PRACTICE_PUBLIC_ORIGIN: ${PRACTICE_PUBLIC_ORIGIN:-http://practice.localhost:5174}
+      PRACTICE_PARENT_ORIGINS: ${PRACTICE_PARENT_ORIGINS:-${PUBLIC_URL:-http://localhost:8088},http://localhost:8088,http://127.0.0.1:8088}
+      PRACTICE_JAVA_LICENSE_ACKNOWLEDGED: ${PRACTICE_JAVA_LICENSE_ACKNOWLEDGED:-false}
+    ports: ["127.0.0.1:5174:5174"]
+    networks: [practice]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 32
+    healthcheck:
+      test: ["CMD", "node", "--input-type=module", "-e", "const r=await fetch('http://127.0.0.1:5174/health');if(!r.ok)process.exit(1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  # Opt-in operational skeleton only. No production code execution.
+  worker:
+    profiles: [dev-worker]
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.worker
+    environment:
+      NODE_ENV: development
+      QUAVIK_DEV_EXECUTION: disabled
+    networks: [backend]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # No socket mount. A dedicated developer host is required to run the Docker driver.
+volumes:
+  interview-files:
+  database:
+networks:
+  backend:
+    internal: true
+  web:
+  practice:
+    internal: true

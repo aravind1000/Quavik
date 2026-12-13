@@ -1,0 +1,16 @@
+{
+  "id": "the-last-seat",
+  "contentVersion": 2,
+  "runnerVersion": "lab-evaluator-3",
+  "springBootVersion": "4.1.2",
+  "h2Version": "2.3.232",
+  "language": "JAVA_21",
+  "allowedFiles": [
+    "src/main/java/dev/quavik/lab/BookingService.java"
+  ],
+  "learnerBuildCommands": false,
+  "baselineFailure": "Exactly one winner expected, but the baseline returns two under a controlled barrier.",
+  "referenceGuarantee": "One winner and inventory zero, including two independent JVM subprocesses sharing a database.",
+  "followUp": "Multi-JVM constraint: two independent Java subprocesses share an ephemeral loopback-only H2 TCP database. Exactly one may reserve the last seat. multiJvmStillHasOneWinner uses a database-backed checkpoint barrier, 20-second process limits and 4 KiB output limits; static or instance JVM locks are insufficient. The two-object same-JVM check remains as an additional regression. This is local multi-JVM evidence, not PostgreSQL or multi-host deployment proof.",
+  "approaches": []
+}

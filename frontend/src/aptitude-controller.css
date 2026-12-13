@@ -1,0 +1,80 @@
+body .application-shell .aptitude-resource-dialog {
+  width: min(800px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 22px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+body .application-shell .aptitude-resource-dialog::backdrop {
+  background: color-mix(in srgb, var(--text) 35%, transparent);
+}
+body .application-shell .aptitude-resource-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+body .application-shell .aptitude-resource-dialog h2 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: 22px;
+}
+body .application-shell .aptitude-attempt-history {
+  margin-bottom: 22px;
+  padding: 18px;
+  border: var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+body .application-shell .aptitude-attempt-history header {
+  display: flex;
+  align-items: start;
+  gap: 18px;
+  justify-content: space-between;
+}
+body .application-shell .aptitude-attempt-history h2 {
+  margin: 0;
+  font-size: 20px;
+}
+body .application-shell .aptitude-attempt-history p {
+  color: var(--muted);
+}
+body .application-shell .aptitude-attempt-history ul {
+  padding: 0;
+  list-style: none;
+}
+body .application-shell .aptitude-attempt-history li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+body .application-shell .aptitude-attempt-history li a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body .application-shell .aptitude-attempt-history li a span {
+  display: block;
+  color: var(--muted);
+}
+body .application-shell .aptitude-attempt-history nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  body .application-shell .aptitude-attempt-history :is(header, li) {
+    flex-wrap: wrap;
+  }
+}

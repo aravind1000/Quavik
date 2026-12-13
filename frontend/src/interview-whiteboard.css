@@ -1,0 +1,271 @@
+.interview-whiteboard {
+  min-width: 0;
+  border: var(--border, 1.5px solid var(--text));
+  border-radius: var(--radius, 8px);
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+}
+.interview-whiteboard :is(button, input, select, textarea) {
+  font: inherit;
+}
+.interview-whiteboard button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+  cursor: pointer;
+}
+.interview-whiteboard button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.interview-whiteboard button[aria-pressed="true"] {
+  background: var(--surface2);
+  outline: 1px solid var(--text);
+  outline-offset: -1px;
+}
+.interview-whiteboard
+  :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.iwb-header,
+.iwb-toolbar,
+.iwb-view-actions,
+.iwb-selection,
+.iwb-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.iwb-header {
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.iwb-header h3 {
+  margin: 0;
+  font: 700 16px/1.4 var(--font-heading, var(--font-sans));
+}
+.iwb-header p,
+.iwb-help,
+.iwb-keyboard p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.iwb-view-actions {
+  font-size: 11px;
+}
+.iwb-view-actions label,
+.iwb-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.iwb-toolbar {
+  padding: 9px 12px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+.iwb-toolbar select,
+.iwb-view-actions select {
+  width: auto;
+  max-width: 100px;
+  min-height: 30px;
+  padding: 4px 7px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+}
+.iwb-help {
+  padding: 6px 12px;
+}
+.iwb-viewport {
+  max-height: 65vh;
+  overflow: auto;
+  background: var(--surface2);
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--line);
+}
+.iwb-canvas {
+  display: block;
+  height: auto;
+  max-width: none;
+  min-width: 0;
+  aspect-ratio: 3/2;
+  background: var(--surface);
+  touch-action: none;
+  user-select: none;
+}
+.iwb-canvas.tool-pen,
+.iwb-canvas.tool-rect,
+.iwb-canvas.tool-arrow,
+.iwb-canvas.tool-text {
+  cursor: crosshair;
+}
+.iwb-canvas.tool-eraser {
+  cursor: cell;
+}
+.iwb-object {
+  pointer-events: visiblePainted;
+}
+.iwb-object.is-selected {
+  outline: 2px dashed var(--muted);
+  outline-offset: 5px;
+}
+.iwb-color-ink {
+  color: var(--text);
+}
+.iwb-color-accent {
+  color: var(--accent);
+}
+.iwb-color-blue {
+  color: var(--link, #366ac7);
+}
+.iwb-color-green {
+  color: var(--success, #1f7a55);
+}
+.iwb-draft {
+  opacity: 0.65;
+  pointer-events: none;
+}
+.iwb-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+}
+.iwb-keyboard {
+  min-width: 0;
+  font-size: 11px;
+}
+.iwb-keyboard summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.iwb-keyboard fieldset {
+  display: grid;
+  gap: 9px;
+  border: 0;
+  min-width: 0;
+  padding: 10px 0 0;
+  margin: 0;
+}
+.iwb-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+.iwb-form label,
+.iwb-keyboard fieldset > label,
+.iwb-notes {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 500;
+}
+.iwb-form :is(input, textarea, select),
+.iwb-keyboard fieldset > label select,
+.iwb-notes textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 4px;
+  padding: 6px 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+.iwb-form textarea,
+.iwb-notes textarea {
+  resize: vertical;
+  min-height: 85px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+.iwb-label-input {
+  grid-column: 1/-1;
+}
+.iwb-selection {
+  font-size: 10px;
+}
+.iwb-notes small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.iwb-footer {
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.iwb-error {
+  margin: 8px 12px;
+  color: var(--danger);
+  font-size: 11px;
+}
+.interview-whiteboard:fullscreen {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  padding: 8px;
+  background: var(--bg);
+}
+.interview-whiteboard:fullscreen .iwb-viewport {
+  flex: 1;
+  min-height: 200px;
+  max-height: none;
+}
+@media (max-width: 600px) {
+  .iwb-header {
+    align-items: flex-start;
+  }
+  .iwb-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .iwb-toolbar {
+    gap: 6px;
+    padding: 8px;
+  }
+  .iwb-header,
+  .iwb-lower {
+    padding: 10px;
+  }
+  .iwb-toolbar button {
+    padding: 6px 7px;
+  }
+  .iwb-viewport {
+    max-height: 45vh;
+  }
+  .iwb-selection button {
+    flex: 1 1 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interview-whiteboard * {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

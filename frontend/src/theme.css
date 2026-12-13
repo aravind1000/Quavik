@@ -1,0 +1,87 @@
+/* Quavik's shared Paper / Night palette. All workspaces use these tokens. */
+:root {
+  color-scheme: light;
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --surface2: #eee8dc;
+  --surface-card: var(--surface);
+  --nav-bg: var(--surface);
+  --text: #1b1a17;
+  --text-secondary: #48443c;
+  --ink: var(--text);
+  --muted: #6b665c;
+  --line: #e3dccb;
+  --line-strong: #918674;
+  --accent: #f2542d;
+  --accent-hover: #eb4c27;
+  --accent-ink: #2b4bff;
+  --accent-contrast: #1b1a17;
+  --action: var(--accent);
+  --action-hover: var(--accent-hover);
+  --action-contrast: #1b1a17;
+  --link: #2b4bff;
+  --tint: #eee8dc;
+  --glass: var(--surface);
+  --highlight: #ffd84d;
+  --highlight-ink: #1b1a17;
+  --amber: #775300;
+  --amber-bg: #f5ecd8;
+  --success: #1f7a55;
+  --success-bg: #e6eee4;
+  --danger: #b43c2a;
+  --danger-bg: #f7e5df;
+  --easy: #3e8e63;
+  --medium: #c98a00;
+  --hard: #c8412b;
+  --blue: var(--link);
+  --coral: #b43c2a;
+  --focus-ring: var(--accent);
+  --radius: 8px;
+  --border: 1.5px solid var(--text);
+  --shadow: 3px 3px 0 var(--text);
+  --shadow-ink: var(--text);
+  --aura: transparent;
+  --font-sans:
+    "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+  --display-font:
+    "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", Consolas, monospace;
+  --font-accent: "Fraunces Variable", Fraunces, Georgia, serif;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12110f;
+  --surface: #1b1a17;
+  --surface2: #25231e;
+  --text: #ede8db;
+  --text-secondary: #c8c2b4;
+  --muted: #a39d8f;
+  --line: #2a2823;
+  --line-strong: #777164;
+  --accent: #ff7a59;
+  --accent-hover: #ff9277;
+  --accent-ink: #b4c0ff;
+  --link: #b4c0ff;
+  --tint: #25231e;
+  --amber: #dec17c;
+  --amber-bg: #30291c;
+  --success: #5fd39a;
+  --success-bg: #1d2b22;
+  --danger: #f89d89;
+  --danger-bg: #35221d;
+  --coral: #f89d89;
+  --shadow: 3px 3px 0 #000;
+  --shadow-ink: #000;
+}
+::selection {
+  color: #1b1a17;
+  background: var(--highlight);
+}
+html {
+  scrollbar-color: color-mix(in srgb, var(--muted) 55%, var(--line)) var(--bg);
+}

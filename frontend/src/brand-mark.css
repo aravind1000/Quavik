@@ -1,0 +1,7 @@
+.quavik-symbol {
+  display: block;
+  flex-shrink: 0;
+}
+.quavik-symbol .quavik-symbol-accent {
+  fill: var(--accent, #f2542d);
+}

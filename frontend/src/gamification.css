@@ -1,0 +1,604 @@
+html body .qg-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  color: var(--text);
+  font: 12px/1.65 var(--font-sans);
+}
+html body .qg-page :is(button, input, select, textarea) {
+  font: inherit;
+}
+html
+  body
+  .qg-page
+  :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+html body .qg-page h2 {
+  margin: 0;
+  font: 600 17px/1.5 var(--font-sans);
+}
+html body .qg-page h3 {
+  margin: 0;
+  font: 600 14px/1.5 var(--font-sans);
+}
+html body .qg-tabs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 5px 0 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+html body .qg-tabs > span {
+  display: contents;
+}
+html body .qg-tabs :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 6px 11px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+}
+html body .qg-tabs [aria-current="page"] {
+  border-color: var(--text);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 2px 2px 0 var(--text);
+}
+html body .qg-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  margin-bottom: 20px;
+}
+html body .qg-summary > div {
+  padding: 13px 17px;
+  min-width: 0;
+}
+html body .qg-summary > div + div {
+  border-left: 1px solid var(--line);
+}
+html body .qg-summary span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+html body .qg-summary strong {
+  display: block;
+  font: 600 23px/1.4 var(--display-font);
+}
+html body .qg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  gap: 20px;
+  align-items: start;
+}
+html body .qg-content {
+  min-width: 0;
+}
+html body .qg-side {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+}
+html body .qg-panel {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  min-width: 0;
+}
+html body .qg-panel p {
+  margin: 8px 0;
+  color: var(--muted);
+}
+html body .qg-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 13px;
+}
+html body .qg-section-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+html body .qg-section-heading svg {
+  flex-shrink: 0;
+}
+html body .qg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0;
+}
+html body .qg-filters .field {
+  margin: 0;
+  min-width: 145px;
+}
+html body .qg-filters select {
+  width: 100%;
+  min-height: 34px;
+}
+html body .qg-help {
+  color: var(--muted);
+  font-size: 10px;
+}
+html body .qg-podium {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  min-height: 245px;
+  padding: 18px 5px 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-left: auto;
+  margin-right: auto;
+}
+html body .qg-podium-place {
+  min-width: 0;
+  text-align: center;
+}
+html body .qg-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  margin-bottom: 7px;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  background: var(--surface2);
+  font-weight: 600;
+  font-size: 12px;
+}
+html body .qg-podium-place > strong {
+  display: block;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+html body .qg-podium-place > small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+html body .qg-podium-place > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--qg-podium-height);
+  margin-top: 9px;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--surface);
+}
+html body .qg-podium-place.is-you > div {
+  border-color: var(--text);
+  background: var(--surface2);
+}
+html body .qg-podium-place > div span {
+  color: var(--muted);
+  font-size: 11px;
+}
+html body .qg-podium-place > div b {
+  font: 600 20px/1.4 var(--display-font);
+}
+html body .qg-podium-place > div small {
+  font-size: 9px;
+  color: var(--muted);
+}
+html body .qg-own {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 15px;
+  margin: 14px 0;
+  border: var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--text);
+}
+html body .qg-own > span:first-child {
+  flex: 1;
+}
+html body .qg-own small {
+  color: var(--muted);
+  font-size: 10px;
+}
+html body .qg-notice {
+  padding: 11px 13px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface2);
+  font-size: 11px;
+}
+html body .qg-table-scroll {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+html body .qg-page table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+html body .qg-page th {
+  padding: 10px 13px;
+  background: var(--surface2);
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+html body .qg-page td {
+  padding: 12px 13px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+html body .qg-page tr.is-you td {
+  background: var(--surface2);
+}
+html body .qg-row-title {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+html body .qg-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 15px 0;
+}
+html body .qg-pagination button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+html body .qg-page details > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+html body .qg-page details ul {
+  padding-left: 17px;
+  font-size: 11px;
+  color: var(--muted);
+}
+html body .qg-participation h2 {
+  font-size: 14px;
+}
+html body .qg-participation p {
+  font-size: 10px;
+}
+html body .qg-participation fieldset {
+  display: grid;
+  gap: 11px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+html body .qg-participation .field {
+  margin: 0;
+}
+html body .qg-participation :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  min-height: 34px;
+}
+html body .qg-participation button {
+  min-height: 32px;
+  font-size: 11px;
+}
+html body .qg-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+}
+html body .qg-check input {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+html body .qg-recent h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+html body .qg-recent ul {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+}
+html body .qg-recent li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+html body .qg-recent strong {
+  color: var(--success);
+}
+html body .qg-recent p,
+html body .qg-recent a {
+  font-size: 11px;
+}
+html body .qg-recent a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+html body .qg-achievements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+html body .qg-achievement {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+html body .qg-achievement > svg {
+  color: var(--muted);
+}
+html body .qg-achievement.is-earned > svg {
+  color: var(--success);
+}
+html body .qg-label {
+  font-size: 10px;
+  color: var(--muted);
+}
+html body .qg-achievement p {
+  margin: 0;
+}
+html body .qg-achievement small {
+  color: var(--muted);
+  font-size: 10px;
+}
+html body .qg-achievement progress {
+  width: 100%;
+  height: 5px;
+  accent-color: var(--success);
+}
+html body .qg-equipped {
+  font-size: 10px;
+  color: var(--success);
+}
+html body .qg-form-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+html body .qg-form-row > .field {
+  flex: 1;
+  min-width: 115px;
+  margin: 0;
+}
+html body .qg-page :is(.qg-invite-create, .qg-friend-list, .qg-invite-list) {
+  margin-top: 15px;
+}
+html body .qg-page .qg-form-row button {
+  min-height: 35px;
+  font-size: 11px;
+}
+html body .qg-secret-link {
+  padding: 13px;
+  border: 1px solid var(--text);
+  border-radius: 5px;
+  background: var(--surface2);
+}
+html body .qg-secret-link label {
+  display: grid;
+  gap: 5px;
+  font-size: 11px;
+}
+html body .qg-secret-link input {
+  width: 100%;
+  min-width: 0;
+  font: 10px/1.6 var(--font-mono);
+}
+html body .qg-secret-link .button-row {
+  margin-top: 9px;
+}
+html body .qg-secret-link small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+html body .qg-page .button-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+html body .qg-page .button-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+html body :is(.qg-friend-list, .qg-invite-list) ul {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+html body :is(.qg-friend-list, .qg-invite-list) li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+html body :is(.qg-friend-list, .qg-invite-list) li > div {
+  min-width: 0;
+}
+html body :is(.qg-friend-list, .qg-invite-list) small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+html body :is(.qg-friend-list, .qg-invite-list) li button {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+html body .qg-challenge-create {
+  margin: 15px 0;
+}
+html body .qg-challenge-create form {
+  margin-top: 14px;
+}
+html body .qg-challenge-create fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+html body .qg-challenge-create .field {
+  margin-bottom: 10px;
+}
+html body .qg-challenge-create :is(input, select) {
+  width: 100%;
+  min-height: 34px;
+}
+html body .qg-challenge-create button {
+  min-height: 33px;
+  font-size: 11px;
+}
+html body .qg-challenges {
+  display: grid;
+  gap: 14px;
+}
+html body .qg-challenge > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 15px;
+}
+html body .qg-challenge-goal {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: right;
+  max-width: 140px;
+}
+html body .qg-participants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 13px 0;
+}
+html body .qg-participants li {
+  display: grid;
+  gap: 3px;
+  padding: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  min-width: 0;
+}
+html body .qg-participants strong {
+  overflow-wrap: anywhere;
+}
+html body .qg-participants :is(span, small) {
+  font-size: 10px;
+  color: var(--muted);
+}
+html body .qg-challenge .qg-outcome {
+  color: var(--text);
+  font-size: 12px;
+}
+html body .qg-challenge details {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+html body .qg-challenge details > summary {
+  font-size: 11px;
+}
+html body .qg-invite-preview {
+  max-width: 650px;
+  padding: 25px;
+  margin: 30px auto;
+}
+html body .qg-invite-preview h1 {
+  font-size: 23px;
+  margin: 17px 0 10px;
+}
+html body .qg-invite-preview :is(button, .button) {
+  min-height: 34px;
+  font-size: 12px;
+}
+@media (max-width: 1050px) {
+  html body .qg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html body .qg-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  html body .qg-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html body .qg-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html body .qg-summary > div:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  html body .qg-summary > div:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+  html body .qg-podium {
+    gap: 4px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  html body .qg-podium-place > strong {
+    font-size: 10px;
+  }
+  html body .qg-podium-place > div b {
+    font-size: 16px;
+  }
+  html body .qg-achievements {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html body .qg-tabs :is(button, a) {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "contentId": "dsa-tree-level-totals",
+  "version": 1,
+  "cases": [
+    {
+      "input": "4 2 7 # 3",
+      "output": "4 9 3"
+    },
+    {
+      "input": "#",
+      "output": ""
+    },
+    {
+      "input": "5",
+      "output": "5"
+    },
+    {
+      "input": "-1 -2 -3",
+      "output": "-1 -5"
+    },
+    {
+      "input": "1000000000 1000000000 1000000000",
+      "output": "1000000000 2000000000"
+    }
+  ]
+}

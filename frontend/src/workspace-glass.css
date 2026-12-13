@@ -1,0 +1,71 @@
+/* Paper surfaces for the existing workspace; layout and behavior stay local. */
+.workspace-shell.lr-shell {
+  --lr-panel: var(--surface);
+  background: var(--bg);
+}
+.workspace-shell.lr-shell :is(.lr-sidebar, .lr-topbar) {
+  border: 1.5px solid var(--text);
+  background: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--shadow);
+}
+.workspace-shell.lr-shell :is(.panel, .content-card, .stat-card) {
+  border: 1.5px solid var(--text);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.workspace-shell.lr-shell .dashboard-welcome {
+  border-radius: 8px;
+  border: 1.5px solid var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.workspace-shell.lr-shell .dashboard-orbit-core {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1.5px solid var(--text);
+  box-shadow: var(--shadow);
+}
+.workspace-shell.lr-shell .dashboard-orbit-chip {
+  background: var(--surface);
+  border-color: var(--text);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.workspace-shell.lr-shell .dashboard-orbit-chip.chip-labs {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--text);
+}
+.workspace-shell.lr-shell .dashboard-orbit-chip.chip-labs svg {
+  color: var(--muted);
+}
+.workspace-shell.lr-shell .dashboard-next-card {
+  border-top-color: var(--text);
+}
+.workspace-shell.lr-shell .dashboard-metrics .metric-icon {
+  background: var(--surface2);
+  color: var(--muted);
+}
+.admin-studio.admin-studio {
+  --studio-panel: var(--surface);
+  --studio-soft: var(--surface2);
+  --studio-line: var(--line);
+  background: var(--bg);
+}
+.admin-studio.admin-studio .studio-topbar {
+  background: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+}
+.admin-studio.admin-studio
+  :is(.studio-panel, .studio-content-card, .studio-editor, .studio-stat) {
+  border: 1.5px solid var(--text);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}

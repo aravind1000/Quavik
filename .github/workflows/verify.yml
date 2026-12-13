@@ -1,0 +1,193 @@
+name: Verify Quavik
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.tools/playwright
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            runner/package-lock.json
+      - name: Backend integration tests and package
+        working-directory: backend
+        run: mvn -B -Dmaven.repo.local="$GITHUB_WORKSPACE/backend/.m2" package
+      - name: Original content and five incident regressions
+        run: |
+          node --test content/validation.test.mjs
+          node --test scripts/native-runtime.test.mjs
+          node --test scripts/payment-env.test.mjs
+          node content/validate.mjs --seed-quality
+          node content/validate-aptitude.mjs
+          export MAVEN_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v mvn)")")")"
+          node labs/verify.mjs
+          node labs/verify-approaches.mjs
+      - name: Runner boundary tests
+        working-directory: runner
+        run: npm ci && npm test
+      - name: Frontend checks
+        working-directory: frontend
+        run: npm ci && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build
+      - name: Install browser
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Start native application
+        run: |
+          (cd backend && java -Dspring.profiles.active=native-dev -jar target/quavik-api-0.1.0.jar > ../api-ci.log 2>&1) &
+          (cd frontend && npm run dev -- --host 127.0.0.1 > ../web-ci.log 2>&1) &
+          (node runner/browser/server.mjs > practice-ci.log 2>&1) &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8080/api/health/ready; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8080/api/health/ready
+          curl --fail http://127.0.0.1:5174/health
+      - name: Aggregate health and same-origin smoke
+        run: node scripts/health.mjs
+      - name: Real HTTP acceptance
+        run: node scripts/acceptance.mjs
+      - name: Respect authentication throttle between test suites
+        run: sleep 61
+      - name: Browser workflows
+        working-directory: frontend
+        env:
+          QUAVIK_ADMIN_QA: 'true'
+        run: npm run e2e
+      - name: Profile, Prep Hub, IDE and curated practice browser journeys
+        env:
+          QUAVIK_PROFILE_QA: 'true'
+          QUAVIK_PREP_QA: 'true'
+          UI_BASE_URL: http://127.0.0.1:4173
+          QA_API_URL: http://127.0.0.1:8081
+          PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/profile-ci-results.json
+        run: |
+          QUAVIK_ALFA_QA=true node frontend/scripts/alfa-test-source.mjs > alfa-fixture-ci.log 2>&1 &
+          alfa_fixture_pid=$!
+          (cd backend && exec java -Dspring.profiles.active=native-dev -Dserver.port=8081 -Dquavik.public-url=http://127.0.0.1:4173 -Dquavik.alfa.base-url=http://127.0.0.1:5139 '-Dspring.datasource.url=jdbc:h2:mem:profile-ci;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1' -jar target/quavik-api-0.1.0.jar > ../profile-api-ci.log 2>&1) &
+          profile_api_pid=$!
+          (cd frontend && API_PROXY_TARGET=http://127.0.0.1:8081 exec node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort > ../profile-web-ci.log 2>&1) &
+          profile_web_pid=$!
+          trap 'kill "$profile_api_pid" "$profile_web_pid" "$alfa_fixture_pid" "${razorpay_fixture_pid:-}" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8081/api/health/ready && curl --fail --silent http://127.0.0.1:4173/api/config; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8081/api/health/ready
+          curl --fail http://127.0.0.1:4173/api/config
+          (cd frontend && npm run e2e -- tests/profile.spec.ts tests/prep-hub.spec.ts --reporter=list,json --output=test-results/profile-ci-artifacts)
+          # Keep the existing authentication throttle intact between isolated journeys.
+          sleep 61
+          (cd frontend && QUAVIK_IDE_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/ide-ci-results.json npm run e2e -- tests/code-workbench.spec.ts tests/unified-ide.spec.ts --reporter=list,json --output=test-results/ide-ci-artifacts)
+          sleep 61
+          (cd frontend && QUAVIK_DSA_QA=true QUAVIK_SQL_QA=true QUAVIK_ALFA_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/curation-ci-results.json npm run e2e -- tests/dsa-curation.spec.ts tests/sql-curation.spec.ts tests/alfa-catalogue.spec.ts --reporter=list,json --output=test-results/curation-ci-artifacts)
+          sleep 61
+          (cd frontend && QUAVIK_HEADER_QA=true QUAVIK_GAMIFICATION_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/gamification-ci-results.json npm run e2e -- tests/header-search.spec.ts tests/gamification.spec.ts --reporter=list,json --output=test-results/gamification-ci-artifacts)
+          sleep 61
+          (cd frontend && QUAVIK_GOODIES_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/goodies-ci-results.json npm run e2e -- tests/goodies.spec.ts --reporter=list,json --output=test-results/goodies-ci-artifacts)
+          sleep 61
+          (cd frontend && QUAVIK_PAYMENTS_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/razorpay-unconfigured-ci-results.json npm run e2e -- tests/razorpay-checkout.spec.ts --grep 'unconfigured Razorpay' --reporter=list,json --output=test-results/razorpay-unconfigured-ci-artifacts)
+          kill "$profile_api_pid"
+          wait "$profile_api_pid" || true
+          QUAVIK_PAYMENTS_QA=true node frontend/scripts/prepare-razorpay-qa.mjs
+          QUAVIK_PAYMENTS_QA=true node frontend/scripts/razorpay-test-source.mjs > razorpay-fixture-ci.log 2>&1 &
+          razorpay_fixture_pid=$!
+          (cd backend && QUAVIK_PAYMENTS_QA=true exec java @target/razorpay-browser-qa.args > ../razorpay-api-ci.log 2>&1) &
+          profile_api_pid=$!
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8081/api/health/ready && curl --fail --silent http://127.0.0.1:5140/qa/health; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8081/api/health/ready
+          curl --fail http://127.0.0.1:5140/qa/health
+          (cd frontend && QUAVIK_PAYMENTS_QA=true QUAVIK_PAYMENTS_PROTOCOL=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/razorpay-protocol-ci-results.json npm run e2e -- tests/razorpay-checkout.spec.ts --grep-invert 'unconfigured Razorpay' --reporter=list,json --output=test-results/razorpay-protocol-ci-artifacts)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-evidence
+          path: |
+            docs/reports/
+            docs/screenshots/
+            backend/target/surefire-reports/
+            backend/target/acceptance/
+            backend/target/health/
+            labs/.verification/results.json
+            frontend/test-results/
+            frontend/screenshots/
+  postgres-compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.tools/playwright
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Generate trusted versioned lab archives
+        shell: pwsh
+        run: ./labs/package.ps1
+      - name: Build and start isolated development Compose
+        run: |
+          echo "DATABASE_PASSWORD=$(openssl rand -hex 24)" > .env
+          docker compose config --quiet
+          docker compose up --build -d db api web practice
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent http://127.0.0.1:8088/api/health/ready; then break; fi
+            sleep 2
+          done
+          curl --fail http://127.0.0.1:8088/api/health/ready
+      - name: Proxy configuration and invitation URL privacy
+        run: |
+          docker compose exec -T web nginx -t
+          probe_token="synthetic-invitation-log-probe-7fa4a91957b44362938f"
+          curl --fail --silent --dump-header proxy-privacy-headers.txt "http://127.0.0.1:8088/friends/invite/$probe_token" --output /dev/null
+          grep --ignore-case --fixed-strings 'Referrer-Policy: no-referrer' proxy-privacy-headers.txt
+          if docker compose logs --no-color web | grep --fixed-strings "$probe_token"; then
+            echo 'Invitation capability leaked into proxy logs.'
+            exit 1
+          fi
+          payment_probe='synthetic-payment-signature-log-probe-1913ea'
+          curl --fail --silent "http://127.0.0.1:8088/billing/return?order=00000000-0000-0000-0000-000000000000&razorpay_signature=$payment_probe" --output /dev/null
+          if docker compose logs --no-color web | grep --fixed-strings "$payment_probe"; then
+            echo 'Payment return signature leaked into proxy logs.'
+            exit 1
+          fi
+      - name: Fresh PostgreSQL migrations/import and API acceptance
+        env:
+          QA_API_URL: http://127.0.0.1:8088
+        run: node scripts/acceptance.mjs
+      - name: Prepare browser for compiled Nginx UI checks
+        working-directory: frontend
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Compiled UI through same-origin Nginx and CSP
+        working-directory: frontend
+        env:
+          UI_BASE_URL: http://127.0.0.1:8088
+        run: npm run e2e -- tests/visual-refresh.spec.ts tests/reference-features.spec.ts tests/local-execution.spec.ts tests/runtime-boundary.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compose-ui-evidence
+          path: |
+            frontend/test-results/
+            frontend/playwright-report/
+            frontend/screenshots/redesign/
+      - name: Stop disposable CI stack
+        if: always()
+        run: docker compose down -v

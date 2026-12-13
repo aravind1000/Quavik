@@ -1,0 +1,134 @@
+.interview-page .studio-workspace[hidden] {
+  display: none;
+}
+.interview-page .studio-workspace {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 18px;
+}
+@container (max-width: 620px) {
+  .interview-page .studio-workspace .studio-files-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interview-page .studio-workspace .studio-file-tree {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 7px;
+  }
+  .interview-page .studio-workspace .studio-file-tree h4 {
+    flex-basis: 100%;
+    margin-bottom: 2px;
+  }
+  .interview-page .studio-workspace .studio-file-tree > button {
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+  }
+  .interview-page .studio-workspace .studio-file-tree form {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+  .interview-page .studio-workspace .studio-file-tree form label:first-child {
+    grid-column: 1 / -1;
+  }
+  .interview-page .studio-workspace .studio-file-tree form button {
+    align-self: end;
+  }
+}
+.interview-page .studio-workspace-heading,
+.interview-page .studio-file-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.interview-page .studio-workspace-heading p,
+.interview-page .studio-workspace-status {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.interview-page .studio-workspace-modes {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+.interview-page .studio-workspace-modes [aria-pressed="true"] {
+  background: var(--surface2);
+  outline: 1px solid var(--line-strong);
+}
+.interview-page .studio-files-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 14px;
+}
+.interview-page .studio-file-tree {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+.interview-page .studio-file-tree h4 {
+  margin-bottom: 12px;
+}
+.interview-page .studio-file-tree > button {
+  display: block;
+  width: 100%;
+  font: 11px var(--font-mono);
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-height: 34px;
+  padding: 7px;
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+}
+.interview-page .studio-file-tree > button[aria-pressed="true"] {
+  background: var(--surface2);
+  outline: 1px solid var(--line-strong);
+}
+.interview-page .studio-file-tree form {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.interview-page .studio-file-tree label {
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+}
+.interview-page .studio-file-tree :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+.interview-page .studio-file-editor {
+  min-width: 0;
+}
+.interview-page .studio-file-heading {
+  padding: 8px 0 12px;
+  overflow-wrap: anywhere;
+}
+.interview-page .studio-file-heading strong {
+  font: 12px var(--font-mono);
+}
+.interview-page .studio-empty-files {
+  padding: 50px 20px;
+  border: 1px dashed var(--line-strong);
+  line-height: 1.8;
+  color: var(--muted);
+}
+@media (max-width: 800px) {
+  .interview-page .studio-files-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interview-page .studio-file-tree form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .interview-page .studio-file-tree form button {
+    grid-column: 1/-1;
+  }
+}

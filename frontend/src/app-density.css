@@ -1,0 +1,588 @@
+/* Real component dimensions: browser zoom and document scale stay unchanged. */
+:root {
+  --density-panel-space: 18px;
+  --density-section-gap: 18px;
+  --density-control-height: 32px;
+}
+:is(.workspace-shell.lr-shell .app-main, .public-shell, .admin-studio)
+  :is(button, .button):not(
+    :where(.code-workbench *, .lr-profile *, .lr-prep-hub *)
+  ) {
+  min-height: var(--density-control-height);
+  padding: 6px 10px;
+  gap: 6px;
+  font-size: 11px;
+}
+:is(.workspace-shell.lr-shell .app-main, .public-shell, .admin-studio)
+  :is(button, .button):not(
+    :where(.code-workbench *, .lr-profile *, .lr-prep-hub *)
+  )
+  > svg {
+  width: 15px;
+  height: 15px;
+}
+:is(.workspace-shell.lr-shell .app-main, .public-shell, .admin-studio)
+  :is(input, select):not(
+    :where(.code-workbench *, [type="checkbox"], [type="radio"])
+  ) {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+:is(.workspace-shell.lr-shell .app-main, .public-shell, .admin-studio)
+  textarea:not(:where(.code-workbench *)) {
+  padding: 9px 11px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.workspace-shell.lr-shell .page-title {
+  margin-bottom: 22px;
+  gap: 16px;
+}
+.workspace-shell.lr-shell .page-title .eyebrow {
+  margin-bottom: 8px;
+}
+.workspace-shell.lr-shell :is(.panel, .ps-editor) {
+  padding: var(--density-panel-space);
+  border-radius: 10px;
+}
+.workspace-shell.lr-shell
+  :is(
+    .card-grid,
+    .lesson-grid,
+    .learning-workspace,
+    .dashboard-primary-grid,
+    .dashboard-lower-grid
+  ) {
+  gap: 14px;
+}
+.workspace-shell.lr-shell :is(.section-heading, .ps-heading) {
+  margin-bottom: 17px;
+  gap: 14px;
+}
+.workspace-shell.lr-shell
+  :is(.content-card, .incident-card, .note-card, .portfolio-card) {
+  padding: 17px;
+}
+.workspace-shell.lr-shell .dashboard-welcome {
+  padding: 26px 28px;
+  gap: 20px;
+  border-radius: 16px;
+}
+.workspace-shell.lr-shell .dashboard-welcome-actions {
+  gap: 13px;
+  margin-top: 18px;
+}
+.workspace-shell.lr-shell .dashboard-metrics {
+  gap: 12px;
+  margin-block: 18px;
+}
+.workspace-shell.lr-shell .dashboard-metrics .metric {
+  padding: 16px 18px;
+  min-height: 112px;
+  border-radius: 12px;
+}
+.workspace-shell.lr-shell .dashboard-metrics .metric-icon {
+  width: 28px;
+  height: 28px;
+}
+.workspace-shell.lr-shell .dashboard-metrics .metric-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.workspace-shell.lr-shell :is(.dashboard-next-card, .dashboard-focus-card) {
+  padding: 21px;
+  border-radius: 14px;
+}
+.workspace-shell.lr-shell
+  :is(.dashboard-primary-grid, .dashboard-lab-banner, .dashboard-shortcuts) {
+  margin-bottom: 18px;
+}
+.workspace-shell.lr-shell .dashboard-lab-banner {
+  padding: 20px 24px;
+  border-radius: 14px;
+}
+.workspace-shell.lr-shell .dashboard-next-card > p:not(.next-content-rule) {
+  font-size: 12px;
+  line-height: 1.65;
+}
+.workspace-shell.lr-shell .dashboard-task-row {
+  padding-block: 9px;
+}
+.workspace-shell.lr-shell .problem-body {
+  padding: 18px;
+}
+.workspace-shell.lr-shell .problem-panel .tabs button {
+  padding: 10px;
+  min-height: 34px;
+  font-size: 10px;
+}
+.workspace-shell.lr-shell .prose :is(p, ul, ol, pre) {
+  margin-block: 13px;
+}
+.workspace-shell.lr-shell .prose :is(h2, h3) {
+  margin-top: 22px;
+  margin-bottom: 12px;
+}
+.workspace-shell.lr-shell .prose pre {
+  padding: 12px;
+}
+.workspace-shell.lr-shell .example {
+  margin-top: 17px;
+  padding-top: 16px;
+}
+.workspace-shell.lr-shell :is(.knowledge-check, .completion-actions) {
+  margin-top: 20px;
+  padding-top: 18px;
+}
+.workspace-shell.lr-shell .editor-actions {
+  padding-block: 9px;
+}
+.workspace-shell.lr-shell .execution-note {
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+.workspace-shell.lr-shell .test-semantics {
+  padding: 13px;
+}
+.workspace-shell.lr-shell
+  :is(
+    .planner-summary,
+    .planner-empty,
+    .planner-controls,
+    .plan-day,
+    .revision-card
+  ) {
+  padding: 17px;
+}
+.workspace-shell.lr-shell
+  :is(.planner-summary, .planner-preferences, .planner-tasks) {
+  gap: 14px;
+}
+.workspace-shell.lr-shell .ps-form-columns {
+  gap: 14px;
+}
+.workspace-shell.lr-shell .ps-heading {
+  gap: 14px;
+}
+.workspace-shell.lr-shell .ps-tabbar {
+  margin-bottom: 20px;
+  gap: 7px;
+}
+.workspace-shell.lr-shell .interview-hero {
+  padding: 24px;
+  gap: 22px;
+}
+.workspace-shell.lr-shell
+  :is(.interview-setup, .interview-room, .interview-summary) {
+  gap: 16px;
+}
+
+/* The subject hub and profile already use compact metadata; tighten their space. */
+.workspace-shell.lr-shell .lr-prep-page-heading {
+  margin-bottom: 18px;
+  gap: 16px;
+}
+.workspace-shell.lr-shell .lr-prep-page-heading h1 {
+  font-size: 21px;
+  margin-block: 4px 6px;
+}
+.workspace-shell.lr-shell .lr-prep-tabs {
+  margin-bottom: 18px;
+  padding-bottom: 7px;
+}
+.workspace-shell.lr-shell .lr-prep-toolbar {
+  margin-bottom: 12px;
+  gap: 12px;
+}
+.workspace-shell.lr-shell .lr-prep-toolbar p {
+  font-size: 11px;
+}
+.workspace-shell.lr-shell .lr-prep-module-grid {
+  gap: 13px;
+}
+.workspace-shell.lr-shell .lr-prep-module > a {
+  padding: 15px;
+}
+.workspace-shell.lr-shell .lr-prep-module-art {
+  width: 39px;
+  height: 37px;
+}
+.workspace-shell.lr-shell .lr-prep-module-art > svg {
+  width: 21px;
+  height: 21px;
+}
+.workspace-shell.lr-shell .lr-prep-module h2 {
+  font-size: 13px;
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+.workspace-shell.lr-shell .lr-prep-module-top {
+  margin-bottom: 11px;
+}
+.workspace-shell.lr-shell
+  .lr-prep-module
+  > a
+  > p:not(.lr-prep-module-guest):not(.lr-prep-progress-unknown) {
+  margin-bottom: 11px;
+}
+.workspace-shell.lr-shell .lr-prep-module-meta {
+  padding-top: 10px;
+}
+.workspace-shell.lr-shell .lr-prep-module-meta > span {
+  font-size: 9px;
+}
+.workspace-shell.lr-shell .daily-challenge {
+  padding: 20px;
+  margin-block: 16px;
+}
+.workspace-shell.lr-shell .daily-challenge h2 {
+  margin-block: 10px 7px;
+}
+.workspace-shell.lr-shell .daily-challenge-meta {
+  margin-block: 13px;
+  gap: 11px;
+}
+.workspace-shell.lr-shell :is(.lr-prep-planner, .lr-prep-recommendation) {
+  padding: 15px;
+}
+.workspace-shell.lr-shell .lr-prep-aside {
+  gap: 14px;
+}
+.workspace-shell.lr-shell .lr-prep-activity-list > li {
+  padding: 12px 14px;
+}
+.workspace-shell.lr-shell .lr-prep-activity-list {
+  gap: 9px;
+}
+.workspace-shell.lr-shell .lr-prep-catalogue-link {
+  padding: 11px 13px;
+  margin-top: 16px;
+}
+body :is(.lr-profile, .lr-profile-editor) {
+  font-size: 11px;
+}
+body .lr-profile-card:not(.lr-profile-identity) {
+  padding: 16px;
+  border-radius: 11px;
+}
+body :is(.lr-profile-main, .lr-profile-side) {
+  gap: 15px;
+}
+body .lr-profile-layout {
+  gap: 16px;
+}
+body .lr-profile-cover {
+  height: 104px;
+}
+body
+  .lr-profile
+  :is(.lr-profile-page-heading, .lr-profile-identity-content)
+  h1 {
+  font-size: 16px;
+}
+body .lr-profile .lr-profile-identity-content {
+  padding: 12px 18px 18px;
+}
+body .lr-profile .lr-profile-avatar {
+  width: 68px;
+  height: 68px;
+  font-size: 22px;
+}
+body .lr-profile .lr-profile-identity-content > .lr-profile-avatar {
+  top: -35px;
+  left: 20px;
+}
+body .lr-profile :is(.lr-profile-card-heading, .lr-profile-section-heading) h2 {
+  font-size: 14px;
+}
+
+/* Public pages retain the same responsive structure and original illustration. */
+body .public-shell {
+  font-size: 12px;
+}
+body .public-shell .public-header.premium-header {
+  min-height: 60px;
+  padding-inline: 20px;
+  margin-top: 16px;
+  border-radius: 16px;
+}
+body .public-shell .public-header-inner {
+  gap: 18px;
+}
+body .public-shell .public-header nav {
+  gap: 22px;
+}
+body .public-shell .public-header nav a {
+  font-size: 11px;
+}
+body .public-shell .public-header .brand .brand-copy > strong {
+  font-size: 17px;
+}
+body .public-shell .rally-hero {
+  padding-block: 52px;
+  gap: 36px;
+}
+body .public-shell .rally-hero h1 {
+  font-size: clamp(29px, 2.8vw, 34px);
+  line-height: 1.3;
+}
+body .public-shell .rally-hero-copy > p {
+  font-size: 12px;
+  margin-top: 18px;
+}
+body .public-shell .hero-actions {
+  margin-top: 22px;
+  gap: 8px;
+}
+body .public-shell .spatial-preview {
+  height: 360px;
+  border-radius: 25px;
+}
+body .public-shell .rally-section {
+  margin-block: 58px;
+}
+body
+  .public-shell
+  :is(.rally-section-heading, .rhythm-copy, .rally-cta, .site-faq, .public-faq)
+  h2 {
+  font-size: 22px;
+}
+body .public-shell .path-card {
+  padding: 22px;
+}
+body .public-shell .path-card h3 {
+  font-size: 20px;
+}
+body .public-shell .rhythm-card {
+  padding: 18px;
+}
+body .public-shell .auth-layout {
+  padding-block: 32px;
+  gap: 32px;
+}
+body .public-shell .auth-story h1 {
+  font-size: 29px;
+}
+body .public-shell .auth-form {
+  padding: 27px;
+}
+body .public-shell .auth-form h2 {
+  font-size: 20px;
+}
+body .public-shell .page-title h1 {
+  font-size: 22px;
+}
+body .lr-pricing .lr-pricing-heading h1 {
+  font-size: 22px;
+}
+body .lr-pricing .lr-pricing-heading {
+  margin-bottom: 24px;
+}
+body .lr-pricing .lr-price-card-body {
+  padding: 20px;
+}
+body .lr-pricing .lr-price-card-heading h2 {
+  font-size: 15px;
+}
+body .lr-pricing .lr-price-card-heading {
+  min-height: 68px;
+}
+body .lr-pricing .lr-price-amount {
+  margin-block: 16px;
+}
+body .lr-pricing .lr-price-card .price {
+  font-size: 25px;
+}
+body .lr-pricing .lr-price-banner {
+  min-height: 28px;
+  padding-block: 6px;
+}
+body .lr-pricing .lr-price-card-free {
+  margin-top: 28px;
+}
+body .lr-pricing .lr-price-card-pack .lr-price-card-body {
+  height: calc(100% - 28px);
+}
+body .lr-pricing .lr-price-features {
+  gap: 9px;
+  margin-top: 18px;
+}
+body .lr-pricing .lr-pricing-cards {
+  gap: 15px;
+}
+
+/* Admin is an independent shell; its dimensions follow the same density. */
+html body .admin-studio {
+  font-size: 12px;
+}
+html body .admin-studio .studio-topbar {
+  height: 52px;
+  padding-inline: 24px;
+  gap: 12px;
+}
+html body .admin-studio .studio-main {
+  padding: 24px;
+}
+html body .admin-studio .studio-page-title {
+  margin-bottom: 20px;
+  gap: 16px;
+}
+html body .admin-studio .studio-page-title h1 {
+  font-size: 22px;
+}
+html body .admin-studio .studio-sidebar nav a {
+  min-height: 34px;
+  padding: 7px 9px;
+  gap: 8px;
+}
+html body .admin-studio .studio-sidebar nav a > svg {
+  width: 15px;
+  height: 15px;
+}
+html
+  body
+  .admin-studio
+  :is(
+    .studio-metric-grid,
+    .studio-form-grid,
+    .studio-content-library,
+    .studio-overview-grid
+  ) {
+  gap: 14px;
+}
+html
+  body
+  .admin-studio
+  :is(
+    .studio-metric-grid > article,
+    .studio-overview-banner,
+    .studio-card,
+    .studio-panel
+  ) {
+  padding: 18px;
+}
+html body .admin-studio .studio-form-section > .studio-section-fields {
+  padding: 18px;
+  gap: 14px;
+}
+html body .admin-studio .studio-form-section > summary {
+  padding: 13px 18px;
+}
+html body .admin-studio .studio-content-card {
+  padding: 15px;
+}
+html body .admin-access-intro h1 {
+  font-size: clamp(26px, 2.5vw, 32px);
+}
+html body .admin-access-form h2 {
+  font-size: 20px;
+}
+html body .admin-access {
+  font-size: 12px;
+}
+html body .admin-access-intro {
+  padding: clamp(24px, 4vw, 64px);
+  gap: 54px;
+}
+html body .admin-access-intro p {
+  font-size: 12px;
+}
+html body .admin-access-brand {
+  font-size: 18px;
+  gap: 9px;
+}
+html body .admin-access-form :is(input, select) {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+html body .admin-access-form button {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+body .language-selector-panel {
+  font-size: 12px;
+}
+body .language-selector-panel .language-selector-options [role="option"] {
+  min-height: 32px;
+  padding-block: 6px;
+}
+
+@media (min-width: 1100px) {
+  .workspace-shell.lr-shell .lr-prep-layout {
+    grid-template-columns: minmax(0, 1fr) 216px;
+    gap: 18px;
+  }
+}
+@media (min-width: 761px) {
+  html body .admin-studio .studio-sidebar {
+    width: 196px;
+    padding-inline: 12px;
+  }
+  html body .admin-studio .studio-shell-body {
+    margin-left: 196px;
+  }
+}
+@media (max-width: 760px) {
+  :is(.workspace-shell.lr-shell .app-main, .public-shell, .admin-studio)
+    :is(button, .button):not(:where(.code-workbench *)) {
+    min-height: 34px;
+  }
+  .workspace-shell.lr-shell :is(.panel, .ps-editor) {
+    padding: 15px;
+  }
+  .workspace-shell.lr-shell .dashboard-welcome {
+    padding: 20px;
+    gap: 14px;
+  }
+  .workspace-shell.lr-shell .dashboard-metrics .metric {
+    min-height: 104px;
+    padding: 14px;
+  }
+  .workspace-shell.lr-shell .lr-prep-page-heading h1 {
+    font-size: 20px;
+  }
+  body .public-shell .public-header.premium-header {
+    width: calc(100% - 24px);
+    min-height: 54px;
+    padding-inline: 12px;
+    margin-top: 10px;
+  }
+  body .public-shell .rally-hero {
+    padding-block: 34px;
+    gap: 25px;
+  }
+  body .public-shell .rally-hero h1 {
+    font-size: clamp(27px, 6vw, 31px);
+  }
+  body .public-shell .spatial-preview {
+    height: 320px;
+  }
+  body .public-shell .rally-section {
+    margin-block: 42px;
+  }
+  body .public-shell .auth-layout {
+    padding-block: 22px;
+    gap: 22px;
+  }
+  body .public-shell .auth-form {
+    padding: 22px 18px;
+  }
+  body .public-shell .auth-story h1 {
+    font-size: 26px;
+  }
+  body .lr-profile-cover {
+    height: 96px;
+  }
+  body .lr-pricing .lr-price-card-body {
+    padding: 18px;
+  }
+  html body .admin-studio .studio-main {
+    padding: 18px;
+  }
+  html body .admin-studio .studio-topbar {
+    padding-inline: 16px;
+  }
+}

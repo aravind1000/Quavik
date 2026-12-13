@@ -1,0 +1,32 @@
+{
+  "contentId": "dsa-nearest-repeat",
+  "version": 1,
+  "samples": [
+    {
+      "input": "a b c a b b",
+      "output": "1"
+    }
+  ],
+  "tests": [
+    {
+      "input": "a b c a b b",
+      "output": "1"
+    },
+    {
+      "input": "",
+      "output": "-1"
+    },
+    {
+      "input": "A a",
+      "output": "-1"
+    },
+    {
+      "input": "x y z x",
+      "output": "3"
+    },
+    {
+      "input": "z z z",
+      "output": "1"
+    }
+  ]
+}

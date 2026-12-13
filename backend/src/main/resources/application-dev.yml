@@ -1,0 +1,12 @@
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+quavik:
+  development: true
+management:
+  health:
+    mail:
+      # Development mail uses the persisted local inbox, not an SMTP transport.
+      enabled: false

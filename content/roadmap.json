@@ -1,0 +1,83 @@
+{
+  "id": "backend-engineer-route",
+  "version": 1,
+  "title": "Backend interview and incident route",
+  "summary": "Build data reasoning, then investigate correctness and reliability in five original incidents.",
+  "sections": [
+    {
+      "id": "foundations",
+      "title": "Collections and data reasoning",
+      "items": [
+        "lesson-collections",
+        "dsa-stable-compaction",
+        "dsa-window-sum",
+        "dsa-run-encoding",
+        "dsa-nearest-repeat",
+        "dsa-pair-gap"
+      ]
+    },
+    {
+      "id": "search-and-structure",
+      "title": "Search and structures",
+      "items": [
+        "dsa-first-capacity",
+        "dsa-rotation-break",
+        "dsa-shipping-limit",
+        "dsa-balanced-fragments",
+        "dsa-bracket-depth",
+        "dsa-window-maximum",
+        "dsa-next-warmer",
+        "dsa-tree-level-totals",
+        "dsa-tree-path-budget",
+        "dsa-tree-ancestor"
+      ]
+    },
+    {
+      "id": "graphs-and-dp",
+      "title": "Dependencies and choices",
+      "items": [
+        "dsa-service-reach",
+        "dsa-build-order",
+        "dsa-grid-islands",
+        "dsa-stair-cost",
+        "dsa-nonadjacent-pick"
+      ]
+    },
+    {
+      "id": "database-and-services",
+      "title": "SQL and service boundaries",
+      "items": [
+        "lesson-rest",
+        "lesson-sql-performance",
+        "sql-quiet-customers",
+        "sql-paid-totals",
+        "sql-busy-days",
+        "sql-above-mean",
+        "sql-latest-signal",
+        "sql-running-revenue",
+        "sql-second-band",
+        "sql-repeat-customers",
+        "lesson-concurrency",
+        "lesson-transactions",
+        "lesson-caching",
+        "lesson-retries",
+        "lesson-testing"
+      ]
+    },
+    {
+      "id": "investigate",
+      "title": "Engineering investigations",
+      "items": [
+        "the-last-seat",
+        "the-slow-catalogue",
+        "the-half-finished-order",
+        "the-stale-profile",
+        "the-retry-spiral",
+        "design-booking-desk",
+        "design-notification-router",
+        "design-cache-loader",
+        "design-task-planner"
+      ]
+    }
+  ]
+}

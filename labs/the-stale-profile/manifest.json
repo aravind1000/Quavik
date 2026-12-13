@@ -1,0 +1,23 @@
+{
+  "id": "the-stale-profile",
+  "contentVersion": 2,
+  "runnerVersion": "lab-evaluator-4",
+  "springBootVersion": "4.1.2",
+  "h2Version": "2.3.232",
+  "language": "JAVA_21",
+  "allowedFiles": [
+    "src/main/java/dev/quavik/lab/ProfileService.java"
+  ],
+  "learnerBuildCommands": false,
+  "baselineFailure": "A warm read returns the old name after rename; the follow-up returns the other tenant’s cached row.",
+  "referenceGuarantee": "Second read is a demonstrated hit; rename reloads the new value; tenant identities remain separate.",
+  "followUp": "Tenant collision constraint: two tenants both have profile ID 1. Warm north first and then read south; south must receive its own fixture. The follow-up regression is tenantIdentityIsPartOfTheCacheKey.",
+  "approaches": [
+    {
+      "id": "cache-put",
+      "title": "Write through with CachePut",
+      "file": "approaches/cache-put/ProfileService.java",
+      "permittedSource": "src/main/java/dev/quavik/lab/ProfileService.java"
+    }
+  ]
+}

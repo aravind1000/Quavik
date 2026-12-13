@@ -1,0 +1,221 @@
+/* Compact type hierarchy. Editors retain their own readable monospace scale. */
+:root {
+  --type-page-title: 22px;
+  --type-section-title: 17px;
+  --type-card-title: 13px;
+  --type-body: 12px;
+}
+.workspace-shell.lr-shell,
+.public-shell {
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+.workspace-shell.lr-shell :is(.page-title, .ps-heading) h1 {
+  font-size: var(--type-page-title);
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+}
+.workspace-shell.lr-shell .dashboard-welcome h1 {
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+.workspace-shell.lr-shell .dashboard-welcome-copy > p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.workspace-shell.lr-shell
+  :is(.section-heading, .feature-panel, .roadmap-intro)
+  h2,
+.workspace-shell.lr-shell .dashboard-next-card h2,
+.workspace-shell.lr-shell .dashboard-lab-banner h2,
+.workspace-shell.lr-shell
+  :is(
+    .daily-practice,
+    .daily-plan-card,
+    .daily-challenge,
+    .discovery-heading,
+    .state
+  )
+  h2,
+.workspace-shell.lr-shell .interview-hero h2 {
+  font-size: var(--type-section-title);
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+}
+.workspace-shell.lr-shell .dashboard-metrics .metric > strong {
+  font-size: 21px;
+  line-height: 1.3;
+}
+.workspace-shell.lr-shell
+  :is(.content-card, .incident-card, .note-card, .portfolio-card)
+  h3 {
+  font-size: var(--type-card-title);
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+}
+.workspace-shell.lr-shell :is(.page-title, .ps-heading) p,
+.workspace-shell.lr-shell .prose {
+  font-size: 12px;
+  line-height: 1.75;
+}
+.workspace-shell.lr-shell .prose h2 {
+  font-size: 17px;
+  line-height: 1.45;
+}
+.workspace-shell.lr-shell .prose h1 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.workspace-shell.lr-shell :is(.planner-summary, .planner-empty) h2 {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.workspace-shell.lr-shell .prose h3 {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.workspace-shell.lr-shell .brand .brand-copy > strong {
+  font-size: 17px;
+  letter-spacing: -0.55px;
+}
+.workspace-shell.lr-shell .lr-navigation :is(.lr-nav-link, .lr-branch-toggle) {
+  font-size: 12px;
+  min-height: 36px;
+  line-height: 1.45;
+  letter-spacing: -0.1px;
+}
+.workspace-shell.lr-shell .lr-navigation .lr-branch-items .lr-nav-link {
+  font-size: 11px;
+  min-height: 32px;
+}
+.workspace-shell.lr-shell .lr-navigation .lr-section-toggle {
+  font-size: 10px;
+}
+.workspace-shell.lr-shell .lr-account-trigger strong,
+.workspace-shell.lr-shell .lr-account-popover :is(a, button) {
+  font-size: 12px;
+}
+.workspace-shell.lr-shell .lr-header-location {
+  font-size: 11px;
+}
+.public-shell .rally-hero h1 {
+  font-size: clamp(32px, 3.4vw, 40px);
+  line-height: 1.3;
+  letter-spacing: -1.2px;
+}
+.public-shell .public-header .brand .brand-copy > strong {
+  font-size: 20px;
+  letter-spacing: -0.55px;
+}
+.public-shell .page-title h1 {
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+}
+.public-shell .auth-form h2 {
+  font-size: 22px;
+}
+.public-shell .rally-hero-copy > p {
+  font-size: 13px;
+  line-height: 1.75;
+}
+.public-shell
+  :is(.rally-section-heading, .rhythm-copy, .rally-cta, .site-faq, .public-faq)
+  h2 {
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: -0.65px;
+}
+.public-shell .path-card h3 {
+  font-size: 23px;
+  line-height: 1.35;
+}
+.public-shell .auth-story h1 {
+  font-size: 34px;
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+html body .admin-studio .studio-page-title h1 {
+  font-size: 26px;
+}
+html
+  body
+  .admin-studio
+  :is(.studio-site-preview, .studio-campaign-preview)
+  > h2 {
+  font-size: 24px;
+  line-height: 1.4;
+}
+html body .admin-access-intro h1 {
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: -1px;
+}
+html body .admin-access-form h2 {
+  font-size: 22px;
+}
+@media (max-width: 760px) {
+  .public-shell .public-header .brand .brand-copy > strong {
+    font-size: 18px;
+  }
+  .public-shell .page-title h1 {
+    font-size: 22px;
+  }
+  .workspace-shell.lr-shell .workspace-header-brand .brand-copy > strong {
+    font-size: 16px;
+  }
+  .workspace-shell.lr-shell :is(.page-title, .ps-heading) h1 {
+    font-size: 20px;
+  }
+  .workspace-shell.lr-shell .dashboard-welcome h1 {
+    font-size: 22px;
+  }
+  .workspace-shell.lr-shell
+    :is(.section-heading, .feature-panel, .roadmap-intro)
+    h2,
+  .workspace-shell.lr-shell .dashboard-next-card h2,
+  .workspace-shell.lr-shell .dashboard-lab-banner h2,
+  .workspace-shell.lr-shell
+    :is(
+      .daily-practice,
+      .daily-plan-card,
+      .daily-challenge,
+      .discovery-heading,
+      .state
+    )
+    h2,
+  .workspace-shell.lr-shell .interview-hero h2 {
+    font-size: 16px;
+  }
+  .workspace-shell.lr-shell
+    .lr-navigation
+    :is(.lr-nav-link, .lr-branch-toggle) {
+    min-height: 36px;
+  }
+  .public-shell .rally-hero h1 {
+    font-size: clamp(28px, 6.5vw, 34px);
+    letter-spacing: -0.8px;
+  }
+  .public-shell
+    :is(
+      .rally-section-heading,
+      .rhythm-copy,
+      .rally-cta,
+      .site-faq,
+      .public-faq
+    )
+    h2 {
+    font-size: 23px;
+  }
+  .public-shell .auth-story h1 {
+    font-size: 28px;
+  }
+  html body .admin-studio .studio-page-title h1 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 359px) {
+  .workspace-shell.lr-shell .workspace-header-brand .brand-copy > strong {
+    font-size: 16px;
+  }
+}

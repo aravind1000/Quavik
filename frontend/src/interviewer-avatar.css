@@ -1,0 +1,282 @@
+.interviewer-avatar {
+  min-width: 0;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  color: var(--text);
+}
+.interviewer-avatar .ia-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.interviewer-avatar .ia-header h2 {
+  font: 600 14px/1.5 var(--font-sans);
+  margin: 0;
+}
+.interviewer-avatar .ia-persona-role {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.interviewer-avatar .ia-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.interviewer-avatar .ia-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.interviewer-avatar .ia-status.is-speaking i {
+  background: var(--success);
+}
+.interviewer-avatar .ia-scene {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  min-height: 220px;
+  max-height: 340px;
+  min-width: 0;
+  background: var(--surface2);
+}
+.interviewer-avatar .ia-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.interviewer-avatar .ia-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.interviewer-avatar .ia-scene-label {
+  position: absolute;
+  left: 12px;
+  bottom: 11px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 9px;
+  pointer-events: none;
+}
+.interviewer-avatar .ia-scene-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  background: var(--surface2);
+}
+.interviewer-avatar .ia-scene-state svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.5;
+}
+.interviewer-avatar .ia-scene-state strong {
+  color: var(--text);
+  font-size: 14px;
+}
+.interviewer-avatar .ia-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 15px;
+  border-top: 1px solid var(--line);
+}
+.interviewer-avatar .ia-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 9px;
+  font-size: 11px;
+}
+.interviewer-avatar .ia-controls .ia-start {
+  margin-right: auto;
+}
+.interviewer-avatar .ia-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 125px;
+  gap: 12px;
+  padding: 0 15px 12px;
+}
+.interviewer-avatar .ia-options label {
+  display: grid;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.interviewer-avatar .ia-options select {
+  min-width: 0;
+  width: 100%;
+  font-size: 11px;
+}
+.interviewer-avatar .ia-caption {
+  padding: 13px 15px;
+  border-top: 1px solid var(--line);
+}
+.interviewer-avatar .ia-caption h3 {
+  font: 600 10px/1.5 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0 0 7px;
+}
+.interviewer-avatar .ia-caption p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 180px;
+  overflow: auto;
+}
+.interviewer-avatar .ia-caption mark {
+  color: var(--text);
+  background: var(--surface2);
+  text-decoration: underline;
+  text-decoration-color: var(--success);
+  text-underline-offset: 3px;
+}
+.interviewer-avatar .ia-notice {
+  margin: 0;
+  padding: 0 15px 11px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+.interviewer-avatar .ia-provenance {
+  padding: 0 15px 13px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.7;
+}
+.interviewer-avatar :is(button, select):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.interviewer-avatar.ia-compact .ia-header {
+  padding: 9px 11px;
+  gap: 8px;
+}
+.interviewer-avatar.ia-compact .ia-header h2 {
+  font-size: 13px;
+}
+.interviewer-avatar.ia-compact .ia-scene {
+  height: 190px;
+  min-height: 190px;
+  max-height: 190px;
+  aspect-ratio: auto;
+}
+.interviewer-avatar.ia-compact .ia-scene-label {
+  left: 8px;
+  bottom: 7px;
+  padding: 2px 5px;
+}
+.interviewer-avatar.ia-compact .ia-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 8px 10px;
+}
+.interviewer-avatar.ia-compact .ia-controls button {
+  min-width: 0;
+  padding: 5px;
+  gap: 5px;
+}
+.interviewer-avatar.ia-compact .ia-controls .ia-start {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+}
+.interviewer-avatar.ia-compact .ia-failure-notice {
+  padding: 0 11px 9px;
+}
+.interviewer-avatar .ia-disclosure {
+  border-top: 1px solid var(--line);
+}
+.interviewer-avatar .ia-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.interviewer-avatar .ia-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.interviewer-avatar .ia-disclosure > summary::after {
+  content: "+";
+  color: var(--muted);
+}
+.interviewer-avatar .ia-disclosure[open] > summary::after {
+  content: "−";
+}
+.interviewer-avatar .ia-disclosure > summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+.interviewer-avatar .ia-disclosure .ia-options {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  padding: 5px 11px 10px;
+}
+.interviewer-avatar .ia-disclosure .ia-caption {
+  border: 0;
+  padding: 4px 11px 11px;
+}
+.interviewer-avatar .ia-disclosure .ia-caption p {
+  font-size: 11px;
+  max-height: 180px;
+}
+.interviewer-avatar .ia-disclosure :is(.ia-provenance, .ia-voice-limit) {
+  padding: 0 11px 10px;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .interviewer-avatar .ia-scene {
+    min-height: 220px;
+  }
+  .interviewer-avatar .ia-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interviewer-avatar .ia-controls .ia-start {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+  .interviewer-avatar.ia-compact .ia-scene {
+    height: 170px;
+    min-height: 170px;
+    max-height: 170px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interviewer-avatar * {
+    scroll-behavior: auto;
+  }
+}

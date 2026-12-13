@@ -1,0 +1,572 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "quantitative-rates-proportions",
+      "section": "QUANTITATIVE",
+      "title": "Ratios, rates and proportions",
+      "summary": "Choose the correct base, keep units consistent, and combine work rates rather than completion times.",
+      "resourceMarkdown": "## Start with a quantity and a base\nA ratio compares parts; a fraction relates a part to a specified whole. Before calculating, write down which whole a fraction or percentage uses. A later percentage can apply to a changed amount, so successive changes generally cannot be added directly.\n\n## A useful checklist\n- For a ratio a:b, divide the total into a+b equal parts.\n- An average across groups needs the group sizes as weights.\n- Rate = amount / time. Convert every time to the same unit.\n- Independent workers add rates only when the work can actually be divided without duplication or overhead.\n- To reverse a percentage reduction, divide the final amount by the retained fraction.\n\n## Worked example\nFour equal workers finish a fixture in 15 minutes. The fixture requires 60 worker-minutes. Six workers at the same constant rate take 60/6 = 10 minutes. This conclusion depends on the stated equal-rate and no-overhead assumptions; it is not a general claim about real parallel systems.\n\n## Common misconception\nA 20% increase followed by a 20% decrease does not restore the original amount: 1.20 x 0.80 = 0.96. Check the base for each change. Practice sets split the authored pool into pairs. Rehearsal mocks reuse those same questions; they are local practice, not unseen assessments.",
+      "practiceSets": [
+        {
+          "id": "quantitative-rates-proportions-practice-1",
+          "title": "Practice set 1",
+          "questionIds": [
+            "aptitude-quant-fractional-queue",
+            "aptitude-quant-weighted-latency"
+          ]
+        },
+        {
+          "id": "quantitative-rates-proportions-practice-2",
+          "title": "Practice set 2",
+          "questionIds": [
+            "aptitude-quant-capacity-changes",
+            "aptitude-quant-parallel-work"
+          ]
+        },
+        {
+          "id": "quantitative-rates-proportions-practice-3",
+          "title": "Practice set 3",
+          "questionIds": [
+            "aptitude-quant-ratio-sharing",
+            "aptitude-quant-worker-scaling"
+          ]
+        },
+        {
+          "id": "quantitative-rates-proportions-practice-4",
+          "title": "Practice set 4",
+          "questionIds": [
+            "aptitude-quant-unit-throughput",
+            "aptitude-quant-reverse-percentage"
+          ]
+        }
+      ],
+      "mockSets": [
+        {
+          "id": "quantitative-rates-proportions-mock-1",
+          "title": "Rehearsal mock 1",
+          "questionIds": [
+            "aptitude-quant-fractional-queue",
+            "aptitude-quant-weighted-latency",
+            "aptitude-quant-capacity-changes",
+            "aptitude-quant-parallel-work"
+          ]
+        },
+        {
+          "id": "quantitative-rates-proportions-mock-2",
+          "title": "Rehearsal mock 2",
+          "questionIds": [
+            "aptitude-quant-ratio-sharing",
+            "aptitude-quant-worker-scaling",
+            "aptitude-quant-unit-throughput",
+            "aptitude-quant-reverse-percentage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantitative-number-properties",
+      "section": "QUANTITATIVE",
+      "title": "Factors, divisibility and remainders",
+      "summary": "Use prime factors, common multiples, parity and modular reasoning with explicit integer assumptions.",
+      "resourceMarkdown": "## Reduce the search space\nDivisibility questions become smaller when you express a number through prime factors or a quotient and remainder. A remainder is always tied to a divisor: n = dk+r with 0 <= r < d. Substituting this form often removes an unknown quotient from an expression.\n\n## Tools to choose deliberately\n- A greatest common divisor gives the largest count of identical groups with no leftovers.\n- A least common multiple gives the first positive shared repetition of periodic schedules.\n- If n = p^a q^b for distinct primes, its positive divisor count is (a+1)(b+1).\n- Odd plus even is odd; a factor of an even integer makes a product even.\n- In a factorial, trailing decimal zeroes depend on pairs of factors 2 and 5; factors 5 are scarcer.\n\n## Worked example\nFor identical packets from 30 blue and 42 green tokens, a packet count must divide both quantities. The greatest common divisor is 6, so six packets contain five blue and seven green tokens each. The least common multiple would answer a repetition question, not this packing question.\n\n## Common misconception\nA divisor, a multiple and a remainder are different objects. State whether zero, negative integers or the original start time are allowed before choosing an extremum. The rehearsal mocks reuse the topic's practice pool.",
+      "practiceSets": [
+        {
+          "id": "quantitative-number-properties-practice-1",
+          "title": "Practice set 1",
+          "questionIds": [
+            "aptitude-quant-job-alignment",
+            "aptitude-quant-equal-packets"
+          ]
+        },
+        {
+          "id": "quantitative-number-properties-practice-2",
+          "title": "Practice set 2",
+          "questionIds": [
+            "aptitude-quant-remainder-adjustment",
+            "aptitude-quant-positive-divisors"
+          ]
+        },
+        {
+          "id": "quantitative-number-properties-practice-3",
+          "title": "Practice set 3",
+          "questionIds": [
+            "aptitude-quant-modular-expression",
+            "aptitude-quant-factorial-zeros"
+          ]
+        },
+        {
+          "id": "quantitative-number-properties-practice-4",
+          "title": "Practice set 4",
+          "questionIds": [
+            "aptitude-quant-parity-expression",
+            "aptitude-quant-two-remainders"
+          ]
+        }
+      ],
+      "mockSets": [
+        {
+          "id": "quantitative-number-properties-mock-1",
+          "title": "Rehearsal mock 1",
+          "questionIds": [
+            "aptitude-quant-job-alignment",
+            "aptitude-quant-equal-packets",
+            "aptitude-quant-remainder-adjustment",
+            "aptitude-quant-positive-divisors"
+          ]
+        },
+        {
+          "id": "quantitative-number-properties-mock-2",
+          "title": "Rehearsal mock 2",
+          "questionIds": [
+            "aptitude-quant-modular-expression",
+            "aptitude-quant-factorial-zeros",
+            "aptitude-quant-parity-expression",
+            "aptitude-quant-two-remainders"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantitative-probability",
+      "section": "QUANTITATIVE",
+      "title": "Counting, conditioning and expectation",
+      "summary": "Define equally likely outcomes, distinguish replacement from independence, and separate expectation from certainty.",
+      "resourceMarkdown": "## Define the event before the arithmetic\nA probability is the share of a stated sample space satisfying an event. Counting works only when the outcomes you count are equally likely. For draws, decide whether order matters and whether an item is replaced. For a conditional probability, first restrict the sample space using the information provided.\n\n## A short decision guide\n- Disjoint alternatives can be added.\n- Consecutive events use conditional multiplication; independence makes the conditional probability unchanged.\n- At least one is often easiest as 1 minus none.\n- With replacement, a mixed bag returns to its original composition; without replacement it changes.\n- An expected count is a long-run average, not a required outcome on every run.\n\n## Worked example\nA bag has two red and two blue tokens. Without replacement, both red has probability (2/4)(1/3) = 1/6. If the first token is replaced and the bag mixed, the probability becomes (2/4)(2/4) = 1/4. Changing that one assumption changes the answer.\n\n## Common misconception\nExactly one and at least one are different events. Also, a fair random choice over integers does not imply every derived property is equally likely. Write out a small sample space when uncertain. Mock sets explicitly reuse questions from these practice sets.",
+      "practiceSets": [
+        {
+          "id": "quantitative-probability-practice-1",
+          "title": "Practice set 1",
+          "questionIds": [
+            "aptitude-quant-two-colours",
+            "aptitude-quant-independent-failures"
+          ]
+        },
+        {
+          "id": "quantitative-probability-practice-2",
+          "title": "Practice set 2",
+          "questionIds": [
+            "aptitude-quant-at-least-one",
+            "aptitude-quant-both-good"
+          ]
+        },
+        {
+          "id": "quantitative-probability-practice-3",
+          "title": "Practice set 3",
+          "questionIds": [
+            "aptitude-quant-conditional-even",
+            "aptitude-quant-first-two-long"
+          ]
+        },
+        {
+          "id": "quantitative-probability-practice-4",
+          "title": "Practice set 4",
+          "questionIds": [
+            "aptitude-quant-expected-failures",
+            "aptitude-quant-replacement-colours"
+          ]
+        }
+      ],
+      "mockSets": [
+        {
+          "id": "quantitative-probability-mock-1",
+          "title": "Rehearsal mock 1",
+          "questionIds": [
+            "aptitude-quant-two-colours",
+            "aptitude-quant-independent-failures",
+            "aptitude-quant-at-least-one",
+            "aptitude-quant-both-good"
+          ]
+        },
+        {
+          "id": "quantitative-probability-mock-2",
+          "title": "Rehearsal mock 2",
+          "questionIds": [
+            "aptitude-quant-conditional-even",
+            "aptitude-quant-first-two-long",
+            "aptitude-quant-expected-failures",
+            "aptitude-quant-replacement-colours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logical-ordering-dependencies",
+      "section": "LOGICAL",
+      "title": "Order, slots and dependencies",
+      "summary": "Turn verbal constraints into edges, fixed positions and explicit adjacency rules before testing a schedule.",
+      "resourceMarkdown": "## Draw the constraints, not an imagined story\nA statement that A precedes B creates a directed edge A -> B. It does not say A is immediately before B, nor that unrelated tasks cannot overlap. Read the scheduling model carefully: serial positions, parallel workers and durations require different reasoning.\n\n## A checking routine\n1. Mark fixed first/last positions and any adjacent pairs.\n2. Draw every prerequisite edge and check for a cycle.\n3. Test each candidate against all edges, not just the first matching rule.\n4. For timing, follow the longest prerequisite chain while allowing explicitly permitted parallel work.\n5. For a must-be-true claim, search for a counterexample schedule.\n\n## Worked example\nIf X and Y must precede Z, and Z must precede W, the serial schedules X,Y,Z,W and Y,X,Z,W both work. X and Y have no relative ordering. If X and Y each take one minute in parallel, then Z takes two minutes and W one minute, the earliest finish is four minutes, not five.\n\n## Common misconception\nBefore is weaker than immediately before. Also, a valid example proves possibility, not necessity or uniqueness. Rehearsal mock sets reuse the same authored questions as the practice sets; they are not unseen assessments.",
+      "practiceSets": [
+        {
+          "id": "logical-ordering-dependencies-practice-1",
+          "title": "Practice set 1",
+          "questionIds": [
+            "aptitude-logic-release-order",
+            "aptitude-logic-build-dependencies"
+          ]
+        },
+        {
+          "id": "logical-ordering-dependencies-practice-2",
+          "title": "Practice set 2",
+          "questionIds": [
+            "aptitude-logic-earliest-finish",
+            "aptitude-logic-valid-partial-order"
+          ]
+        },
+        {
+          "id": "logical-ordering-dependencies-practice-3",
+          "title": "Practice set 3",
+          "questionIds": [
+            "aptitude-logic-forced-position",
+            "aptitude-logic-count-valid-orders"
+          ]
+        },
+        {
+          "id": "logical-ordering-dependencies-practice-4",
+          "title": "Practice set 4",
+          "questionIds": [
+            "aptitude-logic-remove-cycle",
+            "aptitude-logic-adjacent-slots"
+          ]
+        }
+      ],
+      "mockSets": [
+        {
+          "id": "logical-ordering-dependencies-mock-1",
+          "title": "Rehearsal mock 1",
+          "questionIds": [
+            "aptitude-logic-release-order",
+            "aptitude-logic-build-dependencies",
+            "aptitude-logic-earliest-finish",
+            "aptitude-logic-valid-partial-order"
+          ]
+        },
+        {
+          "id": "logical-ordering-dependencies-mock-2",
+          "title": "Rehearsal mock 2",
+          "questionIds": [
+            "aptitude-logic-forced-position",
+            "aptitude-logic-count-valid-orders",
+            "aptitude-logic-remove-cycle",
+            "aptitude-logic-adjacent-slots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logical-statements-deductions",
+      "section": "LOGICAL",
+      "title": "Statements, conditions and deductions",
+      "summary": "Separate necessary from sufficient conditions, carry existence claims, and enumerate small Boolean cases.",
+      "resourceMarkdown": "## Keep the direction of a claim\nIf A implies B, then A needs B. It does not follow that B implies A. The contrapositive, not-B implies not-A, is valid. Quantifiers add another layer: every describes a whole class, while some means at least one witness in these questions.\n\n## A small logic checklist\n- Translate each if statement into an implication with a clear direction.\n- Distinguish exactly one, at least one and at most one.\n- Preserve existence: an all statement alone need not establish that any member exists.\n- For must follow, try to build a model that satisfies the premises but falsifies the conclusion.\n- With two or three Boolean flags, a full truth table is often safer than intuition.\n\n## Worked example\nEvery accepted message is signed. A message is unsigned. It cannot be accepted, because acceptance would require a signature. A signed message, however, may still be rejected for another reason; the implication supplies a necessary condition, not a complete acceptance policy.\n\n## Common misconception\nLack of proof that a proposition is true is not proof that it is false. A response saying the premises are insufficient can be the only justified conclusion. Rehearsal mocks reuse the practice pool, so a repeated answer should be explained rather than treated as new evidence.",
+      "practiceSets": [
+        {
+          "id": "logical-statements-deductions-practice-1",
+          "title": "Practice set 1",
+          "questionIds": [
+            "aptitude-logic-reviewers",
+            "aptitude-logic-sensor-statements"
+          ]
+        },
+        {
+          "id": "logical-statements-deductions-practice-2",
+          "title": "Practice set 2",
+          "questionIds": [
+            "aptitude-logic-feature-flags",
+            "aptitude-logic-necessary-condition"
+          ]
+        },
+        {
+          "id": "logical-statements-deductions-practice-3",
+          "title": "Practice set 3",
+          "questionIds": [
+            "aptitude-logic-contrapositive-alert",
+            "aptitude-logic-exclusive-choice"
+          ]
+        },
+        {
+          "id": "logical-statements-deductions-practice-4",
+          "title": "Practice set 4",
+          "questionIds": [
+            "aptitude-logic-deduction-witness",
+            "aptitude-logic-single-true-configuration"
+          ]
+        }
+      ],
+      "mockSets": [
+        {
+          "id": "logical-statements-deductions-mock-1",
+          "title": "Rehearsal mock 1",
+          "questionIds": [
+            "aptitude-logic-reviewers",
+            "aptitude-logic-sensor-statements",
+            "aptitude-logic-feature-flags",
+            "aptitude-logic-necessary-condition"
+          ]
+        },
+        {
+          "id": "logical-statements-deductions-mock-2",
+          "title": "Rehearsal mock 2",
+          "questionIds": [
+            "aptitude-logic-contrapositive-alert",
+            "aptitude-logic-exclusive-choice",
+            "aptitude-logic-deduction-witness",
+            "aptitude-logic-single-true-configuration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logical-patterns-recurrences",
+      "section": "LOGICAL",
+      "title": "Explicit patterns and recurrences",
+      "summary": "Use the stated generating rule, count index transitions, and keep enough prior state for the recurrence.",
+      "resourceMarkdown": "## Use a rule rather than guessing one\nA short finite sequence can fit many mathematical rules. These exercises state the rule explicitly so there is a definite answer. Identify the initial term or terms, the operation, and the index convention before calculating.\n\n## Ways to avoid an off-by-one mistake\n- Moving from term 1 to term k takes k-1 transitions.\n- An alternating operation needs both the current value and the next operation.\n- A two-term recurrence needs the two preceding values, not just the last one.\n- For a fixed-length cycle, reduce the position to its place within a complete cycle while keeping one-based indexing straight.\n- If an operation depends on n, update n after every transition.\n\n## Worked example\nLet a1 = 4 and a(n+1) = 2a(n)-1. Then a2 = 7, a3 = 13 and a4 = 25. Three applications produce the fourth term. Repeating the formula without tracking the term number can accidentally compute a5 instead.\n\n## Common misconception\nRecognising a familiar-looking sequence is not a substitute for applying its supplied definition. Write a small table of index, value and next operation; it also makes a useful explanation of the answer. Mock sets explicitly reuse the eight-question practice pool rather than adding unseen material.",
+      "practiceSets": [
+        {
+          "id": "logical-patterns-recurrences-practice-1",
+          "title": "Practice set 1",
+          "questionIds": [
+            "aptitude-logic-explicit-sequence",
+            "aptitude-logic-alternating-operations"
+          ]
+        },
+        {
+          "id": "logical-patterns-recurrences-practice-2",
+          "title": "Practice set 2",
+          "questionIds": [
+            "aptitude-logic-two-term-recurrence",
+            "aptitude-logic-arithmetic-index"
+          ]
+        },
+        {
+          "id": "logical-patterns-recurrences-practice-3",
+          "title": "Practice set 3",
+          "questionIds": [
+            "aptitude-logic-repeated-halving",
+            "aptitude-logic-formula-index"
+          ]
+        },
+        {
+          "id": "logical-patterns-recurrences-practice-4",
+          "title": "Practice set 4",
+          "questionIds": [
+            "aptitude-logic-growing-increments",
+            "aptitude-logic-four-step-cycle"
+          ]
+        }
+      ],
+      "mockSets": [
+        {
+          "id": "logical-patterns-recurrences-mock-1",
+          "title": "Rehearsal mock 1",
+          "questionIds": [
+            "aptitude-logic-explicit-sequence",
+            "aptitude-logic-alternating-operations",
+            "aptitude-logic-two-term-recurrence",
+            "aptitude-logic-arithmetic-index"
+          ]
+        },
+        {
+          "id": "logical-patterns-recurrences-mock-2",
+          "title": "Rehearsal mock 2",
+          "questionIds": [
+            "aptitude-logic-repeated-halving",
+            "aptitude-logic-formula-index",
+            "aptitude-logic-growing-increments",
+            "aptitude-logic-four-step-cycle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbal-grammar-structure",
+      "section": "VERBAL",
+      "title": "Agreement and sentence structure",
+      "summary": "Find the real subject, align coordinated forms, and attach modifiers to the actor they describe.",
+      "resourceMarkdown": "## Find structure before choosing a form\nTechnical nouns can make a sentence look more complicated than its grammar. Locate the main subject and finite verb first. A phrase between them can contain a plural noun without changing the number of the subject. In these exercises, use standard written English and the explicit time information in the prompt.\n\n## A revision checklist\n- Identify the head of the subject: each and a list are singular in the stated constructions.\n- Check each independent clause separately.\n- Keep coordinated actions in matching grammatical forms.\n- Respect an explicit completed past time.\n- Put the actor directly after an opening action phrase when that phrase describes the actor.\n\n## Worked example\nThe sentence 'The bundle of reports is ready' has bundle as its singular head, so is agrees even though reports is plural. For a list after focuses on, the parallel forms 'checking, comparing and recording' fit the same grammatical slot.\n\n## Common misconception\nThe nearest noun does not automatically control the verb. Also, a sentence can preserve its facts while still leaving an opening modifier attached to the wrong subject. Read the full sentence after filling a gap, not just the two words around it. Rehearsal mocks reuse these practice questions rather than adding unseen material.",
+      "practiceSets": [
+        {
+          "id": "verbal-grammar-structure-practice-1",
+          "title": "Practice set 1",
+          "questionIds": [
+            "aptitude-verbal-subject-agreement",
+            "aptitude-verbal-parallel-actions"
+          ]
+        },
+        {
+          "id": "verbal-grammar-structure-practice-2",
+          "title": "Practice set 2",
+          "questionIds": [
+            "aptitude-verbal-each-agreement",
+            "aptitude-verbal-plural-modules"
+          ]
+        },
+        {
+          "id": "verbal-grammar-structure-practice-3",
+          "title": "Practice set 3",
+          "questionIds": [
+            "aptitude-verbal-completed-past",
+            "aptitude-verbal-gerund-list"
+          ]
+        },
+        {
+          "id": "verbal-grammar-structure-practice-4",
+          "title": "Practice set 4",
+          "questionIds": [
+            "aptitude-verbal-relative-clause-agreement",
+            "aptitude-verbal-modifier-actor"
+          ]
+        }
+      ],
+      "mockSets": [
+        {
+          "id": "verbal-grammar-structure-mock-1",
+          "title": "Rehearsal mock 1",
+          "questionIds": [
+            "aptitude-verbal-subject-agreement",
+            "aptitude-verbal-parallel-actions",
+            "aptitude-verbal-each-agreement",
+            "aptitude-verbal-plural-modules"
+          ]
+        },
+        {
+          "id": "verbal-grammar-structure-mock-2",
+          "title": "Rehearsal mock 2",
+          "questionIds": [
+            "aptitude-verbal-completed-past",
+            "aptitude-verbal-gerund-list",
+            "aptitude-verbal-relative-clause-agreement",
+            "aptitude-verbal-modifier-actor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbal-reading-meaning",
+      "section": "VERBAL",
+      "title": "Read for supported meaning",
+      "summary": "Preserve scope, conditions and qualifications when interpreting a passage or review comment.",
+      "resourceMarkdown": "## Separate text from assumption\nA supported conclusion must fit the words supplied. Distinguish can from always, some from all, an observation from a causal explanation, and a sample from the whole population. Technical familiarity can tempt you to add facts that a passage never provides.\n\n## A deliberate reading routine\n1. Identify the main claim and the evidence supporting it.\n2. Underline scope words such as tested, may, only, every and unless.\n3. Preserve qualifications introduced by but, however or although.\n4. Apply an explicitly stated condition to the described case.\n5. Reject an answer that requires a new measurement, guarantee or premise.\n\n## Worked example\nA note says a change reduced memory use on one fixture, while throughput was not measured. The justified summary reports the memory observation for that fixture. Calling the change faster everywhere adds both an unmeasured metric and an unsupported scope.\n\n## Common misconception\nA conclusion can be plausible in the real world and still be unsupported by the passage. Vocabulary also takes meaning from context: mitigate suggests reducing a risk, especially when the same sentence says the risk is not eliminated. The mock sets explicitly reuse the eight-question practice pool rather than adding unseen material.",
+      "practiceSets": [
+        {
+          "id": "verbal-reading-meaning-practice-1",
+          "title": "Practice set 1",
+          "questionIds": [
+            "aptitude-verbal-concise-definition",
+            "aptitude-verbal-reading-inference"
+          ]
+        },
+        {
+          "id": "verbal-reading-meaning-practice-2",
+          "title": "Practice set 2",
+          "questionIds": [
+            "aptitude-verbal-bounded-observation",
+            "aptitude-verbal-mitigate-context"
+          ]
+        },
+        {
+          "id": "verbal-reading-meaning-practice-3",
+          "title": "Practice set 3",
+          "questionIds": [
+            "aptitude-verbal-tradeoff-preference",
+            "aptitude-verbal-sample-quantifier"
+          ]
+        },
+        {
+          "id": "verbal-reading-meaning-practice-4",
+          "title": "Practice set 4",
+          "questionIds": [
+            "aptitude-verbal-conditional-format",
+            "aptitude-verbal-testing-summary"
+          ]
+        }
+      ],
+      "mockSets": [
+        {
+          "id": "verbal-reading-meaning-mock-1",
+          "title": "Rehearsal mock 1",
+          "questionIds": [
+            "aptitude-verbal-concise-definition",
+            "aptitude-verbal-reading-inference",
+            "aptitude-verbal-bounded-observation",
+            "aptitude-verbal-mitigate-context"
+          ]
+        },
+        {
+          "id": "verbal-reading-meaning-mock-2",
+          "title": "Rehearsal mock 2",
+          "questionIds": [
+            "aptitude-verbal-tradeoff-preference",
+            "aptitude-verbal-sample-quantifier",
+            "aptitude-verbal-conditional-format",
+            "aptitude-verbal-testing-summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbal-editing-clarity",
+      "section": "VERBAL",
+      "title": "Edit for clarity and evidence",
+      "summary": "Keep actors, chronology, conditions and measurement limits intact while making an update easier to read.",
+      "resourceMarkdown": "## Improve wording without improving the evidence\nA clearer sentence should not quietly add certainty. Before editing, list the facts that must survive: who acted, what happened, the order of events, any condition, the measured scope and what remains unknown. An elegant revision that changes one of those facts is not faithful.\n\n## A practical editing checklist\n- Replace an ambiguous pronoun with a named actor or unambiguous quotation.\n- Preserve both branches of a conditional instruction.\n- Keep the metric and its unit; query count is not elapsed time.\n- State the fixture or population actually observed.\n- Keep requirements measurable by naming a start, an end and a bound.\n- Preserve uncertainty, including whether a later event has happened at all.\n\n## Worked example\nOriginal: 'Ivo saved a note, then requested feedback while it was private.' A faithful revision is 'After saving the note, Ivo requested feedback while it was still private.' Do not add a later publication unless the original establishes it; preserving the private state at the time of the request is enough.\n\n## Common misconception\nShorter is not automatically clearer. Removing a condition or uncertainty can turn a limited observation into a misleading guarantee. In these sets, a correct answer preserves meaning and scope as well as readability. Mock sets reuse the authored practice pool and do not claim unseen assessment coverage.",
+      "practiceSets": [
+        {
+          "id": "verbal-editing-clarity-practice-1",
+          "title": "Practice set 1",
+          "questionIds": [
+            "aptitude-verbal-preserve-actor",
+            "aptitude-verbal-evidence-update"
+          ]
+        },
+        {
+          "id": "verbal-editing-clarity-practice-2",
+          "title": "Practice set 2",
+          "questionIds": [
+            "aptitude-verbal-resolve-pronoun",
+            "aptitude-verbal-retain-condition"
+          ]
+        },
+        {
+          "id": "verbal-editing-clarity-practice-3",
+          "title": "Practice set 3",
+          "questionIds": [
+            "aptitude-verbal-report-query-count",
+            "aptitude-verbal-measurable-requirement"
+          ]
+        },
+        {
+          "id": "verbal-editing-clarity-practice-4",
+          "title": "Practice set 4",
+          "questionIds": [
+            "aptitude-verbal-preserve-guarantee-scope",
+            "aptitude-verbal-preserve-draft-chronology"
+          ]
+        }
+      ],
+      "mockSets": [
+        {
+          "id": "verbal-editing-clarity-mock-1",
+          "title": "Rehearsal mock 1",
+          "questionIds": [
+            "aptitude-verbal-preserve-actor",
+            "aptitude-verbal-evidence-update",
+            "aptitude-verbal-resolve-pronoun",
+            "aptitude-verbal-retain-condition"
+          ]
+        },
+        {
+          "id": "verbal-editing-clarity-mock-2",
+          "title": "Rehearsal mock 2",
+          "questionIds": [
+            "aptitude-verbal-report-query-count",
+            "aptitude-verbal-measurable-requirement",
+            "aptitude-verbal-preserve-guarantee-scope",
+            "aptitude-verbal-preserve-draft-chronology"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,792 @@
+/* Planner-only structure, using the shared Paper / Night theme. */
+body .application-shell.workspace-shell.lr-shell .study-planner {
+  min-width: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  :is(.pl-header, .pl-section-heading, .pl-task-top, .pl-toolbar, .pl-actions) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-header {
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-header h1 {
+  margin: 6px 0 9px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-header p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 690px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-panel {
+  min-width: 0;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 20px;
+  align-items: start;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-main {
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-settings {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-metric {
+  padding: 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-metric
+  strong {
+  display: block;
+  font-size: 21px;
+  margin: 8px 0 4px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-metric
+  span {
+  color: var(--muted);
+  font-size: 10px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-notice {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 12px;
+  background: var(--surface2);
+  line-height: 1.8;
+  font-size: 11px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-notice.is-warning {
+  border-color: var(--amber);
+  color: var(--text);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  :is(.pl-section-heading h2, .pl-settings h2) {
+  font-size: 15px;
+  line-height: 1.4;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-view-buttons {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-view-buttons
+  button {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  min-height: 30px;
+  padding: 5px 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-view-buttons
+  button[aria-pressed="true"] {
+  background: var(--surface2);
+  outline: 1px solid var(--line-strong);
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-search
+  input {
+  width: 100%;
+  min-width: 0;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-filters
+  select {
+  min-width: 110px;
+  flex: 1;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-bulk {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface2);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-bulk
+  select {
+  max-width: 170px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-bulk
+  input[type="date"] {
+  width: 150px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-agenda {
+  display: grid;
+  gap: 18px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-day-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-day-heading
+  h3 {
+  font-size: 13px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-day-heading
+  > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-task-list {
+  display: grid;
+  gap: 10px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-task {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 13px;
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-task.is-completed {
+  border-color: var(--success);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-task.is-skipped {
+  opacity: 0.8;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-task-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-task-title
+  h3 {
+  font: 600 13px/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-task-title
+  input {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-task-metadata {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 10px;
+  margin: 8px 0 0 24px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-task-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 10px 0 0 24px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-task-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 12px 0 0 24px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-task-actions
+  button {
+  min-height: 29px;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-priority-high {
+  color: var(--danger);
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-week-scroll {
+  max-width: 100%;
+  overflow: auto;
+  padding: 3px 3px 10px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(150px, 1fr));
+  gap: 10px;
+  min-width: 1080px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-week-day {
+  padding: 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-week-day
+  .pl-day-heading {
+  display: block;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-week-day
+  .pl-day-heading
+  span {
+  display: block;
+  margin-top: 5px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-week-day
+  .pl-task {
+  padding: 9px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-week-day
+  .pl-task-top {
+  align-items: flex-start;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-week-day
+  .pl-task-title
+  h3 {
+  font-size: 11px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-week-day
+  .pl-task-note {
+  display: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-capacity-track {
+  --pl-capacity-value: var(--success);
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5px;
+  margin: 9px 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--line);
+  color: var(--pl-capacity-value);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-capacity-track::-webkit-progress-bar {
+  border: 0;
+  border-radius: 0;
+  background: var(--line);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-capacity-track::-webkit-progress-value {
+  border: 0;
+  border-radius: 0;
+  background: var(--pl-capacity-value);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-capacity-track::-moz-progress-bar {
+  border: 0;
+  border-radius: 0;
+  background: var(--pl-capacity-value);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-day-heading:has(.pl-capacity-over)
+  + .pl-capacity-track {
+  --pl-capacity-value: var(--danger);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-capacity-over {
+  color: var(--danger);
+  font-weight: 600;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-preferences-form {
+  display: grid;
+  gap: 15px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-day-picker {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 7px 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-day-picker
+  button {
+  min-width: 32px;
+  min-height: 31px;
+  padding: 4px;
+  font-size: 10px;
+  box-shadow: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-day-picker
+  button[aria-pressed="true"] {
+  background: var(--surface2);
+  outline: 1px solid var(--text);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-weekly-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-weekly-inputs
+  label {
+  font-size: 10px;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-weekly-inputs
+  input {
+  margin-top: 5px;
+  width: 100%;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-goal-tabs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-goal-tabs
+  button {
+  min-height: 28px;
+  padding: 4px 7px;
+  font-size: 10px;
+  box-shadow: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-goal-tabs
+  button[aria-pressed="true"] {
+  background: var(--surface2);
+  outline: 1px solid var(--line-strong);
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-goals {
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-goals
+  label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-goals
+  input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-goals
+  small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-saved-goal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 6px;
+  font-size: 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-settings-actions {
+  display: grid;
+  gap: 8px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-override-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-override-list
+  li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 11px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  .pl-override-list
+  button {
+  padding: 4px;
+  min-height: 28px;
+}
+body .application-shell.workspace-shell.lr-shell .study-planner .pl-help {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .study-planner
+  :is(button, .button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+body .pl-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(720px, calc(100vw - 28px));
+  max-height: calc(100dvh - 35px);
+  overflow: auto;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  color: var(--text);
+  padding: 22px;
+  font-family: var(--font-sans);
+}
+body .pl-dialog::backdrop {
+  background: color-mix(in srgb, var(--text) 30%, transparent);
+}
+body .pl-dialog .pl-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+body .pl-dialog .pl-dialog-heading h2 {
+  font-size: 20px;
+}
+body .pl-dialog .pl-dialog-heading button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 5px;
+}
+body .pl-dialog form {
+  display: grid;
+  gap: 15px;
+}
+body .pl-dialog .pl-form-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+body .pl-dialog :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+}
+body .pl-dialog textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+body .pl-dialog .pl-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 8px;
+}
+body .pl-dialog .pl-preview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 15px 0;
+}
+body .pl-dialog .pl-preview-metrics > div {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+body .pl-dialog .pl-preview-metrics strong {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+body .pl-dialog .pl-preview-metrics span {
+  font-size: 10px;
+  color: var(--muted);
+}
+body .pl-dialog .pl-preview-list {
+  max-height: 260px;
+  overflow: auto;
+  padding-left: 20px;
+  margin: 12px 0;
+}
+body .pl-dialog .pl-preview-list li {
+  padding: 7px 0;
+  line-height: 1.8;
+  border-bottom: 1px solid var(--line);
+}
+body .pl-dialog .pl-preview-list small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+body .pl-dialog .pl-help {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+body .pl-dialog .pl-notice {
+  padding: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  line-height: 1.8;
+  font-size: 11px;
+}
+body
+  :is(.study-planner, .pl-dialog)
+  :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (max-width: 1200px) {
+  body .application-shell.workspace-shell.lr-shell .study-planner .pl-layout {
+    grid-template-columns: minmax(0, 1fr) 285px;
+    gap: 16px;
+  }
+}
+@media (max-width: 1000px) {
+  body .application-shell.workspace-shell.lr-shell .study-planner .pl-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body .application-shell.workspace-shell.lr-shell .study-planner .pl-settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  body .application-shell.workspace-shell.lr-shell .study-planner .pl-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body .application-shell.workspace-shell.lr-shell .study-planner .pl-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  body .application-shell.workspace-shell.lr-shell .study-planner .pl-panel {
+    padding: 13px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .study-planner
+    .pl-header-actions {
+    width: 100%;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .study-planner
+    .pl-header-actions
+    button {
+    flex: 1;
+  }
+  body .pl-dialog {
+    padding: 16px;
+  }
+  body .pl-dialog .pl-form-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body .pl-dialog .pl-preview-metrics {
+    gap: 7px;
+  }
+  body .pl-dialog .pl-preview-metrics > div {
+    padding: 9px;
+  }
+  body .pl-dialog .pl-preview-metrics strong {
+    font-size: 17px;
+  }
+  body .application-shell.workspace-shell.lr-shell .study-planner .pl-task-top {
+    align-items: flex-start;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .study-planner
+    .pl-task-actions
+    button {
+    min-height: 32px;
+  }
+}

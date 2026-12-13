@@ -1,0 +1,296 @@
+.site-announcement {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 8px);
+  background: var(--tint);
+  margin-bottom: 20px;
+  font-size: 12px;
+  min-width: 0;
+}
+.site-announcement > svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.site-announcement > div {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.site-announcement > div > span {
+  color: var(--muted);
+}
+.site-announcement > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.site-announcement > button {
+  background: transparent;
+  border: 0;
+  padding: 6px;
+  flex-shrink: 0;
+  min-width: 28px;
+  min-height: 28px;
+}
+.campaign-cards {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0 28px;
+}
+.campaign-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 8px);
+  min-width: 0;
+}
+.campaign-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  border-radius: var(--radius, 8px);
+  color: var(--text);
+}
+.campaign-card-copy {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.campaign-card h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 7px 0;
+}
+.campaign-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 12px;
+  white-space: pre-line;
+}
+.campaign-card time,
+.campaign-card-copy > small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 8px 0;
+}
+.campaign-offer-label {
+  display: block;
+  font-size: 15px;
+  color: var(--amber);
+  margin: 10px 0;
+}
+.campaign-code {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin: 9px 0;
+}
+.campaign-code > small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.campaign-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.campaign-actions > .button {
+  font-size: 11px;
+  min-height: 36px;
+}
+.campaign-detail {
+  padding: 26px;
+  margin-top: 16px;
+}
+.campaign-detail .markdown {
+  margin-top: 20px;
+}
+.daily-challenge {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 8px);
+  background: var(--surface);
+  margin: 20px 0;
+}
+.daily-challenge-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+}
+.daily-challenge h2 {
+  font-size: 23px;
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+  margin: 13px 0 9px;
+}
+.daily-challenge > p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 700px;
+}
+.daily-challenge-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 17px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.daily-challenge > small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 13px;
+}
+.daily-archive {
+  padding: 24px;
+}
+.daily-archive h2 {
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+.daily-archive-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.daily-archive-row > strong {
+  flex: 1;
+}
+.daily-archive-row > time {
+  color: var(--muted);
+  font-size: 11px;
+}
+.site-faq {
+  padding: 30px 0 55px;
+  max-width: 850px;
+  margin: auto;
+}
+.site-faq h2 {
+  font-size: 30px;
+  margin-bottom: 23px;
+}
+.site-faq details {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.site-faq summary {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.site-faq details p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+  white-space: pre-line;
+  margin-top: 13px;
+}
+.site-footer-extra {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  font-size: 12px;
+}
+.content-resources {
+  margin: 20px 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface2);
+}
+.content-resources h3 {
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+.content-resources ul {
+  padding-left: 18px;
+  margin: 0;
+}
+.content-resources li {
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 6px 0;
+}
+.content-resources li svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+@media (max-width: 760px) {
+  .site-announcement {
+    align-items: flex-start;
+    padding: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .site-announcement > div {
+    flex-basis: 75%;
+  }
+  .site-announcement > button {
+    margin-left: auto;
+  }
+  .campaign-card {
+    padding: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .campaign-card-copy {
+    flex-basis: calc(100% - 60px);
+  }
+  .campaign-card h3 {
+    font-size: 17px;
+  }
+  .campaign-actions {
+    width: 100%;
+    padding-left: 55px;
+  }
+  .daily-challenge {
+    padding: 19px;
+  }
+  .daily-challenge h2 {
+    font-size: 21px;
+  }
+  .daily-archive {
+    padding: 17px;
+  }
+  .daily-archive-row {
+    gap: 11px;
+    flex-wrap: wrap;
+  }
+  .daily-archive-row > strong {
+    flex-basis: 60%;
+  }
+  .site-faq {
+    padding: 20px 0 35px;
+  }
+  .site-faq h2 {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,1667 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [
+        "lesson-collections"
+      ],
+      "hints": [
+        "Compute the first window once.",
+        "When the window moves, one reading leaves and one enters.",
+        "Keep the largest sum separately; initializing it to zero fails on negative input."
+      ],
+      "examples": [
+        {
+          "input": "3\n2 -4 6 3 -1",
+          "output": "8",
+          "explanation": "The final three readings sum to 8."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Maintain a rolling sum. Each reading enters and leaves at most once: O(n) time, O(1) auxiliary space. A long avoids overflow.",
+      "id": "dsa-window-sum",
+      "kind": "DSA",
+      "title": "Peak inspection window",
+      "topic": "Arrays",
+      "summary": "An inspection team reviews exactly k consecutive sensor readings. Return the largest sum of any such window; negative readings are valid.",
+      "body": "An inspection team reviews exactly k consecutive sensor readings. Return the largest sum of any such window; negative readings are valid.\n\n### Input and output\nLine 1 is k. Line 2 contains space-separated signed integers. Output one integer.\n\n### Constraints\n1 ≤ k ≤ n ≤ 100000; each reading is between -1000000000 and 1000000000. Use a 64-bit sum.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString[] lines=input.split(\"\\n\",2); int k=Integer.parseInt(lines[0].trim()); long[] a=Arrays.stream(lines[1].trim().split(\" +\")).mapToLong(Long::parseLong).toArray(); long sum=0;for(int i=0;i<k;i++)sum+=a[i];long best=sum;for(int i=k;i<a.length;i++){sum+=a[i]-a[i-k];best=Math.max(best,sum);}return Long.toString(best);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Keep a write position for nonzero entries.",
+        "Copy nonzero readings in their original order.",
+        "Fill the remaining positions with zero."
+      ],
+      "examples": [
+        {
+          "input": "0 4 0 -2 7",
+          "output": "4 -2 7 0 0",
+          "explanation": "Reading order is preserved."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "A stable write pointer compacts nonzero values then fills the tail. O(n) time. The shown reference uses an output list for clarity; an array implementation can use O(1) extra space.",
+      "id": "dsa-stable-compaction",
+      "kind": "DSA",
+      "title": "Relocate idle markers",
+      "topic": "Arrays",
+      "summary": "A telemetry buffer uses zero for an idle marker. Move all zeroes to the end while preserving the order of every nonzero reading.",
+      "body": "A telemetry buffer uses zero for an idle marker. Move all zeroes to the end while preserving the order of every nonzero reading.\n\n### Input and output\nOne line of space-separated integers, or an empty string for an empty buffer. Output the transformed buffer separated by one space.\n\n### Constraints\n0 ≤ n ≤ 100000; -1000000000 ≤ value ≤ 1000000000.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nif(input.isBlank())return \"\";String[] a=input.trim().split(\"\\\\s+\");List<String> out=new ArrayList<>();int zeros=0;for(String s:a){if(Long.parseLong(s)==0)zeros++;else out.add(s);}for(int i=0;i<zeros;i++)out.add(\"0\");return String.join(\" \",out);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Compare the middle value with the rightmost value.",
+        "If middle is larger, the minimum lies strictly to the right.",
+        "Otherwise keep middle in the candidate interval."
+      ],
+      "examples": [
+        {
+          "input": "8 11 15 2 5",
+          "output": "3",
+          "explanation": "The minimum 2 begins at index 3."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Binary search retains the interval containing the minimum. Distinct values make the comparison decisive. O(log n) time and O(1) space.",
+      "id": "dsa-rotation-break",
+      "kind": "DSA",
+      "title": "Find the rotated minimum",
+      "topic": "Binary search",
+      "summary": "A strictly increasing sequence was rotated without changing its values. Return the zero-based position of its smallest value.",
+      "body": "A strictly increasing sequence was rotated without changing its values. Return the zero-based position of its smallest value.\n\n### Input and output\nOne line of distinct space-separated integers. Output an index.\n\n### Constraints\n1 ≤ n ≤ 100000; values fit signed 32-bit integers.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nint[] a=Arrays.stream(input.trim().split(\"\\\\s+\")).mapToInt(Integer::parseInt).toArray();int lo=0,hi=a.length-1;while(lo<hi){int m=lo+(hi-lo)/2;if(a[m]>a[hi])lo=m+1;else hi=m;}return Integer.toString(lo);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "A run ends when the next character changes.",
+        "Remember the run start index.",
+        "Handle the final run explicitly or use an end sentinel."
+      ],
+      "examples": [
+        {
+          "input": "aaabbac",
+          "output": "a:3,b:2,a:1,c:1",
+          "explanation": "The second a run remains separate."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Scan once and flush each maximal run. The output has O(n) size; scanning costs O(n).",
+      "id": "dsa-run-encoding",
+      "kind": "DSA",
+      "title": "Compress consecutive status letters",
+      "topic": "Strings",
+      "summary": "Encode each maximal run of equal lowercase letters as letter:count. Separate runs with commas. The task encodes consecutive runs, not total letter frequencies.",
+      "body": "Encode each maximal run of equal lowercase letters as letter:count. Separate runs with commas. The task encodes consecutive runs, not total letter frequencies.\n\n### Input and output\nInput is a lowercase string, possibly empty. Output encoded runs, or the empty string.\n\n### Constraints\n0 ≤ length ≤ 100000; only a-z.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString s=input.strip();if(s.isEmpty())return \"\";List<String> out=new ArrayList<>();int start=0;for(int i=1;i<=s.length();i++){if(i==s.length()||s.charAt(i)!=s.charAt(start)){out.add(s.charAt(start)+\":\"+(i-start));start=i;}}return String.join(\",\",out);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Track L count minus R count.",
+        "A zero balance is a legal cut.",
+        "Taking the earliest legal cut cannot reduce the number of later cuts."
+      ],
+      "examples": [
+        {
+          "input": "LRLLRRLR",
+          "output": "3",
+          "explanation": "LR | LLRR | LR is a maximum split."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Greedily cut at each zero prefix balance. Each segment is balanced and no additional cut can exist between consecutive zeroes. O(n) time.",
+      "id": "dsa-balanced-fragments",
+      "kind": "DSA",
+      "title": "Split the routing tape",
+      "topic": "Strings",
+      "summary": "A tape contains equally many L and R instructions. Split it into the largest number of nonempty consecutive fragments where each fragment contains equal L and R counts. Return that count.",
+      "body": "A tape contains equally many L and R instructions. Split it into the largest number of nonempty consecutive fragments where each fragment contains equal L and R counts. Return that count.\n\n### Input and output\nOne balanced L/R string. Empty input is allowed and outputs 0.\n\n### Constraints\n0 ≤ length ≤ 100000; the entire string is balanced.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nint balance=0,count=0;for(char c:input.strip().toCharArray()){balance+=c=='L'?1:-1;if(balance==0)count++;}return Integer.toString(count);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "For each label only its latest earlier position matters.",
+        "Use a map from label to most recent index.",
+        "Update the minimum before replacing that index."
+      ],
+      "examples": [
+        {
+          "input": "a b c a b b",
+          "output": "1",
+          "explanation": "The final two b labels are adjacent."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "A last-position hash map gives expected O(n) time and O(number of distinct labels) space. Earlier occurrences are never closer than the latest one.",
+      "id": "dsa-nearest-repeat",
+      "kind": "DSA",
+      "title": "Closest repeated request label",
+      "topic": "Hashing",
+      "summary": "Find the smallest index distance between two equal request labels. Labels are case-sensitive. Return -1 when every label is distinct.",
+      "body": "Find the smallest index distance between two equal request labels. Labels are case-sensitive. Return -1 when every label is distinct.\n\n### Input and output\nA whitespace-separated list of labels, possibly empty. Output one integer.\n\n### Constraints\n0 ≤ n ≤ 100000; each label is 1–40 ASCII letters or digits.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nif(input.isBlank())return \"-1\";String[] a=input.trim().split(\"\\\\s+\");Map<String,Integer> last=new HashMap<>();int best=Integer.MAX_VALUE;for(int i=0;i<a.length;i++){Integer p=last.put(a[i],i);if(p!=null)best=Math.min(best,i-p);}return best==Integer.MAX_VALUE?\"-1\":Integer.toString(best);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Deduplicate values but retain occurrence counts.",
+        "For d > 0 only search for x+d, so each pair is counted once.",
+        "For d = 0 count values with frequency at least two."
+      ],
+      "examples": [
+        {
+          "input": "2\n1 3 3 5 7",
+          "output": "3",
+          "explanation": "The pairs are (1,3), (3,5), (5,7)."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Hash frequencies distinguish duplicate occurrences from distinct pairs. Long arithmetic prevents x+d overflow. Expected O(n) time and O(n) space.",
+      "id": "dsa-pair-gap",
+      "kind": "DSA",
+      "title": "Distinct calibration pairs",
+      "topic": "Hashing",
+      "summary": "Count distinct unordered value pairs whose absolute difference is d. Repeated occurrences of the same value pair count once. When d is zero, a pair needs two occurrences.",
+      "body": "Count distinct unordered value pairs whose absolute difference is d. Repeated occurrences of the same value pair count once. When d is zero, a pair needs two occurrences.\n\n### Input and output\nLine 1 contains nonnegative d. Line 2 contains integers, or is empty. Output a count.\n\n### Constraints\n0 ≤ n ≤ 100000; values are within ±1000000000; 0 ≤ d ≤ 2000000000.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString[] lines=input.split(\"\\n\",-1);long d=Long.parseLong(lines[0].trim());Map<Long,Integer> freq=new HashMap<>();if(lines.length>1&&!lines[1].isBlank())for(String s:lines[1].trim().split(\"\\\\s+\"))freq.merge(Long.parseLong(s),1,Integer::sum);int count=0;for(long x:freq.keySet())if(d==0?freq.get(x)>1:freq.containsKey(x+d))count++;return Integer.toString(count);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "This is a lower-bound search.",
+        "Use an exclusive upper boundary n.",
+        "Values below the requirement are safely discarded."
+      ],
+      "examples": [
+        {
+          "input": "6\n2 6 6 10",
+          "output": "1",
+          "explanation": "Choose the first adequate entry, including equal capacities."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Binary search finds the first true position in the predicate capacity >= need. O(log n) time after parsing.",
+      "id": "dsa-first-capacity",
+      "kind": "DSA",
+      "title": "First adequate server",
+      "topic": "Binary search",
+      "summary": "A sorted list contains server capacities. Find the first index whose capacity is at least the required load. Return -1 if none qualifies.",
+      "body": "A sorted list contains server capacities. Find the first index whose capacity is at least the required load. Return -1 if none qualifies.\n\n### Input and output\nLine 1 is required load. Line 2 is a nondecreasing integer list and may be empty. Output a zero-based index.\n\n### Constraints\n0 ≤ n ≤ 100000; capacities and load fit signed 32-bit integers.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString[] l=input.split(\"\\n\",-1);int need=Integer.parseInt(l[0].trim());if(l.length<2||l[1].isBlank())return \"-1\";int[] a=Arrays.stream(l[1].trim().split(\"\\\\s+\")).mapToInt(Integer::parseInt).toArray();int lo=0,hi=a.length;while(lo<hi){int m=lo+(hi-lo)/2;if(a[m]<need)lo=m+1;else hi=m;}return lo==a.length?\"-1\":Integer.toString(lo);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "At a fixed capacity greedily pack each day.",
+        "If a capacity works, every larger capacity works.",
+        "Search between the heaviest crate and total weight."
+      ],
+      "examples": [
+        {
+          "input": "3\n3 2 2 4 1 4",
+          "output": "6",
+          "explanation": "Groups [3,2], [2,4], [1,4] fit capacity 6."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "A greedy feasibility scan preserves order. Binary search over a monotone capacity predicate costs O(n log(sum weights)).",
+      "id": "dsa-shipping-limit",
+      "kind": "DSA",
+      "title": "Smallest batch capacity",
+      "topic": "Binary search",
+      "summary": "Ship ordered crates in at most d days. Each day takes a contiguous next group and cannot exceed capacity. Find the smallest integer capacity. Crates cannot be split or reordered.",
+      "body": "Ship ordered crates in at most d days. Each day takes a contiguous next group and cannot exceed capacity. Find the smallest integer capacity. Crates cannot be split or reordered.\n\n### Input and output\nLine 1 is d. Line 2 contains positive crate weights. Output the minimum capacity.\n\n### Constraints\n1 ≤ d ≤ n ≤ 100000; 1 ≤ weight ≤ 1000000000; use 64-bit arithmetic.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString[] l=input.split(\"\\n\",2);int days=Integer.parseInt(l[0].trim());long[] a=Arrays.stream(l[1].trim().split(\"\\\\s+\")).mapToLong(Long::parseLong).toArray();long lo=Arrays.stream(a).max().orElseThrow(),hi=Arrays.stream(a).sum();while(lo<hi){long mid=lo+(hi-lo)/2,used=0;int count=1;for(long x:a){if(used+x>mid){count++;used=0;}used+=x;}if(count<=days)hi=mid;else lo=mid+1;}return Long.toString(lo);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "A counter cannot detect crossing bracket types.",
+        "Store opening brackets in a stack.",
+        "A closer must match the most recently opened bracket."
+      ],
+      "examples": [
+        {
+          "input": "([]{})",
+          "output": "2",
+          "explanation": "Both inner groups reach depth 2."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Use a stack to match types and track maximum stack size. O(n) time and O(n) worst-case space.",
+      "id": "dsa-bracket-depth",
+      "kind": "DSA",
+      "title": "Validate a nested expression",
+      "topic": "Stacks and queues",
+      "summary": "Return the maximum nesting depth of (), [] and {} brackets. Return -1 when the expression is not properly nested. There are no other characters.",
+      "body": "Return the maximum nesting depth of (), [] and {} brackets. Return -1 when the expression is not properly nested. There are no other characters.\n\n### Input and output\nOne bracket string, possibly empty. Output depth or -1.\n\n### Constraints\n0 ≤ length ≤ 100000.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nDeque<Character> stack=new ArrayDeque<>();int best=0;for(char c:input.strip().toCharArray()){if(c=='('||c=='['||c=='{'){stack.push(c);best=Math.max(best,stack.size());}else{if(stack.isEmpty())return \"-1\";char expected=c==')'?'(':c==']'?'[':'{';if(stack.pop()!=expected)return \"-1\";}}return stack.isEmpty()?Integer.toString(best):\"-1\";\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Store candidate indices, not every window.",
+        "Discard expired indices from the front.",
+        "A new larger value makes smaller values behind it irrelevant."
+      ],
+      "examples": [
+        {
+          "input": "3\n4 1 3 5 2",
+          "output": "4 5 5",
+          "explanation": "Three windows produce three maxima."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "A monotone decreasing deque removes each index at most once. O(n) time and O(k) space.",
+      "id": "dsa-window-maximum",
+      "kind": "DSA",
+      "title": "Rolling alert ceiling",
+      "topic": "Stacks and queues",
+      "summary": "For each consecutive window of k measurements, return its maximum, in left-to-right window order.",
+      "body": "For each consecutive window of k measurements, return its maximum, in left-to-right window order.\n\n### Input and output\nLine 1 is k. Line 2 contains integers. Output space-separated maxima.\n\n### Constraints\n1 ≤ k ≤ n ≤ 100000; values fit signed 32-bit integers.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString[] l=input.split(\"\\n\",2);int k=Integer.parseInt(l[0].trim());int[] a=Arrays.stream(l[1].trim().split(\"\\\\s+\")).mapToInt(Integer::parseInt).toArray();Deque<Integer> q=new ArrayDeque<>();List<String> out=new ArrayList<>();for(int i=0;i<a.length;i++){while(!q.isEmpty()&&q.peekFirst()<=i-k)q.removeFirst();while(!q.isEmpty()&&a[q.peekLast()]<=a[i])q.removeLast();q.addLast(i);if(i>=k-1)out.add(Integer.toString(a[q.peekFirst()]));}return String.join(\" \",out);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Unresolved earlier indices can wait on a stack.",
+        "Resolve indices only when the new value is strictly larger.",
+        "Each index is pushed and popped once."
+      ],
+      "examples": [
+        {
+          "input": "5 5 7 6 8",
+          "output": "2 1 2 1 0",
+          "explanation": "Equal readings do not resolve a wait."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "A decreasing stack yields O(n) total operations and O(n) space. Strict inequality is essential for equal temperatures.",
+      "id": "dsa-next-warmer",
+      "kind": "DSA",
+      "title": "Wait for a higher reading",
+      "topic": "Stacks and queues",
+      "summary": "For each temperature, report how many positions ahead the next strictly higher temperature occurs. Output zero if no higher future reading exists.",
+      "body": "For each temperature, report how many positions ahead the next strictly higher temperature occurs. Output zero if no higher future reading exists.\n\n### Input and output\nOne space-separated list, possibly empty. Output one distance per reading.\n\n### Constraints\n0 ≤ n ≤ 100000; readings fit signed 32-bit integers.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nif(input.isBlank())return \"\";int[] a=Arrays.stream(input.trim().split(\"\\\\s+\")).mapToInt(Integer::parseInt).toArray();int[] out=new int[a.length];Deque<Integer> q=new ArrayDeque<>();for(int i=0;i<a.length;i++){while(!q.isEmpty()&&a[q.peek()]<a[i]){int p=q.pop();out[p]=i-p;}q.push(i);}return String.join(\" \",Arrays.stream(out).mapToObj(Integer::toString).toList());\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Heap-index boundaries separate levels.",
+        "A queue is also a valid traversal.",
+        "Ignore null tokens and use long sums."
+      ],
+      "examples": [
+        {
+          "input": "4 2 7 # 3",
+          "output": "4 9 3",
+          "explanation": "The final level contains only value 3."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Traverse occupied tree levels with breadth-first processing or equivalent index boundaries. O(n) time and O(width) queue space; the reference index encoding needs O(1) extra scan state.",
+      "id": "dsa-tree-level-totals",
+      "kind": "DSA",
+      "title": "Summarize a service tree",
+      "topic": "Trees",
+      "summary": "Sum node values at each occupied level of a binary tree. Empty child positions are #. The encoding uses heap indices: children of i are 2i+1 and 2i+2.",
+      "body": "Sum node values at each occupied level of a binary tree. Empty child positions are #. The encoding uses heap indices: children of i are 2i+1 and 2i+2.\n\n### Input and output\nOne line of integer or # tokens in heap-index order. Empty input or # represents no tree. Output one sum per occupied level.\n\n### Constraints\nAt most 100000 tokens; descendants of a # are also #; values are within ±1000000000.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nif(input.isBlank()||input.trim().equals(\"#\"))return \"\";String[] a=input.trim().split(\"\\\\s+\");List<String> out=new ArrayList<>();for(int start=0,end=1;start<a.length;start=end,end=(int)Math.min((long)a.length,2L*end+1)){long sum=0;boolean any=false;for(int i=start;i<end&&i<a.length;i++)if(!a[i].equals(\"#\")){sum+=Long.parseLong(a[i]);any=true;}if(any)out.add(Long.toString(sum));if(end==a.length)break;}return String.join(\" \",out);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "A path is counted only at a leaf.",
+        "Carry each parent path sum to its children.",
+        "Do not prune on an over-budget prefix because later values can be negative."
+      ],
+      "examples": [
+        {
+          "input": "10\n4 2 7 # 3",
+          "output": "1",
+          "explanation": "Path 4→2→3 costs 9, while 4→7 costs 11."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Compute root sums and count qualifying leaves. O(n) time and O(n) space in this heap-index reference. Negative values invalidate early budget pruning.",
+      "id": "dsa-tree-path-budget",
+      "kind": "DSA",
+      "title": "Count affordable root paths",
+      "topic": "Trees",
+      "summary": "Count root-to-leaf paths whose node-value sum is at most a budget. A leaf has no occupied children; negative values are allowed.",
+      "body": "Count root-to-leaf paths whose node-value sum is at most a budget. A leaf has no occupied children; negative values are allowed.\n\n### Input and output\nLine 1 is budget. Line 2 is a heap-index tree using # for absent children. Empty/# tree outputs 0.\n\n### Constraints\nAt most 100000 tokens; absent nodes have no occupied descendants; values and budget within ±1000000000.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString[] l=input.split(\"\\n\",-1);long budget=Long.parseLong(l[0].trim());if(l.length<2||l[1].isBlank()||l[1].trim().equals(\"#\"))return \"0\";String[] a=l[1].trim().split(\"\\\\s+\");long[] sums=new long[a.length];int count=0;for(int i=0;i<a.length;i++)if(!a[i].equals(\"#\")){sums[i]=Long.parseLong(a[i])+(i==0?0:sums[(i-1)/2]);int left=2*i+1,right=left+1;boolean leaf=(left>=a.length||a[left].equals(\"#\"))&&(right>=a.length||a[right].equals(\"#\"));if(leaf&&sums[i]<=budget)count++;}return Integer.toString(count);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Heap-index encoding already tells you each parent.",
+        "The numerically larger index is always at least as deep as the smaller.",
+        "Move the deeper candidate upward until both positions match."
+      ],
+      "examples": [
+        {
+          "input": "3 4\n8 5 9 2 6",
+          "output": "1",
+          "explanation": "Nodes at 3 and 4 share parent 1."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Repeatedly move the larger heap index to its parent. O(height) time, O(1) space. Unlike value-based search, duplicate node values are harmless.",
+      "id": "dsa-tree-ancestor",
+      "kind": "DSA",
+      "title": "Nearest shared supervisor",
+      "topic": "Trees",
+      "summary": "Given two occupied positions in a binary tree, return the heap index of their lowest common ancestor. If either position is missing or outside the encoding, return -1.",
+      "body": "Given two occupied positions in a binary tree, return the heap index of their lowest common ancestor. If either position is missing or outside the encoding, return -1.\n\n### Input and output\nLine 1 contains two nonnegative indices a and b. Line 2 is a heap-index tree. Output one index.\n\n### Constraints\nAt most 100000 tokens; ancestors of occupied nodes exist; indices ≤ 1000000000.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString[] l=input.split(\"\\n\",-1);String[] p=l[0].trim().split(\"\\\\s+\");int a=Integer.parseInt(p[0]),b=Integer.parseInt(p[1]);String[] t=l.length>1&&!l[1].isBlank()?l[1].trim().split(\"\\\\s+\"):new String[0];if(a>=t.length||b>=t.length||t[a].equals(\"#\")||t[b].equals(\"#\"))return \"-1\";while(a!=b){if(a>b)a=(a-1)/2;else b=(b-1)/2;}return Integer.toString(a);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Build an adjacency list.",
+        "Mark a service when enqueuing it, not when removing it.",
+        "Use an iterative traversal to avoid recursion-depth limits."
+      ],
+      "examples": [
+        {
+          "input": "5 0\n0 1\n1 2\n3 4",
+          "output": "3",
+          "explanation": "Only 0,1,2 are connected to start 0."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "BFS visits each reachable vertex and edge at most a constant number of times. O(n+m) time and space.",
+      "id": "dsa-service-reach",
+      "kind": "DSA",
+      "title": "Reachable service count",
+      "topic": "Graphs",
+      "summary": "An undirected network lists connections between numbered services. Count how many services are reachable from the given start, including the start itself. Duplicate edges and self-loops do not change reachability.",
+      "body": "An undirected network lists connections between numbered services. Count how many services are reachable from the given start, including the start itself. Duplicate edges and self-loops do not change reachability.\n\n### Input and output\nFirst line: n start. Each following nonempty line: u v. Output reachable count.\n\n### Constraints\n1 ≤ n ≤ 100000; 0 ≤ start,u,v < n; at most 200000 edges.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString[] l=input.strip().split(\"\\n\");String[] head=l[0].trim().split(\"\\\\s+\");int n=Integer.parseInt(head[0]),start=Integer.parseInt(head[1]);List<List<Integer>> g=new ArrayList<>();for(int i=0;i<n;i++)g.add(new ArrayList<>());for(int i=1;i<l.length;i++)if(!l[i].isBlank()){String[] p=l[i].trim().split(\"\\\\s+\");int a=Integer.parseInt(p[0]),b=Integer.parseInt(p[1]);g.get(a).add(b);g.get(b).add(a);}boolean[] seen=new boolean[n];Deque<Integer> q=new ArrayDeque<>();q.add(start);seen[start]=true;int count=0;while(!q.isEmpty()){int a=q.remove();count++;for(int b:g.get(a))if(!seen[b]){seen[b]=true;q.add(b);}}return Integer.toString(count);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Track each module’s incoming prerequisites.",
+        "A min-heap chooses the smallest available module.",
+        "If fewer than n modules are emitted, a cycle remains."
+      ],
+      "examples": [
+        {
+          "input": "4\n0 2\n1 2\n2 3",
+          "output": "0 1 2 3",
+          "explanation": "Choose the smallest currently available module."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Kahn’s algorithm with deduplicated edges and a priority queue yields the lexicographically smallest topological order. O((n+m) log n) time.",
+      "id": "dsa-build-order",
+      "kind": "DSA",
+      "title": "Deterministic module order",
+      "topic": "Graphs",
+      "summary": "Return the lexicographically smallest valid build order of modules 0 through n-1. A line u v means u must be built before v. Output CYCLE if no valid order exists. Duplicate edges count once.",
+      "body": "Return the lexicographically smallest valid build order of modules 0 through n-1. A line u v means u must be built before v. Output CYCLE if no valid order exists. Duplicate edges count once.\n\n### Input and output\nFirst line is n. Following lines are u v prerequisites. Output module numbers separated by spaces, or CYCLE.\n\n### Constraints\n1 ≤ n ≤ 100000; at most 200000 edges; indices are in range.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nString[] l=input.strip().split(\"\\n\");int n=Integer.parseInt(l[0].trim());List<Set<Integer>> g=new ArrayList<>();for(int i=0;i<n;i++)g.add(new HashSet<>());int[] degree=new int[n];for(int i=1;i<l.length;i++)if(!l[i].isBlank()){String[] p=l[i].trim().split(\"\\\\s+\");int a=Integer.parseInt(p[0]),b=Integer.parseInt(p[1]);if(g.get(a).add(b))degree[b]++;}PriorityQueue<Integer> q=new PriorityQueue<>();for(int i=0;i<n;i++)if(degree[i]==0)q.add(i);List<String> out=new ArrayList<>();while(!q.isEmpty()){int a=q.remove();out.add(Integer.toString(a));for(int b:g.get(a))if(--degree[b]==0)q.add(b);}return out.size()==n?String.join(\" \",out):\"CYCLE\";\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Start a flood fill at each unseen #.",
+        "Use four directions, not eight.",
+        "Mark during enqueue so a cell is processed once."
+      ],
+      "examples": [
+        {
+          "input": "##..\n.#.#\n...#",
+          "output": "2",
+          "explanation": "The rightmost two cells form their own region."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Each cell is examined a bounded number of times. O(rows*columns) time and space. Iterative flood fill avoids a deep recursive call stack.",
+      "id": "dsa-grid-islands",
+      "kind": "DSA",
+      "title": "Disconnected fault regions",
+      "topic": "Graphs",
+      "summary": "Count connected regions of # cells in a rectangular grid. Only shared edges connect cells; diagonal contact does not connect them. Dots are healthy cells.",
+      "body": "Count connected regions of # cells in a rectangular grid. Only shared edges connect cells; diagonal contact does not connect them. Dots are healthy cells.\n\n### Input and output\nEach nonempty line is a row of . and #. An empty input is an empty grid. Output the region count.\n\n### Constraints\nAt most 500 rows and 500 columns; all rows have equal length.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nif(input.isBlank())return \"0\";String[] rows=input.strip().split(\"\\n\");int h=rows.length,w=rows[0].length(),count=0;boolean[][] seen=new boolean[h][w];int[] dr={1,-1,0,0},dc={0,0,1,-1};for(int r=0;r<h;r++)for(int c=0;c<w;c++)if(rows[r].charAt(c)=='#'&&!seen[r][c]){count++;Deque<Integer> q=new ArrayDeque<>();q.add(r*w+c);seen[r][c]=true;while(!q.isEmpty()){int p=q.remove(),rr=p/w,cc=p%w;for(int k=0;k<4;k++){int nr=rr+dr[k],nc=cc+dc[k];if(nr>=0&&nr<h&&nc>=0&&nc<w&&!seen[nr][nc]&&rows[nr].charAt(nc)=='#'){seen[nr][nc]=true;q.add(nr*w+nc);}}}}return Integer.toString(count);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "Let dp[i] mean the cost to stand just before paying step i.",
+        "The last move comes from i-1 or i-2.",
+        "Only two earlier states are needed."
+      ],
+      "examples": [
+        {
+          "input": "4 9 2 7",
+          "output": "6",
+          "explanation": "Start at 0, land at 2, then leave: 4+2."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "dp[i]=min(dp[i-1]+cost[i-1], dp[i-2]+cost[i-2]), with dp[0]=dp[1]=0. O(n) time, O(1) extra space.",
+      "id": "dsa-stair-cost",
+      "kind": "DSA",
+      "title": "Minimum deployment climb cost",
+      "topic": "Dynamic programming",
+      "summary": "You may start at step 0 or 1, pay the cost of each step you land on, and move one or two steps. Return the minimum cost to reach just beyond the final step.",
+      "body": "You may start at step 0 or 1, pay the cost of each step you land on, and move one or two steps. Return the minimum cost to reach just beyond the final step.\n\n### Input and output\nOne line of nonnegative integer step costs. Output one integer.\n\n### Constraints\n2 ≤ n ≤ 100000; 0 ≤ cost ≤ 1000000000.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nlong[] a=Arrays.stream(input.trim().split(\"\\\\s+\")).mapToLong(Long::parseLong).toArray();long prev2=0,prev1=0;for(int i=2;i<=a.length;i++){long next=Math.min(prev1+a[i-1],prev2+a[i-2]);prev2=prev1;prev1=next;}return Long.toString(prev1);\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [],
+      "hints": [
+        "At each window either take it or skip it.",
+        "Taking today requires skipping the previous window.",
+        "The empty subset starts with total zero."
+      ],
+      "examples": [
+        {
+          "input": "5 1 6 9 4",
+          "output": "15",
+          "explanation": "Choose values 5,6,4 at indices 0,2,4."
+        }
+      ],
+      "checks": [],
+      "starterCode": "public class Solution {\n    public static String solve(String input) {\n        // Return the required result.\n        throw new UnsupportedOperationException(\"Implement solve\");\n    }\n}",
+      "solution": "Track best totals ending with a chosen or skipped window. O(n) time and O(1) space. Initial state must permit choosing nothing.",
+      "id": "dsa-nonadjacent-pick",
+      "kind": "DSA",
+      "title": "Independent maintenance value",
+      "topic": "Dynamic programming",
+      "summary": "Choose a subset of maintenance windows with maximum total value. Adjacent windows cannot both be chosen. Choosing no window is permitted, even when all values are negative.",
+      "body": "Choose a subset of maintenance windows with maximum total value. Adjacent windows cannot both be chosen. Choosing no window is permitted, even when all values are negative.\n\n### Input and output\nOne line of signed integer values, possibly empty. Output maximum total.\n\n### Constraints\n0 ≤ n ≤ 100000; values within ±1000000000.\n\nJava 21 is supported. Return the output text from solve; do not read files, use a network, or change the method signature. Opening this exercise is not completion. Run Samples checks only the visible examples. Verified completion requires a trusted evaluator; local results remain self-reported.",
+      "referenceCode": "import java.util.*;\npublic class Solution {\n public static String solve(String input) {\nlong skip=0,take=Long.MIN_VALUE/2;if(!input.isBlank())for(String s:input.trim().split(\"\\\\s+\")){long x=Long.parseLong(s),nextTake=skip+x;skip=Math.max(skip,take);take=nextTake;}return Long.toString(Math.max(skip,take));\n }\n}"
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 20,
+      "prerequisites": [],
+      "hints": [],
+      "examples": [],
+      "checks": [
+        {
+          "question": "You need unique request IDs in their first-seen order. Which fits?",
+          "options": [
+            "HashSet",
+            "LinkedHashSet",
+            "ArrayList with no checks"
+          ],
+          "answer": 1,
+          "explanation": "LinkedHashSet combines uniqueness with insertion order. A list alone permits duplicates."
+        }
+      ],
+      "starterCode": "",
+      "solution": "LinkedHashSet combines uniqueness with insertion order. A list alone permits duplicates.",
+      "id": "lesson-collections",
+      "kind": "LESSON",
+      "title": "Choose collections by their contract",
+      "topic": "Collections",
+      "summary": "Reason about identity, ordering and cost before selecting a collection.",
+      "body": "A collection choice begins with the question your code asks. A request log needs order and duplicates, a permission set needs uniqueness, and a user lookup needs a stable key. These are different contracts, even if all three can be represented by a list. Write the contract first, then choose the implementation.\n\nFor a list, index lookup is fast in an array-backed implementation; inserting near the beginning shifts elements. A hash map normally gives constant expected lookup cost, but says nothing about iteration order. A tree map sorts keys and costs logarithmic time. A LinkedHashMap preserves insertion order and is useful when an API promises deterministic output. These are algorithmic expectations, not latency guarantees. Measure a real workload before introducing complicated structures.\n\nEquality is also part of the design. Hash keys must agree on equals and hashCode. Mutating a field used by a key's hash code after insertion can make the entry unreachable through a later lookup. Prefer immutable IDs as keys and keep display labels as values. A record is concise but is only shallowly immutable if it contains a mutable list.\n\nDo not expose a mutable collection owned by a service. Return an immutable snapshot when callers should not change your state. A snapshot is not a live view, and documenting that difference prevents surprising refresh bugs. For concurrent code, replacing HashMap with ConcurrentHashMap protects individual operations; a check-then-act sequence may still require an atomic operation such as compute or a database constraint.\n\n### Worked Java example\n```java\nMap<String, Integer> counts = new LinkedHashMap<>();\nfor (String label : List.of(\"api\", \"db\", \"api\")) {\n    counts.merge(label, 1, Integer::sum);\n}\nMap<String, Integer> snapshot = Collections.unmodifiableMap(new LinkedHashMap<>(counts));\n```\n\n### Common misconception\nHashMap iteration order is not an API guarantee, even if one small example appears sorted.\n\n### Practice connection\nTry Closest repeated request label and Relocate idle markers.\n\nReading, self-marked completion, passing this check and verified coding acceptance are separate evidence.\n\n### Related practice\n[Closest repeated request label](/content/dsa-nearest-repeat) · [Relocate idle markers](/content/dsa-stable-compaction)",
+      "resources": []
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 20,
+      "prerequisites": [
+        "lesson-collections"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [
+        {
+          "question": "Which is the strongest invariant for one seat across two JVMs?",
+          "options": [
+            "Both JVMs synchronize their own method",
+            "A database conditional update admits one successful reservation",
+            "Run the requests faster"
+          ],
+          "answer": 1,
+          "explanation": "The database decision is shared across application instances. Local synchronization is useful only within its own process."
+        }
+      ],
+      "starterCode": "",
+      "solution": "The database decision is shared across application instances. Local synchronization is useful only within its own process.",
+      "id": "lesson-concurrency",
+      "kind": "LESSON",
+      "title": "Make shared invariants atomic",
+      "topic": "Concurrency",
+      "summary": "Find the shared invariant and put correctness at the boundary that owns it.",
+      "body": "Suppose two booking requests each read one remaining seat. Both observe a legal state. Each decides to reserve and both report success. The bug is not that arithmetic is slow: the read, decision and write were separate operations. Thread safety is a property of the whole invariant, not of one field or one method name.\n\nA synchronized block coordinates threads that share the same monitor inside one JVM. It cannot protect a second application instance. If the seat belongs to a relational database, that database must enforce the decision. A conditional update can decrement only where remaining > 0 and the affected-row count becomes the decision. A uniqueness constraint can similarly guard one reservation per logical seat.\n\nOptimistic locking checks an expected version and asks the loser to retry. Pessimistic row locks make contenders wait but require a consistent lock order and bounded transactions. Both can be valid, depending on conflict rate and the business operation. A lock does not replace idempotency: retrying the same request after a lost response must not create another purchase.\n\nConcurrency tests need to force the dangerous interleaving. Sleeping for an arbitrary number of milliseconds can pass by accident. Use barriers or latches to make both requests reach a known point, then let them proceed. Assert the domain invariant, such as exactly one successful reservation, as well as stored state. Ensure executors terminate even when assertions fail. A test with two service objects over one database is a useful small model of two application instances, though it is not production load testing.\n\n### Worked Java example\n```java\nint changed = jdbc.update(\n    \"update seat_stock set remaining = remaining - 1 where id = ? and remaining > 0\", seatId);\nif (changed == 0) throw new SoldOutException();\n```\n\n### Common misconception\nAn AtomicInteger or JVM lock cannot coordinate independent application instances.\n\n### Practice connection\nInvestigate The Last Seat.\n\nReading, self-marked completion, passing this check and verified coding acceptance are separate evidence.\n\n### Related practice\n[The Last Seat](/labs/the-last-seat)",
+      "resources": []
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 20,
+      "prerequisites": [
+        "lesson-concurrency"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [
+        {
+          "question": "Why should the regression call an injected bean?",
+          "options": [
+            "The proxy is part of the behavior being tested",
+            "It makes SQL faster",
+            "It automatically mocks every dependency"
+          ],
+          "answer": 0,
+          "explanation": "Calling through the real bean proxy exposes the transaction boundary. Constructing the class directly omits transaction advice."
+        }
+      ],
+      "starterCode": "",
+      "solution": "Calling through the real bean proxy exposes the transaction boundary. Constructing the class directly omits transaction advice.",
+      "id": "lesson-transactions",
+      "kind": "LESSON",
+      "title": "Find the real transaction boundary",
+      "topic": "Transactions",
+      "summary": "Observe rollback through the framework proxy instead of assuming an annotation is enough.",
+      "body": "An order spans several writes: create the order, reserve inventory and append an audit row. If one fails, the business requirement may be all-or-nothing. A local database transaction can provide that atomic boundary when every write uses the same participating resource. It cannot undo an email or an external payment sent before commit. Record an outbox event in the transaction and deliver it separately when that effect needs reliable coordination.\n\nSpring's usual annotation-driven transaction mode wraps bean calls with a proxy. A caller entering a public transactional service method through that proxy starts or joins the transaction. A direct call from one method to another on the same object does not pass through the proxy. Moving @Transactional onto an internal helper therefore does not necessarily cover the caller's earlier writes. Design a clear application-service entry point and place the boundary there, or call a separate transactional collaborator.\n\nRollback rules deserve a test. By default, unchecked exceptions cause rollback; checked exceptions need an explicit policy when they represent failure. Catching an exception and returning success can commit partial work. Long transactions also hold resources and locks, so avoid remote calls inside a transaction unless the tradeoff is deliberate.\n\nTest through an injected service bean and inspect state after the call has finished. A test method's own transaction can hide the actual boundary and make a broken service look correct. Use isolated fixtures and assert both the happy path and a controlled failure after the first write. Count rows in all affected tables, rather than only checking that an exception was thrown.\n\n### Worked Java example\n```java\n@Transactional\npublic long placeOrder(long skuId) {\n    long orderId = insertOrder();\n    reserveInventory(skuId); // exception propagates on failure\n    insertAudit(orderId);\n    return orderId;\n}\n```\n\n### Common misconception\nAn annotation on a self-invoked helper does not make earlier caller writes transactional in proxy mode.\n\n### Practice connection\nInvestigate The Half-Finished Order.\n\nReading, self-marked completion, passing this check and verified coding acceptance are separate evidence.\n\n### Related practice\n[The Half-Finished Order](/labs/the-half-finished-order)",
+      "resources": []
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 20,
+      "prerequisites": [],
+      "hints": [],
+      "examples": [],
+      "checks": [
+        {
+          "question": "A POST committed but its response was lost. What makes retry safe?",
+          "options": [
+            "A fresh random key for every retry",
+            "Reuse the same server-enforced idempotency key and payload",
+            "Assume timeout means rollback"
+          ],
+          "answer": 1,
+          "explanation": "The same key identifies the same logical operation. A new key can create another operation."
+        }
+      ],
+      "starterCode": "",
+      "solution": "The same key identifies the same logical operation. A new key can create another operation.",
+      "id": "lesson-rest",
+      "kind": "LESSON",
+      "title": "Design retries into your REST contract",
+      "topic": "REST",
+      "summary": "Make status codes, validation and idempotency part of a precise client contract.",
+      "body": "A REST endpoint should make success and failure interpretable. A booking request needs a stable resource identifier, input validation and a response that tells clients whether the reservation was created, already existed or could not be made. Avoid returning status 200 with a generic error string; clients and monitoring need a consistent machine-readable error type. Do not leak stack traces or credentials into that response.\n\nUse HTTP methods according to their meaning. A GET must not create reservations or mark lessons complete. A PUT can replace a named resource idempotently; a POST can create an action or resource. Status 201 normally accompanies a newly created resource, 400 rejects malformed input, 401 indicates missing authentication and 403 insufficient authorization. A conflict with current resource state can use 409. These choices are a contract, not a substitute for ownership checks.\n\nNetworks lose responses. A client that times out cannot know whether the server committed. Accept a bounded idempotency key for high-impact creates, scoped to the authenticated account and operation. Store the key, a request fingerprint and the outcome transactionally. Reusing the key with a different payload should fail clearly. Enforcing a unique key only in memory will fail across restarts or multiple instances.\n\nValidation belongs at multiple boundaries. Parse sizes and formats before expensive work, validate domain rules in the service, and preserve database constraints as the final guard. A frontend-hidden button does not prevent direct API calls. Correlation IDs connect a client error to operational logs without placing private payloads in routine logs. In an interview, describe the happy path and a retry after a lost response; that usually reveals the missing guarantee.\n\n### Worked Java example\n```java\nrecord ReserveRequest(@NotNull Long seatId, @Size(max=80) String idempotencyKey) {}\n// A transaction checks (accountId, key), validates the fingerprint,\n// performs the reservation, then stores the response identity.\n```\n\n### Common misconception\nRetrying POST is not automatically safe; an application-level idempotency contract is needed.\n\n### Practice connection\nTry Deterministic module order, then sketch Booking Desk design.\n\nReading, self-marked completion, passing this check and verified coding acceptance are separate evidence.\n\n### Related practice\n[Deterministic module order](/content/dsa-build-order) · [Booking desk design](/content/design-booking-desk)",
+      "resources": []
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 20,
+      "prerequisites": [
+        "lesson-collections"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [
+        {
+          "question": "What is the most stable N+1 regression?",
+          "options": [
+            "Assert response correctness and a query-count budget",
+            "Assert the test takes fewer than 10 ms",
+            "Cache every response forever"
+          ],
+          "answer": 0,
+          "explanation": "A deterministic query budget detects per-row amplification without relying on noisy scheduling."
+        }
+      ],
+      "starterCode": "",
+      "solution": "A deterministic query budget detects per-row amplification without relying on noisy scheduling.",
+      "id": "lesson-sql-performance",
+      "kind": "LESSON",
+      "title": "Count queries before chasing milliseconds",
+      "topic": "SQL performance",
+      "summary": "Detect data-access amplification with deterministic query budgets.",
+      "body": "A catalogue endpoint loads twenty products and then fetches each product's category separately. The response is correct, but the database sees twenty-one queries. As page size grows, the endpoint spends more time on network round trips and repeated work. This is a data-access shape problem, often called N+1. A fast laptop and warm cache can hide it in a time-based test.\n\nFirst define the response semantics. Must products without a category still appear? Does order matter? Is the endpoint paginated? A left join can fetch nullable category labels without dropping products, while an inner join silently changes the result. Joining a one-to-many collection can duplicate parent rows and break pagination. A batch fetch or two-stage query may be clearer than one giant join.\n\nMeasure a query count around the service action, not around fixture setup. Assert the returned data independently from the query budget so an implementation cannot pass by returning no data. Use a large enough deterministic fixture to distinguish one query from one query per row. Add a case with a missing optional relation.\n\nQuery count is one signal, not a complete performance model. One unbounded query can still be expensive. Inspect row counts, indexes and an execution plan on the real database. Parameterize inputs and bound page sizes. Explain whether your fix reduces round trips, scanned rows or both. Do not promise a universal speedup from an index without a workload and a plan.\n\n### Worked Java example\n```java\nList<ProductView> page = jdbc.query(\n    \"select p.id, p.title, c.label from products p \" +\n    \"left join categories c on c.id=p.category_id order by p.id limit ?\",\n    mapper, pageSize);\n```\n\n### Common misconception\nA passing latency assertion on a warm laptop does not prove a bounded query pattern.\n\n### Practice connection\nInvestigate The Slow Catalogue; solve Category sales ledger.\n\nReading, self-marked completion, passing this check and verified coding acceptance are separate evidence.\n\n### Related practice\n[The Slow Catalogue](/labs/the-slow-catalogue) · [Paid customer ledger](/content/sql-paid-totals)",
+      "resources": []
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 20,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [
+        {
+          "question": "Which test setup can reveal stale cache data?",
+          "options": [
+            "Update then make the first read",
+            "Read twice, assert a hit, update, then read again",
+            "Disable caching in all tests"
+          ],
+          "answer": 1,
+          "explanation": "The first read primes the cache and the second proves the hit path exists before the update."
+        }
+      ],
+      "starterCode": "",
+      "solution": "The first read primes the cache and the second proves the hit path exists before the update.",
+      "id": "lesson-caching",
+      "kind": "LESSON",
+      "title": "Test a warm cache and its identity",
+      "topic": "Caching",
+      "summary": "A cache is derived state with keys, invalidation rules and observable misses.",
+      "body": "A cache changes the data path: the second read may never reach the database. A test that writes a row and reads it once can pass even when invalidation is broken. To reproduce stale data, prime the cache, verify a second read is a hit, update the source of truth, and read again through the cache-enabled bean. Count database loads so the test proves it exercised the cache rather than bypassing it.\n\nChoose keys from stable identity. A display name can change and may not be unique. In a multi-tenant system, the same numeric profile ID can exist in two tenants, so the tenant must be part of the key and of the SQL predicate. Correct invalidation cannot repair a key that mixes two users' data. Include all inputs that affect the returned value.\n\nInvalidation can evict a key after a write, replace its value, or rely on an explicitly bounded time-to-live. Each policy has tradeoffs. Eviction causes a later read to refill; write-through avoids that miss but must reflect committed data. A concurrent reader can repopulate stale data if commit ordering is wrong. Distributed caches require a consistent invalidation or versioning strategy across instances; a local ConcurrentHashMap alone does not provide it.\n\nTreat cache unavailability according to the domain. Reading from the database can be a useful fallback if capacity permits. Authorization decisions and balances need stricter freshness than a public description. Document the allowed staleness, keep sensitive fields out of broad caches, and measure hit/miss and invalidation behavior without logging customer values.\n\n### Worked Java example\n```java\n@Cacheable(cacheNames=\"profiles\", key=\"new org.springframework.cache.interceptor.SimpleKey(#tenant, #id)\")\npublic Profile find(String tenant, long id) { return loadFromDatabase(tenant, id); }\n\n@CacheEvict(cacheNames=\"profiles\", key=\"new org.springframework.cache.interceptor.SimpleKey(#tenant, #id)\")\npublic void rename(String tenant, long id, String name) { updateRow(tenant, id, name); }\n```\n\n### Common misconception\nA passing cold read is not evidence that cache invalidation works.\n\n### Practice connection\nInvestigate The Stale Profile.\n\nReading, self-marked completion, passing this check and verified coding acceptance are separate evidence.\n\n### Related practice\n[The Stale Profile](/labs/the-stale-profile)",
+      "resources": []
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 20,
+      "prerequisites": [
+        "lesson-rest"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [
+        {
+          "question": "Three outer attempts each use three inner attempts. Maximum calls?",
+          "options": [
+            "3",
+            "6",
+            "9"
+          ],
+          "answer": 2,
+          "explanation": "Nested policies multiply in the exhaustion path. One explicit owner makes the budget reviewable."
+        }
+      ],
+      "starterCode": "",
+      "solution": "Nested policies multiply in the exhaustion path. One explicit owner makes the budget reviewable.",
+      "id": "lesson-retries",
+      "kind": "LESSON",
+      "title": "Give one layer the retry budget",
+      "topic": "Retries",
+      "summary": "Bound attempts and classify failures before retrying downstream work.",
+      "body": "A service retries three times, and its HTTP client retries three times for every service attempt. A single user action can now create nine downstream calls. Adding a queue consumer retry can multiply that again. The incident may look like a downstream outage becoming worse under load, but a deterministic local counter can prove the amplification without sending traffic anywhere.\n\nAssign retry ownership to one layer and make its attempt budget explicit. An attempt count includes the initial call; three attempts means at most two retries. Retry only failures likely to be transient, such as a temporary unavailable response. A validation error or a declined transaction normally should not be retried unchanged. A timeout is ambiguous: the remote action might have succeeded. Use an idempotency key when the remote contract supports one.\n\nRetries also consume time. Bound the whole operation with a deadline, not merely each individual socket call. In production, use backoff and jitter to avoid synchronized storms, and honor sensible server guidance. A circuit breaker can limit pressure during sustained failure but does not make side effects idempotent. Retries need a global budget and cancellation that propagates to work already running.\n\nUnit tests should substitute a local stub with a controlled failure script. Test permanent failure, transient failure followed by success and nonretryable rejection. Assert the exact call count and that the same logical request identity was reused. Do not use sleeps to prove backoff in every business test; inject a clock or delay abstraction for policy tests. A stub proves policy behavior, not the reliability of a live payment provider.\n\n### Worked Java example\n```java\nfor (int attempt = 1; attempt <= 3; attempt++) {\n    try { return client.sendOnce(requestId); }\n    catch (TemporaryUnavailable ex) {\n        if (attempt == 3) throw ex;\n    }\n}\nthrow new IllegalStateException(\"unreachable\");\n```\n\n### Common misconception\nThree attempts at two nested layers can mean nine downstream calls, not six.\n\n### Practice connection\nInvestigate The Retry Spiral.\n\nReading, self-marked completion, passing this check and verified coding acceptance are separate evidence.\n\n### Related practice\n[The Retry Spiral](/labs/the-retry-spiral)",
+      "resources": []
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 20,
+      "prerequisites": [
+        "lesson-transactions"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [
+        {
+          "question": "Which test best exposes a Spring self-invocation transaction bug?",
+          "options": [
+            "Directly construct the service and mock JDBC",
+            "Call the injected bean and inspect committed rows after a forced failure",
+            "Only test the controller status code"
+          ],
+          "answer": 1,
+          "explanation": "The injected bean includes the proxy and the row assertions reveal partial commits."
+        }
+      ],
+      "starterCode": "",
+      "solution": "The injected bean includes the proxy and the row assertions reveal partial commits.",
+      "id": "lesson-testing",
+      "kind": "LESSON",
+      "title": "Test the invariant, then the boundary",
+      "topic": "Testing",
+      "summary": "Select unit, integration and acceptance tests to expose the actual defect.",
+      "body": "A useful test can explain which guarantee broke. Start with an observable invariant: one seat has one winner, an order failure leaves no rows, a cache returns the renamed profile, or a retry policy calls its stub at most three times. An assertion that a method returned non-null says little about these requirements.\n\nA unit test isolates logic such as a planner's capacity calculation. An integration test includes boundaries whose behavior matters: transaction proxies, SQL semantics or cache advice. A browser test checks that a learner can save, leave, sign back in and resume. Each layer buys different evidence. Mocking a repository can be appropriate for a service rule, but it cannot prove real transaction rollback or an SQL query plan.\n\nReproduce one intended failure before applying a fix. If the baseline fails because dependencies cannot resolve, that is an environment failure and gives no evidence about the incident. Use fixed synthetic fixtures, controlled interleavings and explicit expected results. Keep timing bounds generous enough to prevent a hung test while avoiding a performance claim based on elapsed time. Release executors and disposable services in finally or framework cleanup hooks.\n\nSeparate the thing being evaluated from its evaluator. A learner can edit local tests to experiment, but a trusted badge requires immutable server-held tests outside learner-controlled paths. A local report is still valuable if it clearly states who ran it, what version it tested and what it cannot establish. When an environment is unavailable, record that limit. A green build is evidence of that build and its checks, not of production security, user demand or every possible input.\n\n### Worked Java example\n```java\nassertThrows(OutOfStock.class, () -> injectedOrderService.checkout(42));\nassertEquals(0, countRows(\"orders\"));\nassertEquals(0, countRows(\"reservations\"));\n// No transaction on the test method: inspect the completed service call.\n```\n\n### Common misconception\nA mock returning success cannot prove that the real database transaction rolls back.\n\n### Practice connection\nReview all five incident acceptance checks.\n\nReading, self-marked completion, passing this check and verified coding acceptance are separate evidence.\n\n### Related practice\n[The Last Seat](/labs/the-last-seat) · [The Half-Finished Order](/labs/the-half-finished-order)",
+      "resources": []
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [
+        "Preserve unmatched customers.",
+        "A missing joined primary key is NULL.",
+        "NOT EXISTS is an equally valid anti-join."
+      ],
+      "examples": [
+        {
+          "input": "The synthetic tables shown above.",
+          "output": "[[4,\"Studio D\"],[5,\"Studio E\"]]",
+          "explanation": "Column order: customer_id, label"
+        }
+      ],
+      "checks": [],
+      "starterCode": "SELECT -- write your query here",
+      "solution": "A LEFT JOIN preserves customers with no matches. Filtering on the joined primary key IS NULL selects missing matches. Putting a status filter here would change the question.\n\n```sql\nSELECT c.id AS customer_id,c.label FROM customers c LEFT JOIN orders o ON o.customer_id=c.id WHERE o.id IS NULL ORDER BY c.id\n```",
+      "id": "sql-quiet-customers",
+      "kind": "SQL",
+      "title": "Customers without any orders",
+      "topic": "Joins",
+      "summary": "List every customer who has never placed an order, including cancelled orders in the definition of an order.",
+      "body": "List every customer who has never placed an order, including cancelled orders in the definition of an order.\n\ncustomers.id → orders.customer_id is one-to-many. Return customer_id and label, ordered by customer_id ascending.\n\n### Result contract\nReturn columns customer_id, label in that order. Rows are compared in the stated ORDER BY order. Preserve duplicate result rows unless the task explicitly requests distinct values. NULL is distinct from zero and an empty string. The displayed seed is synthetic. Only a single read-only SELECT is supported by hosted evaluation when an isolated SQL worker is configured; hosted SQL is unavailable without that worker. Never run a submitted query in the application database.",
+      "schema": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);\n\n-- Synthetic rows\nINSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "referenceCode": "SELECT c.id AS customer_id,c.label FROM customers c LEFT JOIN orders o ON o.customer_id=c.id WHERE o.id IS NULL ORDER BY c.id",
+      "sqlDDL": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);",
+      "sqlSeed": "INSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "resultColumns": [
+        "customer_id",
+        "label"
+      ]
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [
+        "Use a left join.",
+        "A WHERE filter on paid orders can drop customers.",
+        "Group by the customer identity, then coalesce the sum."
+      ],
+      "examples": [
+        {
+          "input": "The synthetic tables shown above.",
+          "output": "[[1,50],[2,40],[3,10],[4,0],[5,0]]",
+          "explanation": "Column order: customer_id, paid_total"
+        }
+      ],
+      "checks": [],
+      "starterCode": "SELECT -- write your query here",
+      "solution": "Filter payment state in the join condition to preserve customers without paid orders. COALESCE maps an empty sum to zero.\n\n```sql\nSELECT c.id AS customer_id,COALESCE(SUM(o.amount),0) AS paid_total FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.state='PAID' GROUP BY c.id ORDER BY c.id\n```",
+      "id": "sql-paid-totals",
+      "kind": "SQL",
+      "title": "Paid customer ledger",
+      "topic": "Aggregation",
+      "summary": "Return every customer and the total amount of PAID orders. Customers with no paid orders have total zero.",
+      "body": "Return every customer and the total amount of PAID orders. Customers with no paid orders have total zero.\n\nReturn customer_id, paid_total ordered by customer_id ascending. Cancelled orders contribute nothing.\n\n### Result contract\nReturn columns customer_id, paid_total in that order. Rows are compared in the stated ORDER BY order. Preserve duplicate result rows unless the task explicitly requests distinct values. NULL is distinct from zero and an empty string. The displayed seed is synthetic. Only a single read-only SELECT is supported by hosted evaluation when an isolated SQL worker is configured; hosted SQL is unavailable without that worker. Never run a submitted query in the application database.",
+      "schema": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);\n\n-- Synthetic rows\nINSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "referenceCode": "SELECT c.id AS customer_id,COALESCE(SUM(o.amount),0) AS paid_total FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.state='PAID' GROUP BY c.id ORDER BY c.id",
+      "sqlDDL": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);",
+      "sqlSeed": "INSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "resultColumns": [
+        "customer_id",
+        "paid_total"
+      ]
+    },
+    {
+      "version": 1,
+      "difficulty": "Easy",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [
+        "Filter rows before grouping.",
+        "An aggregate threshold belongs in HAVING.",
+        "Two orders by one customer still count as two."
+      ],
+      "examples": [
+        {
+          "input": "The synthetic tables shown above.",
+          "output": "[[\"2026-01-02\",2]]",
+          "explanation": "Column order: ordered_on, paid_count"
+        }
+      ],
+      "checks": [],
+      "starterCode": "SELECT -- write your query here",
+      "solution": "WHERE selects paid rows before grouping; HAVING applies the aggregate threshold after grouping.\n\n```sql\nSELECT ordered_on,COUNT(*) AS paid_count FROM orders WHERE state='PAID' GROUP BY ordered_on HAVING COUNT(*)>=2 ORDER BY ordered_on\n```",
+      "id": "sql-busy-days",
+      "kind": "SQL",
+      "title": "Days with several paid orders",
+      "topic": "Grouping",
+      "summary": "Find dates with at least two PAID orders and return each date and its count.",
+      "body": "Find dates with at least two PAID orders and return each date and its count.\n\nReturn ordered_on and paid_count, ordered by date ascending. Count orders rather than customers.\n\n### Result contract\nReturn columns ordered_on, paid_count in that order. Rows are compared in the stated ORDER BY order. Preserve duplicate result rows unless the task explicitly requests distinct values. NULL is distinct from zero and an empty string. The displayed seed is synthetic. Only a single read-only SELECT is supported by hosted evaluation when an isolated SQL worker is configured; hosted SQL is unavailable without that worker. Never run a submitted query in the application database.",
+      "schema": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);\n\n-- Synthetic rows\nINSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "referenceCode": "SELECT ordered_on,COUNT(*) AS paid_count FROM orders WHERE state='PAID' GROUP BY ordered_on HAVING COUNT(*)>=2 ORDER BY ordered_on",
+      "sqlDDL": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);",
+      "sqlSeed": "INSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "resultColumns": [
+        "ordered_on",
+        "paid_count"
+      ]
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [
+        "Compute the mean on paid orders only.",
+        "The outer query must also restrict state.",
+        "Use a scalar aggregate subquery."
+      ],
+      "examples": [
+        {
+          "input": "The synthetic tables shown above.",
+          "output": "[[101,30],[104,40]]",
+          "explanation": "Column order: order_id, amount"
+        }
+      ],
+      "checks": [],
+      "starterCode": "SELECT -- write your query here",
+      "solution": "The paid mean is 25. The subquery uses the same paid predicate, so the cancelled amount cannot skew the baseline.\n\n```sql\nSELECT id AS order_id,amount FROM orders WHERE state='PAID' AND amount>(SELECT AVG(CAST(amount AS DECIMAL(12,2))) FROM orders WHERE state='PAID') ORDER BY id\n```",
+      "id": "sql-above-mean",
+      "kind": "SQL",
+      "title": "Paid orders above the paid mean",
+      "topic": "Subqueries",
+      "summary": "Return PAID orders whose amount is strictly greater than the mean amount of all PAID orders.",
+      "body": "Return PAID orders whose amount is strictly greater than the mean amount of all PAID orders.\n\nReturn order_id and amount ordered by order_id ascending. The comparison is strict; cancelled orders do not affect the mean.\n\n### Result contract\nReturn columns order_id, amount in that order. Rows are compared in the stated ORDER BY order. Preserve duplicate result rows unless the task explicitly requests distinct values. NULL is distinct from zero and an empty string. The displayed seed is synthetic. Only a single read-only SELECT is supported by hosted evaluation when an isolated SQL worker is configured; hosted SQL is unavailable without that worker. Never run a submitted query in the application database.",
+      "schema": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);\n\n-- Synthetic rows\nINSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "referenceCode": "SELECT id AS order_id,amount FROM orders WHERE state='PAID' AND amount>(SELECT AVG(CAST(amount AS DECIMAL(12,2))) FROM orders WHERE state='PAID') ORDER BY id",
+      "sqlDDL": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);",
+      "sqlSeed": "INSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "resultColumns": [
+        "order_id",
+        "amount"
+      ]
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [
+        "Partition by device.",
+        "Order by timestamp and then ID descending.",
+        "Keep row number one in an outer query."
+      ],
+      "examples": [
+        {
+          "input": "The synthetic tables shown above.",
+          "output": "[[\"A\",3,13],[\"B\",4,7]]",
+          "explanation": "Column order: device, signal_id, reading"
+        }
+      ],
+      "checks": [],
+      "starterCode": "SELECT -- write your query here",
+      "solution": "ROW_NUMBER with an explicit secondary key makes selection deterministic. Joining only against MAX(timestamp) would return both tied A rows.\n\n```sql\nSELECT device,id AS signal_id,reading FROM (SELECT s.*,ROW_NUMBER() OVER(PARTITION BY device ORDER BY recorded_at DESC,id DESC) AS rn FROM signals s) ranked WHERE rn=1 ORDER BY device\n```",
+      "id": "sql-latest-signal",
+      "kind": "SQL",
+      "title": "Latest signal for each device",
+      "topic": "Window functions",
+      "summary": "Select exactly one latest signal for each device. When timestamps tie, choose the larger signal ID.",
+      "body": "Select exactly one latest signal for each device. When timestamps tie, choose the larger signal ID.\n\nReturn device, signal_id, reading, ordered by device ascending. Timestamp ties must not produce duplicate devices.\n\n### Result contract\nReturn columns device, signal_id, reading in that order. Rows are compared in the stated ORDER BY order. Preserve duplicate result rows unless the task explicitly requests distinct values. NULL is distinct from zero and an empty string. The displayed seed is synthetic. Only a single read-only SELECT is supported by hosted evaluation when an isolated SQL worker is configured; hosted SQL is unavailable without that worker. Never run a submitted query in the application database.",
+      "schema": "CREATE TABLE signals(id INTEGER PRIMARY KEY,device VARCHAR(20),recorded_at TIMESTAMP,reading INTEGER);\n\n-- Synthetic rows\nINSERT INTO signals VALUES (1,'A','2026-01-01 09:00:00',10),(2,'A','2026-01-01 10:00:00',12),(3,'A','2026-01-01 10:00:00',13),(4,'B','2026-01-01 08:00:00',7);",
+      "referenceCode": "SELECT device,id AS signal_id,reading FROM (SELECT s.*,ROW_NUMBER() OVER(PARTITION BY device ORDER BY recorded_at DESC,id DESC) AS rn FROM signals s) ranked WHERE rn=1 ORDER BY device",
+      "sqlDDL": "CREATE TABLE signals(id INTEGER PRIMARY KEY,device VARCHAR(20),recorded_at TIMESTAMP,reading INTEGER);",
+      "sqlSeed": "INSERT INTO signals VALUES (1,'A','2026-01-01 09:00:00',10),(2,'A','2026-01-01 10:00:00',12),(3,'A','2026-01-01 10:00:00',13),(4,'B','2026-01-01 08:00:00',7);",
+      "resultColumns": [
+        "device",
+        "signal_id",
+        "reading"
+      ]
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [
+        "Build one row per paid date first.",
+        "Apply a cumulative window to daily totals.",
+        "Use an explicit ordered ROWS frame."
+      ],
+      "examples": [
+        {
+          "input": "The synthetic tables shown above.",
+          "output": "[[\"2026-01-01\",30,30],[\"2026-01-02\",60,90],[\"2026-01-03\",10,100]]",
+          "explanation": "Column order: ordered_on, daily_total, running_total"
+        }
+      ],
+      "checks": [],
+      "starterCode": "SELECT -- write your query here",
+      "solution": "The inner query has one row per date. The window then adds complete daily totals with an explicit frame.\n\n```sql\nSELECT ordered_on,daily_total,SUM(daily_total) OVER(ORDER BY ordered_on ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total FROM (SELECT ordered_on,SUM(amount) AS daily_total FROM orders WHERE state='PAID' GROUP BY ordered_on) daily ORDER BY ordered_on\n```",
+      "id": "sql-running-revenue",
+      "kind": "SQL",
+      "title": "Cumulative paid revenue",
+      "topic": "Window functions",
+      "summary": "Return each date that has PAID orders, its revenue, and cumulative revenue through that date.",
+      "body": "Return each date that has PAID orders, its revenue, and cumulative revenue through that date.\n\nReturn ordered_on, daily_total, running_total ordered by date ascending. Aggregate same-day rows before the running sum; omit dates with no paid orders.\n\n### Result contract\nReturn columns ordered_on, daily_total, running_total in that order. Rows are compared in the stated ORDER BY order. Preserve duplicate result rows unless the task explicitly requests distinct values. NULL is distinct from zero and an empty string. The displayed seed is synthetic. Only a single read-only SELECT is supported by hosted evaluation when an isolated SQL worker is configured; hosted SQL is unavailable without that worker. Never run a submitted query in the application database.",
+      "schema": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);\n\n-- Synthetic rows\nINSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "referenceCode": "SELECT ordered_on,daily_total,SUM(daily_total) OVER(ORDER BY ordered_on ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total FROM (SELECT ordered_on,SUM(amount) AS daily_total FROM orders WHERE state='PAID' GROUP BY ordered_on) daily ORDER BY ordered_on",
+      "sqlDDL": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);",
+      "sqlSeed": "INSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "resultColumns": [
+        "ordered_on",
+        "daily_total",
+        "running_total"
+      ]
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [
+        "Rank salary bands within departments.",
+        "Ties share the same dense rank.",
+        "Filter rank two in an outer query."
+      ],
+      "examples": [
+        {
+          "input": "The synthetic tables shown above.",
+          "output": "[[\"API\",2,80],[\"API\",3,80]]",
+          "explanation": "Column order: department, employee_id, salary"
+        }
+      ],
+      "checks": [],
+      "starterCode": "SELECT -- write your query here",
+      "solution": "DENSE_RANK counts distinct salary bands without gaps and retains every tied employee. ROW_NUMBER would select one arbitrary employee.\n\n```sql\nSELECT department,id AS employee_id,salary FROM (SELECT e.*,DENSE_RANK() OVER(PARTITION BY department ORDER BY salary DESC) AS band FROM employees e) ranked WHERE band=2 ORDER BY department,id\n```",
+      "id": "sql-second-band",
+      "kind": "SQL",
+      "title": "Second distinct salary band",
+      "topic": "Window functions",
+      "summary": "Find employees in the second-highest distinct salary band within each department. Return all ties. Departments with fewer than two salary bands produce no rows.",
+      "body": "Find employees in the second-highest distinct salary band within each department. Return all ties. Departments with fewer than two salary bands produce no rows.\n\nReturn department, employee_id, salary ordered by department then employee_id ascending. Salary values are synthetic units, not employment claims.\n\n### Result contract\nReturn columns department, employee_id, salary in that order. Rows are compared in the stated ORDER BY order. Preserve duplicate result rows unless the task explicitly requests distinct values. NULL is distinct from zero and an empty string. The displayed seed is synthetic. Only a single read-only SELECT is supported by hosted evaluation when an isolated SQL worker is configured; hosted SQL is unavailable without that worker. Never run a submitted query in the application database.",
+      "schema": "CREATE TABLE employees(id INTEGER PRIMARY KEY,department VARCHAR(20),salary INTEGER);\n\n-- Synthetic rows\nINSERT INTO employees VALUES (1,'API',100),(2,'API',80),(3,'API',80),(4,'API',50),(5,'OPS',70),(6,'OPS',70);",
+      "referenceCode": "SELECT department,id AS employee_id,salary FROM (SELECT e.*,DENSE_RANK() OVER(PARTITION BY department ORDER BY salary DESC) AS band FROM employees e) ranked WHERE band=2 ORDER BY department,id",
+      "sqlDDL": "CREATE TABLE employees(id INTEGER PRIMARY KEY,department VARCHAR(20),salary INTEGER);",
+      "sqlSeed": "INSERT INTO employees VALUES (1,'API',100),(2,'API',80),(3,'API',80),(4,'API',50),(5,'OPS',70),(6,'OPS',70);",
+      "resultColumns": [
+        "department",
+        "employee_id",
+        "salary"
+      ]
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 25,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [
+        "The unit is a date, not an order.",
+        "Group by customer and count distinct dates.",
+        "Use the qualifying IDs to select customer labels."
+      ],
+      "examples": [
+        {
+          "input": "The synthetic tables shown above.",
+          "output": "[[1,\"Studio A\"]]",
+          "explanation": "Column order: customer_id, label"
+        }
+      ],
+      "checks": [],
+      "starterCode": "SELECT -- write your query here",
+      "solution": "The grouped subquery counts distinct paid dates per customer. An IN semijoin avoids duplicating the customer row.\n\n```sql\nSELECT c.id AS customer_id,c.label FROM customers c WHERE c.id IN (SELECT customer_id FROM orders WHERE state='PAID' GROUP BY customer_id HAVING COUNT(DISTINCT ordered_on)>=2) ORDER BY c.id\n```",
+      "id": "sql-repeat-customers",
+      "kind": "SQL",
+      "title": "Customers returning on another day",
+      "topic": "Subqueries",
+      "summary": "List customers who placed PAID orders on at least two distinct dates.",
+      "body": "List customers who placed PAID orders on at least two distinct dates.\n\nReturn customer_id and label ordered by customer_id ascending. Several paid orders on one date count as one date.\n\n### Result contract\nReturn columns customer_id, label in that order. Rows are compared in the stated ORDER BY order. Preserve duplicate result rows unless the task explicitly requests distinct values. NULL is distinct from zero and an empty string. The displayed seed is synthetic. Only a single read-only SELECT is supported by hosted evaluation when an isolated SQL worker is configured; hosted SQL is unavailable without that worker. Never run a submitted query in the application database.",
+      "schema": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);\n\n-- Synthetic rows\nINSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "referenceCode": "SELECT c.id AS customer_id,c.label FROM customers c WHERE c.id IN (SELECT customer_id FROM orders WHERE state='PAID' GROUP BY customer_id HAVING COUNT(DISTINCT ordered_on)>=2) ORDER BY c.id",
+      "sqlDDL": "CREATE TABLE customers(id INTEGER PRIMARY KEY,label VARCHAR(40) NOT NULL); CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount INTEGER NOT NULL,state VARCHAR(12) NOT NULL,ordered_on DATE NOT NULL);",
+      "sqlSeed": "INSERT INTO customers VALUES (1,'Studio A'),(2,'Studio B'),(3,'Studio C'),(4,'Studio D'),(5,'Studio E'); INSERT INTO orders VALUES (101,1,30,'PAID','2026-01-01'),(102,1,20,'PAID','2026-01-02'),(103,2,50,'CANCELLED','2026-01-01'),(104,2,40,'PAID','2026-01-02'),(105,3,10,'PAID','2026-01-03');",
+      "resultColumns": [
+        "customer_id",
+        "label"
+      ]
+    },
+    {
+      "version": 1,
+      "difficulty": "Hard",
+      "access": "FREE",
+      "minutes": 45,
+      "prerequisites": [
+        "lesson-rest"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [],
+      "starterCode": "",
+      "solution": "One valid design separates BookingController, BookingService, SeatRepository and Clock. SeatInventory(eventId,seatId,state,holdId,heldBy,expiresAt,version) owns the exclusivity invariant. A conditional database update acquires an unheld or expired seat. Confirmation matches holdId, owner, active expiry and HELD state in one transaction; a request-result table makes repeated confirmation idempotent. Lazy expiry is correct for acquisition, while a cleanup job can improve display freshness.\n\nA second valid approach stores holds and reservations separately with a database uniqueness constraint on the active allocation. It needs careful expiry transitions because a time predicate alone cannot be an ordinary unique index. Pessimistic locking simplifies a small conflict domain but adds lock waits. Optimistic version checks avoid blocking but need bounded retries. Test two contenders, exact expiry boundary, lost-response retry and unauthorized confirmation.",
+      "id": "design-booking-desk",
+      "kind": "DESIGN",
+      "title": "Booking desk with cancellable holds",
+      "topic": "Low-level design",
+      "summary": "Model temporary seat holds and confirmed reservations.",
+      "body": "Design a small booking service for numbered seats. A user may hold one available seat for five minutes, confirm it once, or cancel it. An expired hold becomes available. Two instances may serve requests. Confirming an expired hold must fail.\n\nRequirements: explicit hold identity; UTC clock abstraction; seat state query; owner-only confirmation; idempotent confirmation; no double allocation. Constraints: one relational database, 100 seats per event, modest traffic. Do not add a broker unless you can explain a demonstrated need.\n\nDiscuss the race between expiry and confirmation, whether expiry needs a scheduled job, and how an API retry uses the same logical request.\n\n### Answer format\nWrite responsibilities, interfaces, state transitions and invariants in text or Mermaid. Cover one happy path and two failures. There is no deterministic design grade. Self-review using the transparent rubric; a reference is one possible design.",
+      "rubric": [
+        "Requirements: distinguish mandatory behavior from assumptions.",
+        "Responsibilities: keep domain rules independent from HTTP and storage details.",
+        "State and invariants: identify atomic decisions, identity and allowed transitions.",
+        "Failure behavior: explain retries, partial failure and ownership checks.",
+        "Tradeoffs: compare at least one alternative and describe an accepted limitation.",
+        "Tests: name concrete observable cases and concurrency or boundary cases."
+      ],
+      "followUp": "Add cancellation after confirmation with a refund ledger. Explain why deleting the original reservation loses audit information."
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 45,
+      "prerequisites": [
+        "lesson-rest"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [],
+      "starterCode": "",
+      "solution": "Use NotificationPolicy to resolve current preferences, NotificationJob to persist intent and DeliveryAdapter per channel. A unique (eventId,userId,channel) constraint deduplicates intent. The worker claims a leased job, rechecks opt-out, computes the next allowed UTC time with a timezone-aware clock and records attempts. A successful provider request stores the provider ID. A timeout remains ambiguous, so use provider idempotency when supported and state that email may be duplicated otherwise.\n\nA policy Strategy avoids a giant channel switch as providers grow. A simple switch can be easier to maintain for two fixed channels. Do not retry permanent address failures. Store an error category and bounded metadata. Test duplicate events, opt-out while queued, daylight-saving gaps and provider timeout.",
+      "id": "design-notification-router",
+      "kind": "DESIGN",
+      "title": "Notification routing with preferences",
+      "topic": "Low-level design",
+      "summary": "Separate message policy, delivery attempts and user preferences.",
+      "body": "Design a service that sends incident updates by email or in-app inbox. Users choose channels and quiet hours in their timezone. Messages have a stable event ID; duplicate upstream events must not produce duplicate inbox entries. External email can fail.\n\nRequirements: opt-out enforcement, per-user preferences, bounded retries, delivery status, no private message body in operational logs. Constraints: a relational database and one background worker; no guaranteed external exactly-once delivery. Show how timezone changes affect future delivery and what happens to a queued message after opt-out.\n\n### Answer format\nWrite responsibilities, interfaces, state transitions and invariants in text or Mermaid. Cover one happy path and two failures. There is no deterministic design grade. Self-review using the transparent rubric; a reference is one possible design.",
+      "rubric": [
+        "Requirements: distinguish mandatory behavior from assumptions.",
+        "Responsibilities: keep domain rules independent from HTTP and storage details.",
+        "State and invariants: identify atomic decisions, identity and allowed transitions.",
+        "Failure behavior: explain retries, partial failure and ownership checks.",
+        "Tradeoffs: compare at least one alternative and describe an accepted limitation.",
+        "Tests: name concrete observable cases and concurrency or boundary cases."
+      ],
+      "followUp": "Add organization-wide emergency messages. Define who may override quiet hours and how that privileged decision is audited."
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 45,
+      "prerequisites": [
+        "lesson-rest"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [],
+      "starterCode": "",
+      "solution": "ProfileKey(tenantId,profileId) is an immutable value type. ProfileService authorizes tenant access before the cache lookup. CacheLoader reads by both key fields and returns a versioned immutable snapshot. A bounded local cache evicts after a committed rename; its freshness guarantee is limited to one instance and a configured TTL. For multiple instances, a shared cache with version-aware invalidation or reliable after-commit events extends the guarantee.\n\nEviction is simple and forces a fresh next read. Write-through can reduce misses but must avoid publishing uncommitted values. A version check on insertion can stop a delayed old load from replacing a newer value, at the cost of more coordination. An alternative is no cache until measurements justify it. Test warm hits, renamed values, tenant ID collision, concurrent load/update and fallback under a bounded database budget.",
+      "id": "design-cache-loader",
+      "kind": "DESIGN",
+      "title": "Tenant-aware profile cache",
+      "topic": "Low-level design",
+      "summary": "Design a cache that preserves tenant identity and stated freshness.",
+      "body": "Design a read-through profile cache for a two-tenant backend. Profiles have (tenantId,profileId), display name and version. Reads outnumber writes. A rename must be visible within a documented freshness bound. Profiles are private to their tenant.\n\nRequirements: immutable cache keys, bounded size, explicit miss/load behavior, update invalidation, tenant ownership enforcement, metrics without customer values. Constraints: begin with one instance and explain the migration to three. Compare eviction with write-through; address a load racing with an update.\n\n### Answer format\nWrite responsibilities, interfaces, state transitions and invariants in text or Mermaid. Cover one happy path and two failures. There is no deterministic design grade. Self-review using the transparent rubric; a reference is one possible design.",
+      "rubric": [
+        "Requirements: distinguish mandatory behavior from assumptions.",
+        "Responsibilities: keep domain rules independent from HTTP and storage details.",
+        "State and invariants: identify atomic decisions, identity and allowed transitions.",
+        "Failure behavior: explain retries, partial failure and ownership checks.",
+        "Tradeoffs: compare at least one alternative and describe an accepted limitation.",
+        "Tests: name concrete observable cases and concurrency or boundary cases."
+      ],
+      "followUp": "A second region cannot share low-latency cache invalidations. Choose and communicate a cross-region staleness bound."
+    },
+    {
+      "version": 1,
+      "difficulty": "Medium",
+      "access": "FREE",
+      "minutes": 45,
+      "prerequisites": [
+        "lesson-rest"
+      ],
+      "hints": [],
+      "examples": [],
+      "checks": [],
+      "starterCode": "",
+      "solution": "PlanService takes a PlanRequest and a snapshot of existing tasks. It freezes completed and manually moved assignments, removes only uncompleted automatic assignments, expands missing prerequisites and topologically orders remaining content. It fills available date buckets without exceeding each bucket's capacity. A task that does not fit remains unassigned with an explicit minutes shortfall; it is never silently truncated. Persist generation and task rows transactionally with a unique (planId,contentId).\n\nA greedy earliest-fit algorithm is understandable but does not optimize every mix of task durations. An alternative splits tasks into authored subtasks, which improves fit but changes the learning contract. Store content version and estimated minutes on each planned task so a new lesson revision does not rewrite history. Test regeneration, manual date retention, paused plans, zero available dates and midnight in two timezones.",
+      "id": "design-task-planner",
+      "kind": "DESIGN",
+      "title": "A planner that respects manual choices",
+      "topic": "Low-level design",
+      "summary": "Plan learning tasks within available time without overwriting edits.",
+      "body": "Design a learning planner over stable task IDs, known durations and prerequisite edges. Learners choose weekdays, daily minutes and target date. They can complete, skip, move or pause tasks. Regeneration must preserve completed tasks and manual moves and must report insufficient capacity.\n\nRequirements: no duplicate task assignment, topological prerequisite order, learner timezone, idempotent regeneration, clear shortfall. Constraints: hundreds of tasks, not millions; a modular monolith and relational database. Explain how content-version changes affect an existing plan.\n\n### Answer format\nWrite responsibilities, interfaces, state transitions and invariants in text or Mermaid. Cover one happy path and two failures. There is no deterministic design grade. Self-review using the transparent rubric; a reference is one possible design.",
+      "rubric": [
+        "Requirements: distinguish mandatory behavior from assumptions.",
+        "Responsibilities: keep domain rules independent from HTTP and storage details.",
+        "State and invariants: identify atomic decisions, identity and allowed transitions.",
+        "Failure behavior: explain retries, partial failure and ownership checks.",
+        "Tradeoffs: compare at least one alternative and describe an accepted limitation.",
+        "Tests: name concrete observable cases and concurrency or boundary cases."
+      ],
+      "followUp": "Two browser tabs regenerate the same plan. Add an expected revision and show a clear conflict instead of losing manual work."
+    },
+    {
+      "version": 2,
+      "difficulty": "Hard",
+      "access": "FREE",
+      "minutes": 65,
+      "prerequisites": [
+        "lesson-concurrency"
+      ],
+      "hints": [
+        "Write down both read/decision/write sequences. Final inventory alone does not count successful reservations.",
+        "A synchronized method protects one object in one JVM. The follow-up launches independent JVM subprocesses over the same database; even a static JVM monitor is process-local.",
+        "Make the database decide: UPDATE ... SET remaining=remaining-1 WHERE id=? AND remaining>0; interpret the affected-row count."
+      ],
+      "examples": [],
+      "checks": [
+        {
+          "question": "What can a locally uploaded passing report establish?",
+          "options": [
+            "A trusted verified badge",
+            "The learner reports a local run; immutable trusted execution is separate",
+            "Production readiness"
+          ],
+          "answer": 1,
+          "explanation": "Local tests and reports are self-reported. Only an authenticated isolated evaluator may create verified evidence."
+        }
+      ],
+      "starterCode": "// Download the versioned Spring Boot starter.\n// Permitted edit: src/main/java/dev/quavik/lab/BookingService.java\n// Run: mvn test\n// Scenario evidence is synthetic; no real customer or payment traffic.",
+      "solution": "The read and write were not one atomic decision. The maintained fix uses a conditional database update and returns success only for one affected row. An optimistic version column with bounded retries is also valid; pessimistic row locking inside a short transaction is another approach. A JVM-local lock can solve the one-instance experiment but fails the multi-instance follow-up. The regressions release callers together at controlled checkpoints and count winners as well as stored inventory. The follow-up also launches two independent JVM subprocesses over one loopback-only H2 TCP fixture; a database-backed arrival barrier forces the dangerous interleaving across processes. Static and instance JVM locks cannot coordinate those processes. The fixture uses H2; production PostgreSQL isolation and deployment topology still need their own integration checks.",
+      "id": "the-last-seat",
+      "title": "The Last Seat",
+      "topic": "Concurrency",
+      "summary": "Two concurrent requests report success for the one remaining workshop seat.",
+      "ticket": "TKT-041: Two synthetic attendees received a reservation acknowledgement for workshop W-7 when inventory showed one seat. A single request behaves normally. Reproduce the race without relying on random load.",
+      "overview": "A small Spring Boot booking API stores workshop inventory in an H2 database for local practice. BookingService reads inventory, waits at an injectable test-only checkpoint, and updates it. Two service instances can share the same database.",
+      "symptom": "The final inventory is zero, yet the service acknowledged two reservations. Checking only that the count never becomes negative misses the bug.",
+      "evidence": [
+        {
+          "label": "Scenario log — synthetic, static",
+          "text": "09:12:00.101 request=alpha read remaining=1\n09:12:00.102 request=beta read remaining=1\n09:12:00.120 request=alpha reserved=true\n09:12:00.121 request=beta reserved=true"
+        },
+        {
+          "label": "Scenario metric — authored fixture",
+          "text": "Initial seats: 1. Concurrent requests: 2. Reported winners: 2. Database remaining: 0."
+        },
+        {
+          "label": "Affected API example",
+          "text": "POST /api/bookings/7 returns {\"reserved\":true} to both controlled callers."
+        }
+      ],
+      "allowedFiles": [
+        "src/main/java/dev/quavik/lab/BookingService.java"
+      ],
+      "followUp": "Multi-JVM constraint: two independent Java subprocesses share an ephemeral loopback-only H2 TCP database. Exactly one may reserve the last seat. multiJvmStillHasOneWinner uses a database-backed checkpoint barrier, 20-second process limits and 4 KiB output limits; static or instance JVM locks are insufficient. The two-object same-JVM check remains as an additional regression. This is local multi-JVM evidence, not PostgreSQL or multi-host deployment proof.",
+      "questions": [
+        "Why can the final remaining count be zero with two successful reservations?",
+        "How would you make retries idempotent after a lost response?",
+        "Compare conditional update, optimistic versioning and pessimistic locking."
+      ],
+      "baselineFailure": "Exactly one winner expected, but the baseline returns two under a controlled barrier.",
+      "referenceGuarantee": "One winner and inventory zero, including two independent JVM subprocesses sharing a database.",
+      "kind": "INCIDENT",
+      "body": "### Fictional support ticket\nTKT-041: Two synthetic attendees received a reservation acknowledgement for workshop W-7 when inventory showed one seat. A single request behaves normally. Reproduce the race without relying on random load.\n\n### Application overview\nA small Spring Boot booking API stores workshop inventory in an H2 database for local practice. BookingService reads inventory, waits at an injectable test-only checkpoint, and updates it. Two service instances can share the same database.\n\n### Observed symptom\nThe final inventory is zero, yet the service acknowledged two reservations. Checking only that the count never becomes negative misses the bug.\n\n### Objective acceptance criteria\nOne winner and inventory zero, including two independent JVM subprocesses sharing a database.\n\n### Local practice\nRequires Java 21 and Maven 3.9+. Download starter version 2, run mvn test, and reproduce the intended failure described below. Edit only the permitted source file. Tests and fixtures are maintained outside submitted source. A local report is SELF_REPORTED and never creates verified achievement. Hosted trusted execution is unavailable unless a separately isolated worker is configured.\n\nBaseline: Exactly one winner expected, but the baseline returns two under a controlled barrier.\n\n### Explain your fix\nRecord root cause, chosen fix, rejected alternative, monitoring and reflection. Preserve your first solution before the follow-up. Scenario logs and metrics are synthetic static teaching evidence.\n\n### Edition 2 package update\nThis Quavik edition uses the `dev.quavik.lab` Java package and matching permitted source paths. The incident behavior and acceptance criteria are unchanged. Earlier version-1 attempts and local archives retain their original package contract; save a separate copy before moving a previous solution into this edition.",
+      "steps": [
+        "Symptom: restate the externally visible failure.",
+        "Evidence: identify the smallest relevant observation.",
+        "Hypothesis: predict an interleaving or mechanism before changing code.",
+        "Reproduction: run the intended baseline test and distinguish build failure from domain failure.",
+        "Fix: edit only the permitted source file.",
+        "Tests: inspect deterministic acceptance checks and provenance.",
+        "Explanation: root cause, chosen fix, rejected alternative, monitoring.",
+        "Follow-up: preserve the first solution, then address the new constraint.",
+        "Reflection: state remaining limits and the next experiment."
+      ],
+      "rubric": [
+        "Root cause identifies the exact failed invariant and boundary.",
+        "Chosen fix explains why the acceptance tests cover the defect.",
+        "Rejected alternative includes a specific tradeoff or limitation.",
+        "Monitoring proposes bounded, privacy-safe signals.",
+        "Follow-up addresses the new constraint and preserves the first solution."
+      ]
+    },
+    {
+      "version": 2,
+      "difficulty": "Medium",
+      "access": "PACK",
+      "minutes": 60,
+      "prerequisites": [
+        "lesson-sql-performance"
+      ],
+      "hints": [
+        "The response can be correct while the data-access strategy is inefficient. Count queries around the action, excluding fixture setup.",
+        "Fetch related category labels as a group. A left join preserves products with no category.",
+        "A single ordered left join or a two-query batch lookup meets the budget. Keep row count and category correctness assertions."
+      ],
+      "examples": [],
+      "checks": [
+        {
+          "question": "What can a locally uploaded passing report establish?",
+          "options": [
+            "A trusted verified badge",
+            "The learner reports a local run; immutable trusted execution is separate",
+            "Production readiness"
+          ],
+          "answer": 1,
+          "explanation": "Local tests and reports are self-reported. Only an authenticated isolated evaluator may create verified evidence."
+        }
+      ],
+      "starterCode": "// Download the versioned Spring Boot starter.\n// Permitted edit: src/main/java/dev/quavik/lab/CatalogueService.java\n// Run: mvn test\n// Scenario evidence is synthetic; no real customer or payment traffic.",
+      "solution": "The baseline performs N+1 queries. The reference fetches products with category labels in one LEFT JOIN ordered by product ID. The optional relation matters: an inner join would pass a simplistic query budget while dropping uncategorized products. A two-query batch map is also valid and can be preferable when a join duplicates parent rows. The evaluator checks data independently and enforces at most two SELECT calls for a 20-row fixture. It counts the Spring JDBC entry points used by the project, not wire-level database traffic; production plans and indexes need separate measurement.",
+      "id": "the-slow-catalogue",
+      "title": "The Slow Catalogue",
+      "topic": "SQL performance",
+      "summary": "A correct catalogue endpoint issues one category lookup per product.",
+      "ticket": "TKT-052: The synthetic catalogue page returns correct titles, but query count grows linearly with page size. The operations worksheet records 21 queries for 20 products. Fix the access pattern while retaining uncategorized products.",
+      "overview": "CatalogueService uses Spring JdbcTemplate and an H2 fixture. Products optionally refer to categories. A counting JdbcTemplate wraps the exact query entry points used by the service; fixture writes are excluded.",
+      "symptom": "One product query is followed by twenty category queries. A time-based assertion fluctuates and does not establish the cause.",
+      "evidence": [
+        {
+          "label": "Scenario query trace — synthetic, static",
+          "text": "SELECT id,title,category_id FROM products ORDER BY id\nSELECT label FROM categories WHERE id=1\nSELECT label FROM categories WHERE id=1\n... one category lookup per product"
+        },
+        {
+          "label": "Scenario metric — authored fixture",
+          "text": "20 products: 21 SELECT calls. Target: at most 2 SELECT calls with the same response. No latency percentile is claimed."
+        },
+        {
+          "label": "Affected API example",
+          "text": "GET /api/catalogue → [{\"id\":1,\"title\":\"Item 1\",\"category\":\"Tools\"}, ...]"
+        }
+      ],
+      "allowedFiles": [
+        "src/main/java/dev/quavik/lab/CatalogueService.java"
+      ],
+      "followUp": "Optional relation constraint: include a product with category_id NULL and retain it with category null. The follow-up regression is leftJoinKeepsUncategorisedProduct. Do not meet the query budget by dropping data.",
+      "questions": [
+        "Why is query count a more stable regression than ten milliseconds?",
+        "When can a fetch join break pagination?",
+        "When would two queries be clearer than one join?"
+      ],
+      "baselineFailure": "Expected at most 2 queries, baseline issues 21 for 20 products.",
+      "referenceGuarantee": "Correct ordered data with at most two queries; uncategorized product preserved.",
+      "kind": "INCIDENT",
+      "body": "### Fictional support ticket\nTKT-052: The synthetic catalogue page returns correct titles, but query count grows linearly with page size. The operations worksheet records 21 queries for 20 products. Fix the access pattern while retaining uncategorized products.\n\n### Application overview\nCatalogueService uses Spring JdbcTemplate and an H2 fixture. Products optionally refer to categories. A counting JdbcTemplate wraps the exact query entry points used by the service; fixture writes are excluded.\n\n### Observed symptom\nOne product query is followed by twenty category queries. A time-based assertion fluctuates and does not establish the cause.\n\n### Objective acceptance criteria\nCorrect ordered data with at most two queries; uncategorized product preserved.\n\n### Local practice\nRequires Java 21 and Maven 3.9+. Download starter version 2, run mvn test, and reproduce the intended failure described below. Edit only the permitted source file. Tests and fixtures are maintained outside submitted source. A local report is SELF_REPORTED and never creates verified achievement. Hosted trusted execution is unavailable unless a separately isolated worker is configured.\n\nBaseline: Expected at most 2 queries, baseline issues 21 for 20 products.\n\n### Explain your fix\nRecord root cause, chosen fix, rejected alternative, monitoring and reflection. Preserve your first solution before the follow-up. Scenario logs and metrics are synthetic static teaching evidence.\n\n### Edition 2 package update\nThis Quavik edition uses the `dev.quavik.lab` Java package and matching permitted source paths. The incident behavior and acceptance criteria are unchanged. Earlier version-1 attempts and local archives retain their original package contract; save a separate copy before moving a previous solution into this edition.",
+      "steps": [
+        "Symptom: restate the externally visible failure.",
+        "Evidence: identify the smallest relevant observation.",
+        "Hypothesis: predict an interleaving or mechanism before changing code.",
+        "Reproduction: run the intended baseline test and distinguish build failure from domain failure.",
+        "Fix: edit only the permitted source file.",
+        "Tests: inspect deterministic acceptance checks and provenance.",
+        "Explanation: root cause, chosen fix, rejected alternative, monitoring.",
+        "Follow-up: preserve the first solution, then address the new constraint.",
+        "Reflection: state remaining limits and the next experiment."
+      ],
+      "rubric": [
+        "Root cause identifies the exact failed invariant and boundary.",
+        "Chosen fix explains why the acceptance tests cover the defect.",
+        "Rejected alternative includes a specific tradeoff or limitation.",
+        "Monitoring proposes bounded, privacy-safe signals.",
+        "Follow-up addresses the new constraint and preserves the first solution."
+      ]
+    },
+    {
+      "version": 2,
+      "difficulty": "Hard",
+      "access": "PACK",
+      "minutes": 65,
+      "prerequisites": [
+        "lesson-transactions"
+      ],
+      "hints": [
+        "An exception alone does not prove rollback. Inspect both tables after the service call finishes.",
+        "In the standard Spring proxy mode, a call through this does not enter the proxy again.",
+        "Put the transaction on the externally invoked checkout boundary, or move the full unit of work to a separate transactional collaborator."
+      ],
+      "examples": [],
+      "checks": [
+        {
+          "question": "What can a locally uploaded passing report establish?",
+          "options": [
+            "A trusted verified badge",
+            "The learner reports a local run; immutable trusted execution is separate",
+            "Production readiness"
+          ],
+          "answer": 1,
+          "explanation": "Local tests and reports are self-reported. Only an authenticated isolated evaluator may create verified evidence."
+        }
+      ],
+      "starterCode": "// Download the versioned Spring Boot starter.\n// Permitted edit: src/main/java/dev/quavik/lab/OrderService.java\n// Run: mvn test\n// Scenario evidence is synthetic; no real customer or payment traffic.",
+      "solution": "The annotation was on a self-invoked helper, while the externally called checkout method had no transaction. Each JDBC write committed separately. The reference marks checkout transactional, includes both writes and allows the unchecked exception to propagate. A separate proxied collaborator owning the whole operation is equally valid. A TransactionTemplate can make the boundary explicit but couples the code to programmatic transaction control. The evaluator uses the real injected proxy and no enclosing test transaction, so it observes committed state after failure. It also verifies successful checkout and repeated independent operations.",
+      "id": "the-half-finished-order",
+      "title": "The Half-Finished Order",
+      "topic": "Transactions",
+      "summary": "An exception is raised, yet order and reservation rows survive a failed checkout.",
+      "ticket": "TKT-063: Checkout for synthetic SKU 42 throws an out-of-stock exception, but the admin list still shows an order and reservation. The helper is annotated transactional; explain why that did not cover the whole operation.",
+      "overview": "OrderService is a real Spring bean with JdbcTemplate and Spring transaction advice. checkout writes an order then self-invokes a transactional helper. The helper writes a reservation and raises a controlled failure. Tests call the injected bean without a test-level transaction.",
+      "symptom": "The controller sees an exception, but autocommitted database rows remain. Annotating a method that is self-invoked did not create the expected boundary.",
+      "evidence": [
+        {
+          "label": "Scenario log — synthetic, static",
+          "text": "order=9001 INSERT orders succeeded\norder=9001 INSERT reservations succeeded\norder=9001 OutOfStock: forced fixture failure\nGET /api/orders/count → 1"
+        },
+        {
+          "label": "Scenario transaction observation",
+          "text": "checkout enters outside a transaction; this.reserveAndCharge bypasses the proxy. This is an authored scenario, not production tracing."
+        },
+        {
+          "label": "Affected API example",
+          "text": "POST /api/orders?forceFailure=true returns an error, but row counts are orders=1 reservations=1."
+        }
+      ],
+      "allowedFiles": [
+        "src/main/java/dev/quavik/lab/OrderService.java"
+      ],
+      "followUp": "Transaction isolation between operations: perform a successful checkout, then a failed one. The earlier committed order must remain while the failed order adds no rows. The follow-up regression is laterFailureDoesNotUndoEarlierSuccess.",
+      "questions": [
+        "Why would a transactional test method hide this defect?",
+        "What changes for checked exceptions?",
+        "Why can a local transaction not roll back a remote payment?"
+      ],
+      "baselineFailure": "After a forced failure, expected zero orders/reservations but baseline retains one of each.",
+      "referenceGuarantee": "Failure rolls back both tables; success commits; a later failure preserves earlier committed work.",
+      "kind": "INCIDENT",
+      "body": "### Fictional support ticket\nTKT-063: Checkout for synthetic SKU 42 throws an out-of-stock exception, but the admin list still shows an order and reservation. The helper is annotated transactional; explain why that did not cover the whole operation.\n\n### Application overview\nOrderService is a real Spring bean with JdbcTemplate and Spring transaction advice. checkout writes an order then self-invokes a transactional helper. The helper writes a reservation and raises a controlled failure. Tests call the injected bean without a test-level transaction.\n\n### Observed symptom\nThe controller sees an exception, but autocommitted database rows remain. Annotating a method that is self-invoked did not create the expected boundary.\n\n### Objective acceptance criteria\nFailure rolls back both tables; success commits; a later failure preserves earlier committed work.\n\n### Local practice\nRequires Java 21 and Maven 3.9+. Download starter version 2, run mvn test, and reproduce the intended failure described below. Edit only the permitted source file. Tests and fixtures are maintained outside submitted source. A local report is SELF_REPORTED and never creates verified achievement. Hosted trusted execution is unavailable unless a separately isolated worker is configured.\n\nBaseline: After a forced failure, expected zero orders/reservations but baseline retains one of each.\n\n### Explain your fix\nRecord root cause, chosen fix, rejected alternative, monitoring and reflection. Preserve your first solution before the follow-up. Scenario logs and metrics are synthetic static teaching evidence.\n\n### Edition 2 package update\nThis Quavik edition uses the `dev.quavik.lab` Java package and matching permitted source paths. The incident behavior and acceptance criteria are unchanged. Earlier version-1 attempts and local archives retain their original package contract; save a separate copy before moving a previous solution into this edition.",
+      "steps": [
+        "Symptom: restate the externally visible failure.",
+        "Evidence: identify the smallest relevant observation.",
+        "Hypothesis: predict an interleaving or mechanism before changing code.",
+        "Reproduction: run the intended baseline test and distinguish build failure from domain failure.",
+        "Fix: edit only the permitted source file.",
+        "Tests: inspect deterministic acceptance checks and provenance.",
+        "Explanation: root cause, chosen fix, rejected alternative, monitoring.",
+        "Follow-up: preserve the first solution, then address the new constraint.",
+        "Reflection: state remaining limits and the next experiment."
+      ],
+      "rubric": [
+        "Root cause identifies the exact failed invariant and boundary.",
+        "Chosen fix explains why the acceptance tests cover the defect.",
+        "Rejected alternative includes a specific tradeoff or limitation.",
+        "Monitoring proposes bounded, privacy-safe signals.",
+        "Follow-up addresses the new constraint and preserves the first solution."
+      ]
+    },
+    {
+      "version": 2,
+      "difficulty": "Medium",
+      "access": "PACK",
+      "minutes": 65,
+      "prerequisites": [
+        "lesson-caching"
+      ],
+      "hints": [
+        "Prime the cache and assert that the second read does not load the database. A cold read test misses invalidation.",
+        "Compare the read key with the eviction key. A display name is not stable identity.",
+        "Use the same immutable (tenant,id) key for both operations. The SQL predicate must remain tenant-scoped."
+      ],
+      "examples": [],
+      "checks": [
+        {
+          "question": "What can a locally uploaded passing report establish?",
+          "options": [
+            "A trusted verified badge",
+            "The learner reports a local run; immutable trusted execution is separate",
+            "Production readiness"
+          ],
+          "answer": 1,
+          "explanation": "Local tests and reports are self-reported. Only an authenticated isolated evaluator may create verified evidence."
+        }
+      ],
+      "starterCode": "// Download the versioned Spring Boot starter.\n// Permitted edit: src/main/java/dev/quavik/lab/ProfileService.java\n// Run: mvn test\n// Scenario evidence is synthetic; no real customer or payment traffic.",
+      "solution": "The baseline evicts a display-name key, leaving the ID-keyed entry stale. Its ID-only key also mixes tenants. The reference uses Spring SimpleKey(tenant,id) consistently for lookup and eviction. Tests prove a warm hit using a read counter, then update and verify a reload. A write-through update with the same stable identity can also work if it respects transaction commit ordering. The local cache demonstrates one-process behavior; multi-node invalidation needs a shared cache, reliable events, version checking or a documented TTL. No distributed freshness guarantee is claimed by this lab.",
+      "id": "the-stale-profile",
+      "title": "The Stale Profile",
+      "topic": "Caching",
+      "summary": "A renamed synthetic profile stays stale in a warm cache and tenant IDs collide.",
+      "ticket": "TKT-074: Renaming profile 1 changes its database row, but a subsequent API read returns the previous name. An independent report says tenant north and tenant south both use profile ID 1.",
+      "overview": "ProfileService uses real Spring @Cacheable and @CacheEvict advice over a ConcurrentMapCacheManager. JDBC is scoped by tenant and profile ID. A database-read counter proves warm-cache hits. The baseline cache key omits tenant and evicts by the mutable display name.",
+      "symptom": "The database has the new name while the cached API returns the old name. A shared numeric ID also selects the wrong tenant cache entry.",
+      "evidence": [
+        {
+          "label": "Scenario log — synthetic, static",
+          "text": "GET north/1 → \"Mira Fixture\" [database loads=1]\nGET north/1 → \"Mira Fixture\" [database loads=1]\nPUT north/1 name=\"Nova Fixture\"\nGET north/1 → \"Mira Fixture\" [database row=\"Nova Fixture\"]"
+        },
+        {
+          "label": "Scenario key observation",
+          "text": "Read key: numeric profile ID. Eviction key: new display name. Tenant is missing from cache identity."
+        },
+        {
+          "label": "Affected API example",
+          "text": "GET /api/profiles/north/1 and /api/profiles/south/1 must never share cached identity."
+        }
+      ],
+      "allowedFiles": [
+        "src/main/java/dev/quavik/lab/ProfileService.java"
+      ],
+      "followUp": "Tenant collision constraint: two tenants both have profile ID 1. Warm north first and then read south; south must receive its own fixture. The follow-up regression is tenantIdentityIsPartOfTheCacheKey.",
+      "questions": [
+        "How do the tests prove caching is enabled?",
+        "What race can repopulate an old value after eviction?",
+        "How would three application instances coordinate freshness?"
+      ],
+      "baselineFailure": "A warm read returns the old name after rename; the follow-up returns the other tenant’s cached row.",
+      "referenceGuarantee": "Second read is a demonstrated hit; rename reloads the new value; tenant identities remain separate.",
+      "kind": "INCIDENT",
+      "body": "### Fictional support ticket\nTKT-074: Renaming profile 1 changes its database row, but a subsequent API read returns the previous name. An independent report says tenant north and tenant south both use profile ID 1.\n\n### Application overview\nProfileService uses real Spring @Cacheable and @CacheEvict advice over a ConcurrentMapCacheManager. JDBC is scoped by tenant and profile ID. A database-read counter proves warm-cache hits. The baseline cache key omits tenant and evicts by the mutable display name.\n\n### Observed symptom\nThe database has the new name while the cached API returns the old name. A shared numeric ID also selects the wrong tenant cache entry.\n\n### Objective acceptance criteria\nSecond read is a demonstrated hit; rename reloads the new value; tenant identities remain separate.\n\n### Local practice\nRequires Java 21 and Maven 3.9+. Download starter version 2, run mvn test, and reproduce the intended failure described below. Edit only the permitted source file. Tests and fixtures are maintained outside submitted source. A local report is SELF_REPORTED and never creates verified achievement. Hosted trusted execution is unavailable unless a separately isolated worker is configured.\n\nBaseline: A warm read returns the old name after rename; the follow-up returns the other tenant’s cached row.\n\n### Explain your fix\nRecord root cause, chosen fix, rejected alternative, monitoring and reflection. Preserve your first solution before the follow-up. Scenario logs and metrics are synthetic static teaching evidence.\n\n### Edition 2 package update\nThis Quavik edition uses the `dev.quavik.lab` Java package and matching permitted source paths. The incident behavior and acceptance criteria are unchanged. Earlier version-1 attempts and local archives retain their original package contract; save a separate copy before moving a previous solution into this edition.",
+      "steps": [
+        "Symptom: restate the externally visible failure.",
+        "Evidence: identify the smallest relevant observation.",
+        "Hypothesis: predict an interleaving or mechanism before changing code.",
+        "Reproduction: run the intended baseline test and distinguish build failure from domain failure.",
+        "Fix: edit only the permitted source file.",
+        "Tests: inspect deterministic acceptance checks and provenance.",
+        "Explanation: root cause, chosen fix, rejected alternative, monitoring.",
+        "Follow-up: preserve the first solution, then address the new constraint.",
+        "Reflection: state remaining limits and the next experiment."
+      ],
+      "rubric": [
+        "Root cause identifies the exact failed invariant and boundary.",
+        "Chosen fix explains why the acceptance tests cover the defect.",
+        "Rejected alternative includes a specific tradeoff or limitation.",
+        "Monitoring proposes bounded, privacy-safe signals.",
+        "Follow-up addresses the new constraint and preserves the first solution."
+      ]
+    },
+    {
+      "version": 2,
+      "difficulty": "Medium",
+      "access": "PACK",
+      "minutes": 55,
+      "prerequisites": [
+        "lesson-retries"
+      ],
+      "hints": [
+        "A retry budget counts the first call as an attempt. Write the nested loops as a multiplication.",
+        "Choose one owner. The client provides sendOnce so the service can enforce a single budget.",
+        "Catch only TemporaryUnavailable. A Declined exception is terminal and should propagate after one call."
+      ],
+      "examples": [],
+      "checks": [
+        {
+          "question": "What can a locally uploaded passing report establish?",
+          "options": [
+            "A trusted verified badge",
+            "The learner reports a local run; immutable trusted execution is separate",
+            "Production readiness"
+          ],
+          "answer": 1,
+          "explanation": "Local tests and reports are self-reported. Only an authenticated isolated evaluator may create verified evidence."
+        }
+      ],
+      "starterCode": "// Download the versioned Spring Boot starter.\n// Permitted edit: src/main/java/dev/quavik/lab/PaymentService.java\n// Run: mvn test\n// Scenario evidence is synthetic; no real customer or payment traffic.",
+      "solution": "The service and client each allowed three attempts, creating nine calls when every attempt failed. The reference makes PaymentService the owner and calls PartnerClient.sendOnce at most three times. It retries only TemporaryUnavailable and reuses the same request ID. A client-owned policy with no service retry is also valid if classification and budget are explicit. The follow-up verifies a decline receives one call, and a transient script verifies eventual success within the budget. Production backoff, jitter, deadline propagation and remote idempotency need separate provider-specific tests. This lab deliberately never reaches a payment service.",
+      "id": "the-retry-spiral",
+      "title": "The Retry Spiral",
+      "topic": "Retries",
+      "summary": "Nested retry policies turn one failed operation into nine downstream calls.",
+      "ticket": "TKT-085: A synthetic charge operation configured for three attempts calls the local partner stub nine times during permanent unavailability. A decline is also retried unnecessarily. No real payment service is involved.",
+      "overview": "PaymentService has an outer three-attempt loop and PartnerClient has another three-attempt loop. The partner is an in-process scripted stub with exact counters and request IDs, so the regression has no network traffic or sleeps.",
+      "symptom": "Retry budgets multiply at exhaustion. Catching all runtime exceptions also repeats permanent declines.",
+      "evidence": [
+        {
+          "label": "Scenario attempt trace — synthetic, static",
+          "text": "operation O-9 outer=1 → stub attempts 1,2,3\noperation O-9 outer=2 → stub attempts 4,5,6\noperation O-9 outer=3 → stub attempts 7,8,9"
+        },
+        {
+          "label": "Scenario metric — authored fixture",
+          "text": "Declared operation budget: 3 total attempts. Observed baseline calls: 9. This counter is a deterministic stub result."
+        },
+        {
+          "label": "Affected API example",
+          "text": "POST /api/charges/O-9 uses only LocalPartnerStub. There is no live provider, payment capture or network integration."
+        }
+      ],
+      "allowedFiles": [
+        "src/main/java/dev/quavik/lab/PaymentService.java"
+      ],
+      "followUp": "Permanent-failure classification: a declined operation must be attempted once, while two temporary failures followed by success use exactly three calls with the same request ID. Regressions are declineIsNotRetried and transientFailureCanRecoverWithinBudget.",
+      "questions": [
+        "Why are three by three attempts nine rather than six?",
+        "How does a timeout differ from a known decline?",
+        "Where would you enforce the total operation deadline?"
+      ],
+      "baselineFailure": "Exhausted operation uses nine local stub calls; decline is repeated.",
+      "referenceGuarantee": "At most three calls for temporary failure; decline once; eventual success on third scripted call.",
+      "kind": "INCIDENT",
+      "body": "### Fictional support ticket\nTKT-085: A synthetic charge operation configured for three attempts calls the local partner stub nine times during permanent unavailability. A decline is also retried unnecessarily. No real payment service is involved.\n\n### Application overview\nPaymentService has an outer three-attempt loop and PartnerClient has another three-attempt loop. The partner is an in-process scripted stub with exact counters and request IDs, so the regression has no network traffic or sleeps.\n\n### Observed symptom\nRetry budgets multiply at exhaustion. Catching all runtime exceptions also repeats permanent declines.\n\n### Objective acceptance criteria\nAt most three calls for temporary failure; decline once; eventual success on third scripted call.\n\n### Local practice\nRequires Java 21 and Maven 3.9+. Download starter version 2, run mvn test, and reproduce the intended failure described below. Edit only the permitted source file. Tests and fixtures are maintained outside submitted source. A local report is SELF_REPORTED and never creates verified achievement. Hosted trusted execution is unavailable unless a separately isolated worker is configured.\n\nBaseline: Exhausted operation uses nine local stub calls; decline is repeated.\n\n### Explain your fix\nRecord root cause, chosen fix, rejected alternative, monitoring and reflection. Preserve your first solution before the follow-up. Scenario logs and metrics are synthetic static teaching evidence.\n\n### Edition 2 package update\nThis Quavik edition uses the `dev.quavik.lab` Java package and matching permitted source paths. The incident behavior and acceptance criteria are unchanged. Earlier version-1 attempts and local archives retain their original package contract; save a separate copy before moving a previous solution into this edition.",
+      "steps": [
+        "Symptom: restate the externally visible failure.",
+        "Evidence: identify the smallest relevant observation.",
+        "Hypothesis: predict an interleaving or mechanism before changing code.",
+        "Reproduction: run the intended baseline test and distinguish build failure from domain failure.",
+        "Fix: edit only the permitted source file.",
+        "Tests: inspect deterministic acceptance checks and provenance.",
+        "Explanation: root cause, chosen fix, rejected alternative, monitoring.",
+        "Follow-up: preserve the first solution, then address the new constraint.",
+        "Reflection: state remaining limits and the next experiment."
+      ],
+      "rubric": [
+        "Root cause identifies the exact failed invariant and boundary.",
+        "Chosen fix explains why the acceptance tests cover the defect.",
+        "Rejected alternative includes a specific tradeoff or limitation.",
+        "Monitoring proposes bounded, privacy-safe signals.",
+        "Follow-up addresses the new constraint and preserves the first solution."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "contentId": "sql-second-band",
+  "version": 1,
+  "columns": [
+    "department",
+    "employee_id",
+    "salary"
+  ],
+  "rows": [
+    [
+      "API",
+      2,
+      80
+    ],
+    [
+      "API",
+      3,
+      80
+    ]
+  ],
+  "cases": [
+    {
+      "label": "visible-synthetic-fixture",
+      "seed": "INSERT INTO employees VALUES (1,'API',100),(2,'API',80),(3,'API',80),(4,'API',50),(5,'OPS',70),(6,'OPS',70);",
+      "rows": [
+        [
+          "API",
+          2,
+          80
+        ],
+        [
+          "API",
+          3,
+          80
+        ]
+      ]
+    },
+    {
+      "label": "empty-tables",
+      "seed": "",
+      "rows": []
+    },
+    {
+      "label": "boundary-1",
+      "seed": "INSERT INTO employees VALUES(1,'API',100),(2,'API',100),(3,'API',90),(4,'OPS',-5),(5,'OPS',-10),(6,'OPS',-10);",
+      "rows": [
+        [
+          "API",
+          3,
+          90
+        ],
+        [
+          "OPS",
+          5,
+          -10
+        ],
+        [
+          "OPS",
+          6,
+          -10
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Pattern Review Cards · Quavik</title>
+  <style>
+    :root{color-scheme:light dark;--paper:#fffdf8;--ink:#1b1a17;--muted:#625c51;--line:#b8ad99;--wash:#f3ecdf;--accent:#ad361b}
+    *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:36px 24px 48px}header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:24px}.brand,.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.brand{color:var(--accent)}h1{font-size:34px;line-height:1.15;margin:10px 0}h2{font-size:21px;line-height:1.25;margin:5px 0 13px}h3{font-size:17px;margin:0 0 8px}p{margin:8px 0}.lead{max-width:76ch;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:20px;break-inside:avoid;page-break-inside:avoid}.number{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}dl{margin:12px 0 0}dt{font-weight:750;margin-top:10px}dd{margin:2px 0 0}code{font-family:ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}.check{padding:9px 11px;background:var(--wash);border-left:3px solid var(--accent);margin-top:12px}.review{border-top:2px solid var(--ink);margin-top:28px;padding-top:18px}.review ol{columns:2;column-gap:35px;padding-left:22px}.review li{break-inside:avoid;margin-bottom:8px}footer{font-size:12px;color:var(--muted);margin-top:24px}@media(max-width:700px){main{padding:24px 14px}.cards{grid-template-columns:1fr}.review ol{columns:1}h1{font-size:29px}}@media screen and (prefers-color-scheme:dark){:root{--paper:#1b1a17;--ink:#ede8db;--muted:#c2b8a4;--line:#807764;--wash:#12110f;--accent:#ff9c80}}@page{size:A4;margin:12mm}@media print{:root{--paper:#fff;--ink:#111;--muted:#444;--line:#aaa;--wash:#f4f4f4;--accent:#333}body{background:#fff;font-size:10pt;line-height:1.4}main{padding:0;max-width:none}header{margin-bottom:12px;padding-bottom:10px}h1{font-size:24pt}h2{font-size:14pt}.cards{gap:10px}.card{padding:12px;border-radius:0}.number{font-size:8pt}.check{padding:6px 8px}.review{break-before:page}.review ol{columns:1}footer{font-size:8pt}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Quavik · Original learning resource · Edition 1</div>
+    <h1>Pattern Review Cards</h1>
+    <p class="lead">Twelve short prompts for practising the decision before the implementation. Cover the approach, explain your invariant aloud, then uncover the review notes. Work through each example on paper before writing code.</p>
+    <p class="lead">Use your browser’s Print command for a paper set. The cards are self-review material; they do not update your Quavik progress.</p>
+  </header>
+
+  <section class="cards" aria-label="Twelve original pattern cards">
+    <article class="card" id="prefix-sums">
+      <div class="number">01 · Arrays · Prefix sums</div><h2>Shift pulse ledger</h2>
+      <p>You receive signed changes to a queue length. Answer many inclusive range-sum queries without changing the array.</p>
+      <p class="check"><strong>Checkpoint:</strong> changes <code>[4, -1, 3, -2, 6]</code>; zero-based query <code>[1, 3]</code> returns <code>0</code>.</p>
+      <dl><dt>Approach to recall</dt><dd>Store <code>prefix[0] = 0</code> and <code>prefix[i + 1] = prefix[i] + a[i]</code>. Return <code>prefix[r + 1] - prefix[l]</code>.</dd>
+      <dt>Why it works</dt><dd>The shared prefix before <code>l</code> cancels. Signed values do not invalidate this identity.</dd>
+      <dt>Probe yourself</dt><dd>Why use <code>n + 1</code> entries? State whether an empty range is allowed. Test the first element, the final element and the entire array.</dd>
+      <dt>Cost and limit</dt><dd><code>O(n)</code> preparation and memory; <code>O(1)</code> per query. Use <code>long</code> for totals. Updates require a different data structure or rebuilding.</dd></dl>
+    </article>
+    <article class="card" id="sliding-window">
+      <div class="number">02 · Arrays · Variable window</div><h2>Request budget window</h2>
+      <p>Find the longest contiguous window whose total cost is at most a nonnegative budget. Every cost is nonnegative.</p>
+      <p class="check"><strong>Checkpoint:</strong> costs <code>[1, 2, 1, 1, 4]</code>, budget <code>4</code>; the answer is <code>3</code>.</p>
+      <dl><dt>Approach to recall</dt><dd>Extend the right edge, then move the left edge while the sum exceeds the budget. Measure the remaining valid window.</dd>
+      <dt>Invariant</dt><dd>After shrinking, the tracked window is valid. Nonnegative costs make shrinking safe and extending monotone.</dd>
+      <dt>Probe yourself</dt><dd>Budget <code>0</code> with <code>[0, 0]</code> must return <code>2</code>. What breaks for <code>[4, -3]</code> with budget <code>1</code>?</dd>
+      <dt>Cost and limit</dt><dd><code>O(n)</code> time, <code>O(1)</code> auxiliary memory. A negative cost can make a previously discarded prefix useful again.</dd></dl>
+    </article>
+    <article class="card" id="two-pointers">
+      <div class="number">03 · Sorted arrays · Two pointers</div><h2>Pair briefing</h2>
+      <p>Return one pair of distinct indices whose values sum to a target in an ascending array. Return “no pair” if none exists.</p>
+      <p class="check"><strong>Checkpoint:</strong> <code>[2, 5, 6, 9, 13]</code>, target <code>14</code>; indices <code>(1, 3)</code> are a valid answer.</p>
+      <dl><dt>Approach to recall</dt><dd>Start at the two ends. A sum below the target moves the left pointer right; a sum above moves the right pointer left.</dd>
+      <dt>Proof obligation</dt><dd>Explain why every discarded candidate cannot pair with any still-available value to produce the target.</dd>
+      <dt>Probe yourself</dt><dd>Test two equal values at different indices, a single value, negative values, and no solution. Do not reuse one index twice.</dd>
+      <dt>Cost and limit</dt><dd><code>O(n)</code> time and <code>O(1)</code> extra memory for already-sorted input. Promote addition to <code>long</code>. Sorting first changes original indices unless you retain them.</dd></dl>
+    </article>
+    <article class="card" id="prefix-frequency">
+      <div class="number">04 · Hashing · Prefix frequencies</div><h2>Divisible batch runs</h2>
+      <p>Count contiguous nonempty subarrays whose sum is divisible by a positive divisor <code>k</code>. Values may be negative.</p>
+      <p class="check"><strong>Checkpoint:</strong> <code>[3, 1, 2, 4]</code>, <code>k = 3</code>; there are <code>4</code> valid runs.</p>
+      <dl><dt>Approach to recall</dt><dd>Equal prefix residues delimit a divisible sum. Start residue <code>0</code> with frequency <code>1</code>; for each prefix, add its previous frequency, then increment it.</dd>
+      <dt>Important detail</dt><dd>Normalize residues with <code>Math.floorMod(prefix, k)</code>. A negative Java remainder is not a separate mathematical residue.</dd>
+      <dt>Probe yourself</dt><dd>Why add before incrementing? For <code>[-1, 1]</code> and <code>k = 3</code>, the count is <code>1</code>.</dd>
+      <dt>Cost and limit</dt><dd>Expected <code>O(n)</code> time with a hash map; at most <code>min(n + 1, k)</code> residue entries. Store the answer in <code>long</code>.</dd></dl>
+    </article>
+    <article class="card" id="binary-search-answer">
+      <div class="number">05 · Binary search · Feasibility</div><h2>Checkpoint capacity</h2>
+      <p>Partition nonnegative jobs into at most two nonempty contiguous groups. Minimize the largest group sum.</p>
+      <p class="check"><strong>Checkpoint:</strong> <code>[3, 2, 4, 1]</code> has optimum <code>5</code>, using <code>[3, 2] | [4, 1]</code>.</p>
+      <dl><dt>Approach to recall</dt><dd>Search capacity between the largest job and the total. Greedily start a new group only when the next job would exceed the trial capacity.</dd>
+      <dt>Monotone fact</dt><dd>If capacity <code>C</code> is feasible, any larger capacity is feasible. Keep the first feasible capacity.</dd>
+      <dt>Probe yourself</dt><dd>What if there is one job, all jobs are zero, or a trial capacity is smaller than one job? Define the result for empty input separately.</dd>
+      <dt>Cost and limit</dt><dd><code>O(n log(S + 1))</code> time for total sum <code>S</code>, <code>O(1)</code> extra memory. Use <code>long</code> bounds and <code>low + (high - low) / 2</code>.</dd></dl>
+    </article>
+    <article class="card" id="monotonic-stack">
+      <div class="number">06 · Stacks · Unresolved indices</div><h2>Next higher metric</h2>
+      <p>For each reading, return the distance to the next strictly greater reading to its right, or zero if none exists.</p>
+      <p class="check"><strong>Checkpoint:</strong> <code>[4, 2, 5, 3, 6]</code> returns <code>[2, 1, 2, 1, 0]</code>.</p>
+      <dl><dt>Approach to recall</dt><dd>Keep unresolved indices in a nonincreasing stack of values. A greater current value resolves and pops smaller stack-top values.</dd>
+      <dt>Invariant</dt><dd>Every stored index has not yet seen a strictly greater value. The current value is the first greater one for each index it resolves.</dd>
+      <dt>Probe yourself</dt><dd>Equal values must not resolve each other. Test equal, ascending and descending arrays.</dd>
+      <dt>Cost and limit</dt><dd><code>O(n)</code> time and memory: each index is pushed once and popped at most once. Explain the amortized bound rather than multiplying the nested loops.</dd></dl>
+    </article>
+    <article class="card" id="breadth-first-search">
+      <div class="number">07 · Queues & graphs · Breadth first</div><h2>Fewest hallway doors</h2>
+      <p>Each directed edge is one door. Find the fewest doors from <code>A</code> to <code>D</code> in an unweighted graph.</p>
+      <p class="check"><strong>Checkpoint:</strong> edges <code>A→B, A→C, B→D, C→E, E→D</code>; the shortest distance is <code>2</code>.</p>
+      <dl><dt>Approach to recall</dt><dd>Use an <code>ArrayDeque</code> and distance array/map. Mark a node when enqueuing it, so repeated edges and cycles do not enqueue it repeatedly.</dd>
+      <dt>Why it works</dt><dd>The queue processes nondecreasing distances. The first discovery of a node gives its shortest edge-count distance.</dd>
+      <dt>Probe yourself</dt><dd>Return zero when source equals destination. Define an unreachable result such as <code>-1</code>. Test a cycle and a disconnected node.</dd>
+      <dt>Cost and limit</dt><dd><code>O(V + E)</code> time and <code>O(V)</code> traversal memory with an adjacency list. Different edge costs need a different shortest-path method.</dd></dl>
+    </article>
+    <article class="card" id="tree-postorder">
+      <div class="number">08 · Trees · Postorder information</div><h2>Height and balance together</h2>
+      <p>Return a binary tree’s height in nodes and whether every node’s child-subtree heights differ by at most one.</p>
+      <p class="check"><strong>Checkpoint:</strong> <code>R(L(P, ∅), X)</code>, where <code>P</code> and <code>X</code> are leaves, has height <code>3</code> and is balanced.</p>
+      <dl><dt>Approach to recall</dt><dd>Each child returns height and balance. The parent combines both child flags with its own height-difference check.</dd>
+      <dt>Invariant</dt><dd>A returned “balanced” result covers the entire subtree, not just its root. Empty subtree height is zero.</dd>
+      <dt>Probe yourself</dt><dd>Construct a tree whose root has equal child heights but a descendant is unbalanced. Recomputing heights from scratch at every node can be quadratic.</dd>
+      <dt>Cost and limit</dt><dd><code>O(n)</code> time and <code>O(h)</code> traversal stack. A long chain can exhaust Java’s call stack; use an explicit postorder stack for deep inputs.</dd></dl>
+    </article>
+    <article class="card" id="topological-order">
+      <div class="number">09 · Directed graphs · Dependencies</div><h2>Build queue ordering</h2>
+      <p>Find an order satisfying <code>lint→package</code>, <code>tests→package</code> and <code>package→publish</code>, or report a cycle.</p>
+      <p class="check"><strong>Checkpoint:</strong> <code>lint, tests, package, publish</code> is valid. Swapping the first two is also valid.</p>
+      <dl><dt>Approach to recall</dt><dd>Compute incoming-edge counts. Queue zero-indegree nodes, output one, and decrement its outgoing neighbours’ counts.</dd>
+      <dt>Completion check</dt><dd>An acyclic graph processes all nodes. If fewer than <code>V</code> are processed, report a cycle rather than returning a misleading partial order.</dd>
+      <dt>Probe yourself</dt><dd>Include isolated nodes. Test <code>a→b→a</code>. If ordering must be lexicographically smallest, a plain queue does not enforce that requirement.</dd>
+      <dt>Cost and limit</dt><dd><code>O(V + E)</code> time and <code>O(V)</code> extra traversal state. State how duplicate edges are represented and counted.</dd></dl>
+    </article>
+    <article class="card" id="dijkstra">
+      <div class="number">10 · Weighted graphs · Dijkstra</div><h2>Shortest relay delay</h2>
+      <p>Find the lowest total delay from <code>S</code> to <code>T</code> when every directed edge has nonnegative cost.</p>
+      <p class="check"><strong>Checkpoint:</strong> <code>S→A:4, S→B:1, B→A:2, A→T:1, B→T:6</code>; the optimum is <code>4</code>.</p>
+      <dl><dt>Approach to recall</dt><dd>Maintain best distances and a min-priority queue. On improvement, push a new entry. Skip an entry when its distance is no longer current.</dd>
+      <dt>Proof obligation</dt><dd>Explain why removing the smallest current distance is safe with nonnegative edges and why a negative edge invalidates that argument.</dd>
+      <dt>Probe yourself</dt><dd>Test a zero-cost edge, a stale heap entry, and an unreachable destination. Guard additions against exceeding your chosen infinity value.</dd>
+      <dt>Cost and limit</dt><dd>With lazy heap entries: <code>O((V + E) log(V + E))</code> time and <code>O(V + E)</code> memory. Use <code>long</code> distances.</dd></dl>
+    </article>
+    <article class="card" id="dynamic-programming">
+      <div class="number">11 · Dynamic programming · Take or skip</div><h2>Nonadjacent maintenance gain</h2>
+      <p>Choose nonadjacent slots to maximize total gain. Choosing no slot is allowed, including when all gains are negative.</p>
+      <p class="check"><strong>Checkpoint:</strong> <code>[4, 7, 2, 9, 5]</code> returns <code>16</code>, from the slots with gains <code>7</code> and <code>9</code>.</p>
+      <dl><dt>State and transition</dt><dd>The best prefix value is <code>max(previousBest, beforePreviousBest + currentGain)</code>. Keep both old values until the transition is complete.</dd>
+      <dt>Why greedy fails</dt><dd>For <code>[8, 9, 8]</code>, choosing the single largest value gives 9; choosing the two outer slots gives 16.</dd>
+      <dt>Probe yourself</dt><dd>Empty input and <code>[-2]</code> return zero. <code>[3]</code> returns three. Explain what extra information is needed to reconstruct chosen indices.</dd>
+      <dt>Cost and limit</dt><dd><code>O(n)</code> time and <code>O(1)</code> auxiliary space for the value alone. Use a sufficiently wide total type.</dd></dl>
+    </article>
+    <article class="card" id="subsequence-dp">
+      <div class="number">12 · Sequences · DP to binary search</div><h2>Increasing draft subsequence</h2>
+      <p>Find the length of the longest strictly increasing subsequence. Chosen elements keep their order but need not be adjacent.</p>
+      <p class="check"><strong>Checkpoint:</strong> <code>[3, 1, 2, 2, 5]</code> returns <code>3</code>, for example <code>[1, 2, 5]</code>.</p>
+      <dl><dt>Start with a clear state</dt><dd><code>best[i]</code> is the longest valid subsequence ending at <code>i</code>. Extend only earlier smaller values: <code>j &lt; i</code> and <code>a[j] &lt; a[i]</code>.</dd>
+      <dt>Refinement to explain</dt><dd>A tails array with the first value greater than or equal to the current value gives a length-only <code>O(n log n)</code> method. Equal values replace; they do not extend.</dd>
+      <dt>Probe yourself</dt><dd>Subsequence is different from substring/window. A tails array is not automatically a reconstructed witness sequence.</dd>
+      <dt>Cost and limit</dt><dd>Basic DP: <code>O(n²)</code> time, <code>O(n)</code> memory. Empty input has length zero.</dd></dl>
+    </article>
+  </section>
+
+  <section class="review" aria-labelledby="review-title">
+    <div class="eyebrow">A repeatable review pass</div><h2 id="review-title">Before calling the implementation finished</h2>
+    <ol>
+      <li>State the input domain, including empty inputs, duplicates and negative values.</li><li>Describe what each pointer, state value, stack entry or queue entry means.</li>
+      <li>Write the invariant before the loop; check initialization, maintenance and termination.</li><li>Trace the worked example without skipping updates.</li>
+      <li>Add one normal, one smallest and one adversarial case of your own.</li><li>Check integer width, comparator overflow and bounds.</li>
+      <li>Explain why the complexity counts total operations, not just visible loops.</li><li>Give a case that violates an assumption and name the method you would reconsider.</li>
+      <li>Separate the returned value from an optional reconstructed witness.</li><li>Review whether the task requires any valid answer, a count, or a specific ordering.</li>
+      <li>Record the mistake you made and one cue that would help you notice it next time.</li><li>Reattempt a card later without looking at the approach notes.</li>
+    </ol>
+    <p><strong>Paper revision log:</strong> card ______ first attempt ______ misconception ____________________ next review ______</p>
+  </section>
+  <footer>Original Quavik content · Pattern Review Cards · version 1 · All examples are synthetic. No scripts, tracking, external assets or network requests are needed to use this resource.</footer>
+</main>
+</body>
+</html>

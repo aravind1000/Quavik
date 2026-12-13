@@ -1,0 +1,32 @@
+{
+  "contentId": "dsa-rotation-break",
+  "version": 1,
+  "samples": [
+    {
+      "input": "8 11 15 2 5",
+      "output": "3"
+    }
+  ],
+  "tests": [
+    {
+      "input": "8 11 15 2 5",
+      "output": "3"
+    },
+    {
+      "input": "1 2 3 4",
+      "output": "0"
+    },
+    {
+      "input": "9",
+      "output": "0"
+    },
+    {
+      "input": "3 1 2",
+      "output": "1"
+    },
+    {
+      "input": "2 3 4 1",
+      "output": "3"
+    }
+  ]
+}

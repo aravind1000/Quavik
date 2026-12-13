@@ -1,0 +1,715 @@
+/* DSA and SQL practice layout. Shared paper colours and typography remain in the theme. */
+body .application-shell.workspace-shell.lr-shell .practice-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 24px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  :is(
+    .dsa-main-column,
+    .dsa-overview-top,
+    .dsa-heading,
+    .dsa-progress-panel,
+    .practice-resource-rail
+  ) {
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-overview-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-heading
+  h1 {
+  margin-top: 27px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-heading
+  p {
+  max-width: 660px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-view-tabs {
+  display: inline-flex;
+  gap: 0;
+  margin: 18px 0 10px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-view-tabs
+  button {
+  padding: 7px 10px;
+  border-radius: 5px;
+  box-shadow: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-heading-link {
+  align-self: flex-start;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-panel {
+  align-self: end;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-label {
+  display: block;
+  margin: 0 4px 7px;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  :is(
+    .dsa-progress-card,
+    .dsa-company-pass,
+    .dsa-company-directory,
+    .dsa-collection-tree,
+    .dsa-table-card
+  ) {
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-card {
+  padding: 16px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-total {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-total
+  > div:first-child {
+  flex-shrink: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-total
+  strong {
+  font-family: var(--display-font);
+  color: var(--text);
+  font-size: 32px;
+  line-height: 1.15;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-overall-track {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--line);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-overall-track
+  > span {
+  display: block;
+  height: 100%;
+  background: var(--success);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-breakdown
+  > div {
+  padding-bottom: 7px;
+  border-bottom: 3px solid var(--line-strong);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-breakdown
+  dt {
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-breakdown
+  dd {
+  margin: 3px 0 0;
+  font-weight: 650;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-library-difficulty {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 5px;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-library-difficulty
+  b {
+  margin-left: 3px;
+  color: var(--text);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-progress-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  color: var(--link);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-metric-note {
+  margin: 12px 0 24px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-main-layout {
+  display: block;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-filters {
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-search {
+  flex: 1 1 180px;
+  max-width: 360px;
+  margin-right: auto;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-table-top {
+  min-height: 41px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-table {
+  min-width: 860px;
+  table-layout: fixed;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-table
+  th:nth-child(1) {
+  width: 52px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-table
+  th:nth-child(3) {
+  width: 80px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-table
+  th:nth-child(4) {
+  width: 128px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-table
+  th:nth-child(5) {
+  width: 146px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-table
+  th:nth-child(6) {
+  width: 105px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-table
+  th:nth-child(7) {
+  width: 56px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-title {
+  width: auto;
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-table
+  select {
+  width: 126px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-problem-title
+  > div {
+  max-width: calc(100% - 26px);
+  overflow-wrap: anywhere;
+}
+body .application-shell.workspace-shell.lr-shell .practice-overview .dsa-topic {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--surface2);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .practice-resource-rail {
+  display: grid;
+  gap: 18px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  :is(.dsa-company-pass, .dsa-company-directory) {
+  padding: 16px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-pass-label {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-pass-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 10px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-pass
+  h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-pass-art {
+  display: grid;
+  place-items: center;
+  flex: 0 0 58px;
+  height: 65px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface2);
+  box-shadow: var(--shadow);
+  transform: rotate(7deg);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-pass
+  p {
+  margin: 12px 0;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-pass-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  :is(.dsa-pass-features span, .dsa-pass-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-pass-link {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface2);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-pass-link:hover {
+  border-color: var(--text);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-directory
+  h2 {
+  margin: 0;
+  font-size: 15px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-directory-heading
+  > span {
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  min-height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-search
+  input {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  :is(.dsa-company-disclaimer, .dsa-directory-empty) {
+  margin: 11px 0;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-list
+  > li {
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-list
+  > li:only-child {
+  grid-column: 1 / -1;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 42px;
+  height: 100%;
+  padding: 7px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface);
+  text-decoration: none;
+  cursor: pointer;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-chip
+  > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-chip
+  b {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--surface2);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-list
+  :is(small, details li a) {
+  display: block;
+  margin-top: 3px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-list
+  small {
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-list
+  details
+  > ul {
+  padding-left: 15px;
+  margin: 8px 0 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-list:has(details[open])
+  > li:has(details[open]) {
+  grid-column: 1 / -1;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-company-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-collection-tree {
+  position: static;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .practice-overview
+  .dsa-tree-foot {
+  display: none;
+}
+@media (max-width: 1550px) {
+  body .application-shell.workspace-shell.lr-shell .practice-overview {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 20px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-heading
+    h1 {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 1350px) {
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-overview-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 1050px) {
+  body .application-shell.workspace-shell.lr-shell .practice-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .practice-resource-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-collection-tree {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .practice-resource-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-progress-card {
+    padding: 13px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-view-tabs {
+    width: 100%;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-view-tabs
+    button {
+    flex: 1;
+    justify-content: center;
+    padding: 6px;
+    gap: 4px;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-filters
+    select {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    max-width: none;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-table-top {
+    flex-wrap: wrap;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-table-top
+    > span {
+    order: 3;
+    flex-basis: 100%;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .practice-overview
+    .dsa-pagination {
+    flex-wrap: wrap;
+  }
+}

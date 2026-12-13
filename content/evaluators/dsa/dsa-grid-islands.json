@@ -1,0 +1,26 @@
+{
+  "contentId": "dsa-grid-islands",
+  "version": 1,
+  "cases": [
+    {
+      "input": "##..\n.#.#\n...#",
+      "output": "2"
+    },
+    {
+      "input": "",
+      "output": "0"
+    },
+    {
+      "input": "#.#\n.#.\n#.#",
+      "output": "5"
+    },
+    {
+      "input": "...\n...",
+      "output": "0"
+    },
+    {
+      "input": "###\n###",
+      "output": "1"
+    }
+  ]
+}

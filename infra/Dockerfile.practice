@@ -1,0 +1,17 @@
+FROM node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd AS build
+WORKDIR /build/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY frontend/practice ./practice
+COPY frontend/vite.practice.config.ts ./
+COPY frontend/scripts/prepare-practice.mjs ./scripts/prepare-practice.mjs
+RUN npm run practice:build
+
+FROM node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+WORKDIR /app
+COPY --from=build /build/frontend/public/practice /app/frontend/public/practice
+COPY runner/browser/server.mjs /app/runner/browser/server.mjs
+ENV NODE_ENV=production PRACTICE_PORT=5174 PRACTICE_BIND_ADDRESS=127.0.0.1
+USER 10001:10001
+EXPOSE 5174
+CMD ["node","runner/browser/server.mjs"]

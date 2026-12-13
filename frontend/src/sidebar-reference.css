@@ -1,0 +1,554 @@
+/* Learner navigation structure; shared Paper / Night colours and fonts remain authoritative. */
+body .application-shell.workspace-shell.lr-shell {
+  --lr-sidebar-size: 256px;
+}
+body .application-shell.workspace-shell.lr-shell .lr-navigation :is(ul, li) {
+  list-style: none;
+}
+body .application-shell.workspace-shell.lr-shell .lr-navigation ul {
+  margin: 0;
+  padding: 0;
+}
+body .application-shell.workspace-shell.lr-shell .lr-navigation [hidden],
+body .application-shell.workspace-shell.lr-shell .lr-account [hidden] {
+  display: none !important;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-nav-section
+  + .lr-nav-section {
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-section-toggle {
+  min-height: 28px;
+  padding: 5px 9px;
+  font: 600 10px/1.5 var(--font-sans);
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  :is(.lr-nav-link, .lr-branch-toggle) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 35px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+  text-decoration: none;
+  text-align: left;
+  font: 400 12px/1.45 var(--font-sans);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  :is(.lr-nav-link, .lr-branch-toggle):hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+body .application-shell.workspace-shell.lr-shell .lr-navigation .lr-nav-icon {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  flex: 0 0 16px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-nav-icon
+  svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+body .application-shell.workspace-shell.lr-shell .lr-navigation .lr-nav-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body .application-shell.workspace-shell.lr-shell .lr-nav-link {
+  position: relative;
+  isolation: isolate;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-nav-section
+  > .lr-section-toggle {
+  letter-spacing: 0.1em;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-nav-link[aria-current="page"]
+  .lr-nav-icon {
+  color: var(--accent-ink);
+}
+.retired-feature {
+  max-width: 720px;
+  margin: 32px auto;
+  padding: 28px;
+}
+.retired-feature p {
+  max-width: 58ch;
+  color: var(--muted);
+}
+.retired-feature .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-section-items {
+  display: grid;
+  gap: 2px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-branch-toggle
+  > svg:last-child {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  :is(.lr-section-toggle, .lr-branch-toggle)[aria-expanded="true"]
+  > svg:last-child {
+  transform: rotate(180deg);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-branch-items {
+  margin: 2px 0 4px 17px;
+  padding-left: 13px;
+  border-left: 1px solid var(--line-strong);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-branch-items
+  > li {
+  position: relative;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-branch-items
+  > li::before {
+  position: absolute;
+  content: "";
+  left: -13px;
+  top: 17px;
+  width: 9px;
+  border-top: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-branch-items
+  :is(.lr-nav-link, .lr-branch-toggle) {
+  min-height: 32px;
+  padding: 6px;
+  font-size: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .lr-nav-link[aria-current="page"] {
+  background: var(--surface2);
+  color: var(--text);
+  font-weight: 600;
+  outline: 1px solid var(--line-strong);
+  outline-offset: -1px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-navigation
+  .is-active-ancestor
+  > .lr-branch-toggle {
+  color: var(--text);
+  font-weight: 600;
+}
+body .application-shell.workspace-shell.lr-shell .lr-account {
+  position: relative;
+  overflow: visible;
+}
+body .application-shell.workspace-shell.lr-shell .lr-account-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account-row
+  .lr-account-trigger {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 4px 3px;
+  gap: 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-avatar {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--text);
+  font: 600 11px var(--font-sans);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account-trigger
+  .lr-account-trigger-copy {
+  min-width: 0;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account-trigger
+  .lr-account-trigger-copy
+  strong {
+  font: 600 12px/1.5 var(--font-sans);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account-trigger
+  .lr-account-trigger-copy
+  small {
+  font: 400 10px/1.5 var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account-row
+  .lr-account-pack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 76px;
+  min-height: 29px;
+  padding: 4px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 10px/1.35 var(--font-sans);
+  text-align: center;
+  text-decoration: none;
+}
+body .application-shell.workspace-shell.lr-shell .lr-account-pack svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  stroke-width: 1.5;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover {
+  position: absolute;
+  left: calc(100% + 16px);
+  bottom: 0;
+  z-index: 160;
+  width: 238px;
+  max-height: calc(100dvh - 30px);
+  overflow: visible;
+  padding: 8px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover-heading {
+  padding: 8px 7px 12px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover-heading
+  strong {
+  font: 600 12px/1.5 var(--font-sans);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover-heading
+  small {
+  font: 400 10px/1.5 var(--font-sans);
+  color: var(--muted);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover
+  :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: 400 12px/1.5 var(--font-sans);
+  box-shadow: none;
+  text-align: left;
+  text-decoration: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover
+  :is(a, button):hover {
+  background: var(--surface2);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover
+  svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke-width: 1.5;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover
+  hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 7px 4px;
+}
+body .application-shell.workspace-shell.lr-shell .lr-account .lr-account-item {
+  position: relative;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-disclosure
+  > svg:last-child {
+  margin-left: auto;
+  width: 13px;
+  height: 13px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-disclosure[aria-expanded="true"] {
+  background: var(--surface2);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-submenu {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 0;
+  bottom: auto;
+  width: 208px;
+  padding: 7px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-submenu-heading {
+  margin: 3px 8px 6px;
+  font: 600 10px/1.5 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+body .application-shell.workspace-shell.lr-shell .lr-account .lr-account-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 9px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-theme
+  > span {
+  font-size: 12px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-theme
+  button {
+  position: relative;
+  display: block;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 30px;
+  min-height: 30px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface2);
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-theme-switch
+  .lr-theme-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  transition: transform 180ms ease-out;
+  pointer-events: none;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-theme-switch[aria-checked="true"]
+  .lr-theme-thumb {
+  transform: translateX(22px);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover
+  .lr-account-signout {
+  justify-content: flex-start;
+  text-align: left;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-theme
+  button
+  svg {
+  width: 14px;
+  height: 14px;
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  .lr-account
+  .lr-account-popover
+  [aria-label="Sign out"] {
+  color: var(--danger);
+}
+body
+  .application-shell.workspace-shell.lr-shell
+  :is(.lr-navigation, .lr-account)
+  :is(a, button):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+@media (max-width: 1023px), (max-height: 560px) {
+  body
+    .application-shell.workspace-shell.lr-shell
+    .lr-account
+    .lr-account-popover {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .lr-account
+    .lr-account-submenu {
+    position: static;
+    width: 100%;
+    margin: 5px 0;
+    border: 1px solid var(--line-strong);
+    box-shadow: none;
+    background: var(--surface2);
+  }
+}
+@media (max-width: 1023px) {
+  body
+    .application-shell.workspace-shell.lr-shell
+    .lr-account
+    .lr-account-popover {
+    left: 0;
+    bottom: calc(100% + 10px);
+    width: 100%;
+    max-height: calc(100dvh - 130px);
+  }
+  body
+    .application-shell.workspace-shell.lr-shell
+    .lr-navigation
+    :is(.lr-nav-link, .lr-branch-toggle) {
+    min-height: 35px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .application-shell.workspace-shell.lr-shell .lr-navigation svg,
+  body .application-shell.workspace-shell.lr-shell .lr-account .lr-theme-thumb {
+    transition: none;
+  }
+}

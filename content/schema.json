@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quavik versioned original content catalogue",
+  "type": "object",
+  "required": ["version", "items"],
+  "properties": {
+    "version": {"const": 1},
+    "items": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "title", "version", "topic", "difficulty", "minutes", "access", "summary", "body", "prerequisites"], "properties": {
+      "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{2,79}$"},
+      "kind": {"enum": ["DSA", "SQL", "LESSON", "DESIGN", "INCIDENT"]},
+      "version": {"type": "integer", "minimum": 1},
+      "minutes": {"type": "integer", "minimum": 1},
+      "access": {"enum": ["FREE", "PACK"]},
+      "difficulty": {"enum": ["Easy", "Medium", "Hard"]},
+      "title": {"type": "string", "minLength": 1},
+      "summary": {"type": "string", "minLength": 1},
+      "body": {"type": "string", "minLength": 1},
+      "topic": {"type": "string", "minLength": 1},
+      "prerequisites": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+    }}}
+  }
+}

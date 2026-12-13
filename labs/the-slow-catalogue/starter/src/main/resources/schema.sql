@@ -1,0 +1,1 @@
+CREATE TABLE categories(id BIGINT PRIMARY KEY,label VARCHAR(80)); CREATE TABLE products(id BIGINT PRIMARY KEY,title VARCHAR(80),category_id BIGINT REFERENCES categories(id));

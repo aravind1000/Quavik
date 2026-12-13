@@ -1,0 +1,27 @@
+{
+  "package": "@mediapipe/tasks-vision@1.2.2",
+  "license": "Apache-2.0",
+  "purpose": "Local camera framing and landmark displacement; no identification or emotion inference",
+  "assets": [
+    {
+      "file": "face_landmarker.task",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "source": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+      "source": "https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE"
+    },
+    {
+      "file": "wasm/vision_wasm_module_internal.js",
+      "sha256": "72fba0ac8a4034ce9d63f68389df1dead52069409ea621688eedf97f01d4362f",
+      "packageFile": "wasm/vision_wasm_module_internal.js"
+    },
+    {
+      "file": "wasm/vision_wasm_module_internal.wasm",
+      "sha256": "b8927a2eebfe80dd98a426a210a9e820c8215168c06f3bcf5d4d09080f623db5",
+      "packageFile": "wasm/vision_wasm_module_internal.wasm"
+    }
+  ]
+}
