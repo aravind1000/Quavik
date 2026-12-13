@@ -356,7 +356,7 @@ async function layout(page: Page, width: number, theme: Theme, name: string) {
     plannerBox = await rectangle(planner);
   expect(packBox.y + packBox.height).toBeLessThanOrEqual(plannerBox.y + 1);
   await expect(
-    pack.getByRole("link", { name: "View pack details", exact: true }),
+    pack.getByRole("link", { name: "View plans", exact: true }),
   ).toHaveAttribute("href", "/pricing");
   await expect(
     planner.getByRole("heading", { name: "Daily planner", exact: true }),
