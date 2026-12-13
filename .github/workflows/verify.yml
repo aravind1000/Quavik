@@ -50,11 +50,9 @@ jobs:
           done
           curl --fail http://127.0.0.1:8080/api/health/ready
           curl --fail http://127.0.0.1:5173/api/config
-      - name: Browser workflows
+      - name: Browser navigation and supported practice entry points
         working-directory: frontend
-        env:
-          QUAVIK_ADMIN_QA: 'true'
-        run: npm run e2e -- tests/workflows.spec.ts tests/visual-refresh.spec.ts tests/reference-features.spec.ts
+        run: npm run e2e -- tests/feature-retirement.spec.ts tests/prep-hub-layout.spec.ts
       - name: Profile, Prep Hub, curated library and account browser journeys
         env:
           QUAVIK_PROFILE_QA: 'true'
@@ -79,7 +77,7 @@ jobs:
           (cd frontend && npm run e2e -- tests/profile.spec.ts tests/prep-hub.spec.ts --reporter=list,json --output=test-results/profile-ci-artifacts)
           # Keep the existing authentication throttle intact between isolated journeys.
           sleep 61
-          (cd frontend && QUAVIK_DSA_QA=true QUAVIK_SQL_QA=true QUAVIK_ALFA_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/curation-ci-results.json npm run e2e -- tests/dsa-curation.spec.ts tests/sql-curation.spec.ts tests/alfa-catalogue.spec.ts --reporter=list,json --output=test-results/curation-ci-artifacts)
+          (cd frontend && QUAVIK_DSA_QA=true QUAVIK_ALFA_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/curation-ci-results.json npm run e2e -- tests/dsa-curation.spec.ts tests/alfa-catalogue.spec.ts --reporter=list,json --output=test-results/curation-ci-artifacts)
           sleep 61
           (cd frontend && QUAVIK_HEADER_QA=true QUAVIK_GAMIFICATION_QA=true PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/gamification-ci-results.json npm run e2e -- tests/header-search.spec.ts tests/gamification.spec.ts --reporter=list,json --output=test-results/gamification-ci-artifacts)
           sleep 61
